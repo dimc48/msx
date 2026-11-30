@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-11-29T22:36:21Z",
+  "updated_at": "2026-11-30T07:28:45Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -166,10 +166,6 @@
       "desc": "Главный спортивный телеканал Республики Беларусь",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Сервер 1 (Белтелеком HD)",
-          "url": "https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8"
-        },
         {
           "name": "⚡ Сервер 2 (TVDosug HD)",
           "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/82294/hlsx/pl.m3u8"
