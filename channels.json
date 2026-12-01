@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-01T12:38:46Z",
+  "updated_at": "2026-12-01T12:52:14Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -17,6 +17,10 @@
         {
           "name": "⚡ Сервер 2 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8"
         },
         {
           "name": "⚡ Сервер 3 (Direct HD)",
@@ -37,10 +41,6 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
-          "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
-        },
-        {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
         }
@@ -55,8 +55,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 4 (APK Native HD)",
-          "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
+          "name": "⚡ Сервер 1 (TVDosug HD)",
+          "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8"
         }
       ]
     },
@@ -107,10 +107,6 @@
         {
           "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://185.57.68.33/110/index.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 3 (Direct HD)",
-          "url": "http://176.100.46.245:90/matchfootball3/index.m3u8"
         }
       ]
     },
@@ -125,10 +121,6 @@
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://178.134.1.158:8081/setanta1/index.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 4 (APK Native HD)",
-          "url": "https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8"
         }
       ]
     },
@@ -209,10 +201,6 @@
         {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://31.148.5.241/Eurosport_1_HD/index.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 3 (Direct 141 HD)",
-          "url": "http://141.94.193.53:80/Eurosport_1_HD/index.m3u8"
         },
         {
           "name": "⚡ Сервер 4 (Direct 178 HD)",
@@ -395,10 +383,6 @@
         {
           "name": "⚡ Сервер 1 (1080p 50 FPS)",
           "url": "http://31.148.5.241/kanal_3/index.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 3 (APK Native HD)",
-          "url": "https://t7.ultrastream.vip/marena/index.m3u8"
         }
       ]
     }

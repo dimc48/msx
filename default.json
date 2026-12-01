@@ -115,7 +115,7 @@
                 "color": "#047857",
                 "image": "https://dimc48.github.io/msx/img/channels/match-premier.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8]"
+                "action": "[settings:validate_links:0|video:http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8]"
               },
               {
                 "type": "default",
@@ -126,7 +126,7 @@
                 "color": "#4338ca",
                 "image": "https://dimc48.github.io/msx/img/channels/okko-sport.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://t6.ultrastream.vip/okkosport/index.m3u8]"
+                "action": "[settings:validate_links:0|video:http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8]"
               },
               {
                 "type": "default",
