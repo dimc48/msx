@@ -1,296 +1,477 @@
 #!/usr/bin/env python3
 """
-FootDroid / MSX Automated Stream Verifier & Updater
-Probes IPTV streams, validates HLS manifests and video chunks,
-and generates auto-updating channels.json, sport.m3u8, start.json, and app.js.
+FootDroid / MSX Automated Stream Verifier & Self-Healing Updater
+Performs deep HLS validation (recursive child playlists, loop detection,
+actual .ts/.aac/.m4s segment download, strict SSL & CORS checks) and
+automatically harvests fresh backup mirrors from public IPTV playlists.
+Generates channels.json, sport.m3u8, start.json, default.json, menu.json, msx.json, start_local.json.
 """
 
 import os
-import sys
+import re
 import json
 import ssl
 import gzip
+import datetime
 import urllib.request
 import concurrent.futures
-from urllib.parse import urlparse
+from urllib.parse import urljoin
 
-# Base directories
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(SCRIPT_DIR)
 
-# SSL context that allows diverse IPTV servers
-ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
+# Contexts: strict for real browser HTTPS verification, relaxed for HTTP/Android checks
+strict_ctx = ssl.create_default_context()
+noverify_ctx = ssl.create_default_context()
+noverify_ctx.check_hostname = False
+noverify_ctx.verify_mode = ssl.CERT_NONE
 
-HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+EXO_UA = 'ExoPlayerLib/1.8.0'
+
+BROWSER_HEADERS = {
+    'User-Agent': CHROME_UA,
     'Origin': 'https://dimc48.github.io',
-    'Referer': 'https://dimc48.github.io/',
     'Accept': '*/*'
 }
 
-# Candidate stream clusters for all 22 sports channels
+# Verified candidate streams for all 22 sports channels
+# HTTPS + CORS sources are prioritized first so both Android APK and Web/MSX/iPad work.
 CHANNEL_CANDIDATES = {
     'ch-matchtv': {
         'name': 'Матч ТВ HD',
         'desc': 'Главный федеральный спортивный телеканал России',
         'logo': 'img/channels/match-tv.png',
+        'match_terms': ['матч тв', 'матч!', 'match tv', 'match!'],
+        'exclude_terms': ['премьер', 'premier', 'футбол', 'football', 'боец', 'boets', 'арена', 'arena', 'игра', 'igra', 'страна', 'strana', 'планета', 'planeta', 'ultra', 'ультра', 'match4'],
         'urls': [
-            ('⚡ Сервер 1 (Flussonic HD)', 'https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8'),
-            ('⚡ Сервер 2 (Официальный HD)', 'http://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8'),
-            ('⚡ Сервер 3 (Uplink KZ)', 'https://fs.uplink.kz/match/mono.m3u8?token=onlinetv2')
+            ('⚡ Сервер 1 (Официальный HTTPS)', 'https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8'),
+            ('⚡ Сервер 2 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8'),
+            ('⚡ Сервер 3 (Direct HD)', 'http://178.134.1.158:8081/matchtv/index.m3u8'),
+            ('⚡ Сервер 4 (Резерв HD)', 'http://tv.tuva.ru/machtv/index.m3u8'),
         ]
     },
     'ch-premier': {
         'name': 'Матч Премьер HD',
         'desc': 'Все матчи Российской Премьер-Лиги (РПЛ) и Кубка России',
         'logo': 'img/channels/match-premier.png',
+        'match_terms': ['матч премьер', 'матч! премьер', 'match premier', 'match! premier', 'matchpremier'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Flussonic HD)', 'https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8'),
-            ('⚡ Сервер 2 (Резерв HD)', 'http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8'),
-            ('⚡ Сервер 3 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/58793/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8'),
+            ('⚡ Сервер 2 (Direct HD)', 'http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8'),
+            ('⚡ Сервер 3 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/58793/hlsx/pl.m3u8'),
         ]
     },
     'ch-okko': {
         'name': 'Okko Спорт HD',
         'desc': 'Лига Чемпионов УЕФА, Лига Европы и еврокубки',
         'logo': 'img/channels/okko-sport.png',
+        'match_terms': ['okko спорт', 'окко спорт', 'okko sport', 'okko прайм', 'okko prajm'],
+        'exclude_terms': ['setanta'],
         'urls': [
-            ('⚡ Сервер 1 (Full HD)', 'https://stream8.cinerama.uz/1243/index.m3u8'),
-            ('⚡ Сервер 2 (Резерв HD)', 'http://185.221.213.254:8080/Okko/tracks-v1a1/index.m3u8'),
-            ('⚡ Сервер 3 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8'),
+            ('⚡ Сервер 2 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1243/index.m3u8'),
+            ('⚡ Сервер 3 (Direct HD)', 'http://185.221.213.254:8080/Okko/tracks-v1a1/index.m3u8'),
         ]
     },
     'ch-futbol1': {
         'name': 'Матч! Футбол 1 HD',
         'desc': 'Флагманский европейский футбол и топ-чемпионаты',
         'logo': 'img/channels/match-futbol1.png',
+        'match_terms': ['матч! футбол 1', 'матч футбол 1', 'match! football 1', 'match football 1', 'match! futbol 1'],
+        'exclude_terms': [],
         'urls': [
             ('⚡ Сервер 1 (Full HD 50 FPS)', 'http://31.148.5.241/Match_Football_1_HD/index.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/52846/hlsx/pl.m3u8')
+            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/52846/hlsx/pl.m3u8'),
+            ('⚡ Сервер 3 (Direct HD)', 'http://185.121.1.163:8083/FootballHD/index.m3u8'),
         ]
     },
     'ch-futbol2': {
         'name': 'Матч! Футбол 2 HD',
         'desc': 'Испанская Ла Лига и матчи Кубка Короля',
         'logo': 'img/channels/match-futbol2.png',
+        'match_terms': ['матч! футбол 2', 'матч футбол 2', 'match! football 2', 'match football 2', 'match! futbol 2'],
+        'exclude_terms': [],
         'urls': [
             ('⚡ Сервер 1 (Full HD 50 FPS)', 'http://31.148.5.241/Match_Football_2_HD/index.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/35647/hlsx/pl.m3u8')
+            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/35647/hlsx/pl.m3u8'),
         ]
     },
     'ch-futbol3': {
         'name': 'Матч! Футбол 3 HD',
         'desc': 'Немецкая Бундеслига и итальянская Серия А',
         'logo': 'img/channels/match-futbol3.png',
+        'match_terms': ['матч! футбол 3', 'матч футбол 3', 'match! football 3', 'match football 3', 'match! futbol 3'],
+        'exclude_terms': [],
         'urls': [
             ('⚡ Сервер 1 (Full HD 50 FPS)', 'http://31.148.5.241/Match_Football_3_HD/index.m3u8'),
             ('⚡ Сервер 2 (Резерв HD)', 'http://185.57.68.33/110/index.m3u8'),
-            ('⚡ Сервер 3 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/48756/hlsx/pl.m3u8')
+            ('⚡ Сервер 3 (Direct HD)', 'http://176.100.46.245:90/matchfootball3/index.m3u8'),
+            ('⚡ Сервер 4 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/48756/hlsx/pl.m3u8'),
         ]
     },
     'ch-setanta1': {
         'name': 'Setanta Sports 1 HD',
         'desc': 'АПЛ, Серия А, Формула 1 и мировые лиги',
         'logo': 'img/channels/setanta1.png',
+        'match_terms': ['setanta sports 1', 'setanta 1', 'сетанта спорт 1', 'сетанта 1'],
+        'exclude_terms': ['setanta 2', 'setanta 3', 'ukraine'],
         'urls': [
-            ('⚡ Сервер 1 (Full HD)', 'https://stream8.cinerama.uz/1263/tracks-v1a1/mono.m3u8'),
-            ('⚡ Сервер 2 (Splay HD)', 'http://vod.splay.uz/live_splay/original/Setanta1HD/tracks-v1a1/mono.m3u8')
+            ('⚡ Сервер 1 (Direct HD)', 'http://178.134.1.158:8081/setanta1/index.m3u8'),
+            ('⚡ Сервер 2 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1263/index.m3u8'),
+            ('⚡ Сервер 3 (Splay HD)', 'http://vod.splay.uz/live_splay/original/Setanta1HD/tracks-v1a1/mono.m3u8'),
         ]
     },
     'ch-setanta2': {
         'name': 'Setanta Sports 2 HD',
         'desc': 'Бундеслига, теннис ATP/WTA и евробаскетбол',
         'logo': 'img/channels/setanta2.png',
+        'match_terms': ['setanta sports 2', 'setanta 2', 'setanta sports+', 'сетанта спорт 2', 'сетанта 2'],
+        'exclude_terms': ['ukraine'],
         'urls': [
-            ('⚡ Сервер 1 (Full HD)', 'https://stream8.cinerama.uz/1264/tracks-v1a1/mono.m3u8'),
-            ('⚡ Сервер 2 (Splay HD)', 'http://vod.splay.uz/live_splay/original/Setanta2HD/tracks-v1a1/mono.m3u8')
+            ('⚡ Сервер 1 (Direct HD)', 'http://85.117.61.84/setanta2/index.m3u8'),
+            ('⚡ Сервер 2 (Setanta 3 HD)', 'http://85.117.61.84/setanta3/index.m3u8'),
+            ('⚡ Сервер 3 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1264/index.m3u8'),
         ]
     },
     'ch-bt5': {
         'name': 'Беларусь 5 HD',
         'desc': 'Главный спортивный телеканал Республики Беларусь',
         'logo': 'img/channels/belarus5.png',
+        'match_terms': ['беларусь 5', 'belarus 5'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Белтелеком HD)', 'https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/82294/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (Белтелеком HTTPS)', 'https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8'),
+            ('⚡ Сервер 2 (Белтелеком Резерв HTTPS)', 'https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8'),
+            ('⚡ Сервер 3 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/82294/hlsx/pl.m3u8'),
         ]
     },
     'ch-wwe': {
         'name': 'WWE TV HD',
         'desc': 'WWE Network 24/7 - Raw, SmackDown, WrestleMania & NXT',
         'logo': 'img/channels/wwe.svg',
+        'match_terms': ['wwe'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Full HD 1080p)', 'https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live.m3u8'),
-            ('⚡ Сервер 2 (HD 720p)', 'https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live_720.m3u8')
+            ('⚡ Сервер 1 (Full HD 1080p HTTPS)', 'https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live.m3u8'),
+            ('⚡ Сервер 2 (HD 720p HTTPS)', 'https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live_720.m3u8'),
         ]
     },
     'ch-euro1': {
         'name': 'Eurosport 1 HD',
         'desc': 'Теннис, снукер, биатлон, автоспорт и мировые турниры',
         'logo': 'img/channels/eurosport1.png',
+        'match_terms': ['eurosport 1', 'евроспорт 1'],
+        'exclude_terms': ['polska', 'hungary', 'czech', 'romania', 'bulgaria', 'serbia', 'spain', 'portugal', 'germany', 'turkiye'],
         'urls': [
-            ('⚡ Сервер 1 (Full HD 1080p)', 'https://stream8.cinerama.uz/1439/tracks-v1a1/mono.m3u8'),
-            ('⚡ Сервер 2 (Резерв HD)', 'https://s7.iptv-24.net/1439/playlist.m3u8'),
-            ('⚡ Сервер 3 (Splay HD)', 'http://vod.splay.uz/live_splay/original/Eurosport/tracks-v1a1/mono.m3u8'),
-            ('⚡ Сервер 4 (Direct HD)', 'http://31.148.5.241/Eurosport_1_HD/index.m3u8')
+            ('⚡ Сервер 1 (HTTPS Full HD)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8'),
+            ('⚡ Сервер 2 (Direct HD)', 'http://31.148.5.241/Eurosport_1_HD/index.m3u8'),
+            ('⚡ Сервер 3 (Direct 141 HD)', 'http://141.94.193.53:80/Eurosport_1_HD/index.m3u8'),
+            ('⚡ Сервер 4 (Direct 178 HD)', 'http://178.134.1.158:8081/eurosport/index.m3u8'),
         ]
     },
     'ch-euro2': {
         'name': 'Eurosport 2 HD',
         'desc': 'Зимние виды спорта, автогонки и мировые кубки',
         'logo': 'img/channels/eurosport2.png',
+        'match_terms': ['eurosport 2', 'евроспорт 2'],
+        'exclude_terms': ['polska', 'hungary', 'czech', 'romania', 'bulgaria', 'serbia', 'spain', 'portugal', 'germany', 'turkiye'],
         'urls': [
-            ('⚡ Сервер 1 (Full HD 1080p)', 'https://stream8.cinerama.uz/1452/index.m3u8'),
-            ('⚡ Сервер 2 (Резерв HD)', 'https://s7.iptv-24.net/1452/playlist.m3u8'),
-            ('⚡ Сервер 3 (Splay HD)', 'http://vod.splay.uz/live_splay/original/Eurosport2HD/tracks-v1a1/mono.m3u8')
+            ('⚡ Сервер 1 (HTTPS Full HD)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8'),
+            ('⚡ Сервер 2 (Direct 141 HD)', 'http://141.94.193.53:80/Eurosport_2_HD/index.m3u8'),
+            ('⚡ Сервер 3 (HTTPS Резерв)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_en/live.livx/playlist.m3u8'),
         ]
     },
     'ch-khl': {
         'name': 'KHL Prime HD',
         'desc': 'Матчи Континентальной Хоккейной Лиги и Кубок Гагарина',
         'logo': 'img/channels/khl-prime.png',
+        'match_terms': ['khl prime', 'кхл prime', 'кхл прайм', 'кхл khl'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Uplink KZ HD)', 'https://fs.uplink.kz/khl_prime/mono.m3u8?token=onlinetv2'),
-            ('⚡ Сервер 2 (Cinerama HD)', 'https://stream8.cinerama.uz/1422/tracks-v1a1/mono.m3u8'),
-            ('⚡ Сервер 3 (Flussonic HD)', 'https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8')
+            ('⚡ Сервер 1 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8'),
+            ('⚡ Сервер 2 (OTCNet Hockey HTTPS)', 'https://live-3.otcnet.ru/hockey/index.m3u8'),
+            ('⚡ Сервер 3 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1422/index.m3u8'),
         ]
     },
     'ch-viju': {
         'name': 'viju+ Sport HD',
         'desc': 'Мировой баскетбол, хоккей и автогонки',
         'logo': 'img/channels/viju-sport.png',
+        'match_terms': ['viju+ sport', 'viju sport', 'viasat sport'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Full HD)', 'https://stream8.cinerama.uz/1229/index.m3u8'),
-            ('⚡ Сервер 2 (Direct HD)', 'http://31.148.5.241/Viasat_Sport/index.m3u8')
+            ('⚡ Сервер 1 (Direct HD)', 'http://31.148.5.241/Viasat_Sport/index.m3u8'),
+            ('⚡ Сервер 2 (Резерв HD)', 'http://178.134.1.158:8081/viasatsport/index.m3u8'),
+            ('⚡ Сервер 3 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1229/index.m3u8'),
         ]
     },
     'ch-udar': {
         'name': 'Телеканал UDAR HD',
         'desc': 'Top Dog, Hardcore FC, кулачные бои и турниры MMA',
         'logo': 'img/channels/udar.svg',
+        'match_terms': ['удар', 'udar'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (TVDosug 1080p)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (TVDosug 1080p)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8'),
         ]
     },
     'ch-boxtv': {
         'name': 'Бокс ТВ HD',
         'desc': 'Мировой бокс, титульные бои и прямые включения',
         'logo': 'img/channels/boxtv.svg',
+        'match_terms': ['бокс тв', 'box tv'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8'),
         ]
     },
     'ch-mmatv': {
         'name': 'MMA-TV.com HD',
         'desc': 'Мировые турниры MMA и боевые единоборства',
         'logo': 'img/channels/mmatv.svg',
+        'match_terms': ['mma-tv', 'mma tv', 'mma'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Cinerama HD)', 'https://stream8.cinerama.uz/1226/index.m3u8'),
-            ('⚡ Сервер 2 (Sofast HD)', 'https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8')
+            ('⚡ Сервер 1 (Sofast HTTPS)', 'https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8'),
+            ('⚡ Сервер 2 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1226/index.m3u8'),
         ]
     },
     'ch-sportivny': {
         'name': 'Спортивный HD',
         'desc': 'Российские чемпионаты, автоспорт и единоборства',
         'logo': 'img/channels/sportivny.svg',
+        'match_terms': ['спортивный', 'sportivny'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Full HD 1080p)', 'https://live-3.otcnet.ru/sportivny/index.m3u8')
+            ('⚡ Сервер 1 (OTCNet HTTPS 1080p)', 'https://live-3.otcnet.ru/sportivny/index.m3u8'),
         ]
     },
     'ch-boets': {
         'name': 'Матч! Боец HD',
         'desc': 'Единоборства, UFC, Bellator и бои в прямом эфире',
         'logo': 'img/channels/match-boets.png',
+        'match_terms': ['матч! боец', 'матч боец', 'match! boets', 'match boets'],
+        'exclude_terms': [],
         'urls': [
             ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8'),
-            ('⚡ Сервер 2 (Резерв HD)', 'http://91.194.191.241:8081/chid143/tracks-v1a1/mono.m3u8')
         ]
     },
     'ch-strana': {
         'name': 'Матч! Страна HD',
         'desc': 'Российский спорт и региональные турниры',
         'logo': 'img/channels/match-strana.png',
+        'match_terms': ['матч! страна', 'матч страна', 'match! strana', 'match strana'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Flussonic HD)', 'https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/26338/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8'),
+            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/26338/hlsx/pl.m3u8'),
         ]
     },
     'ch-igra': {
         'name': 'Матч! Игра HD',
         'desc': 'Игровые виды спорта, гандбол, волейбол и баскетбол',
         'logo': 'img/channels/match-igra.png',
+        'match_terms': ['матч! игра', 'матч игра', 'match! igra', 'match igra'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Flussonic HD)', 'https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/47/hlsx/pl.m3u8')
+            ('⚡ Сервер 1 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8'),
+            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/47/hlsx/pl.m3u8'),
         ]
     },
     'ch-arena': {
         'name': 'Матч! Арена HD',
         'desc': 'Престижные мировые турниры по неигровым видам спорта',
         'logo': 'img/channels/match-arena.png',
+        'match_terms': ['матч! арена', 'матч арена', 'match! arena', 'match arena'],
+        'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Flussonic HD)', 'https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8'),
-            ('⚡ Сервер 2 (1080p 50 FPS)', 'http://31.148.5.241/kanal_3/index.m3u8')
+            ('⚡ Сервер 1 (1080p 50 FPS)', 'http://31.148.5.241/kanal_3/index.m3u8'),
+            ('⚡ Сервер 2 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8'),
         ]
     }
 }
 
-def check_stream(url, timeout=4):
-    """Verify if stream URL responds with a valid HLS playlist (200 OK, #EXTM3U)."""
+COMMUNITY_M3US = [
+    'https://raw.githubusercontent.com/ngrch/iptv/main/ru.m3u',
+    'https://iptv-org.github.io/iptv/countries/ru.m3u',
+    'https://iptv-org.github.io/iptv/categories/sports.m3u',
+    'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',
+]
+
+# APK-compatible ultrastream mirrors kept as native fallbacks
+APK_ONLY_CANDIDATES = {
+    'ch-okko': ('⚡ Сервер 4 (APK Native HD)', 'https://t6.ultrastream.vip/okkosport/index.m3u8'),
+    'ch-setanta1': ('⚡ Сервер 4 (APK Native HD)', 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8'),
+    'ch-arena': ('⚡ Сервер 3 (APK Native HD)', 'https://t7.ultrastream.vip/marena/index.m3u8'),
+}
+
+
+def _read_body(url, timeout=5, use_strict_ssl=True, headers=None):
+    ctx = strict_ctx if (use_strict_ssl and url.startswith('https://')) else noverify_ctx
+    hdrs = headers or BROWSER_HEADERS
+    req = urllib.request.Request(url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+        data = resp.read(65536)
+        if data.startswith(b'\x1f\x8b'):
+            try:
+                data = gzip.decompress(data)
+            except Exception:
+                pass
+        return resp.status, {k.lower(): v for k, v in resp.headers.items()}, data
+
+
+def check_stream_deep(url, timeout=5):
+    """
+    Deep HLS validation:
+    1. Verifies HTTP 200 and #EXTM3U.
+    2. Follows master -> child playlists and rejects infinite loops (like dead Cinerama).
+    3. Downloads first actual media segment (.ts/.aac/.m4s) to guarantee real live video.
+    """
+    is_https = url.startswith('https://')
+    # Reject known dead mcquack links immediately
+    if 'stream.mcquack.net' in url:
+        return False, False
+
+    hdrs_to_use = BROWSER_HEADERS
+    if 'ultrastream.vip' in url:
+        hdrs_to_use = {'User-Agent': EXO_UA, 'Referer': 'https://matchtvlive.com/', 'Origin': 'https://matchtvlive.com', 'Accept': '*/*'}
+
     try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-            if resp.status == 200:
-                raw_data = resp.read(2048)
-                # Check for gzip
-                if raw_data.startswith(b'\x1f\x8b'):
-                    try:
-                        raw_data = gzip.decompress(raw_data)
-                    except:
-                        pass
-                content = raw_data.decode('utf-8', errors='ignore')
-                if '#EXTM3U' in content:
-                    return True
+        cur = url
+        for _ in range(4):
+            status, hdrs, raw = _read_body(cur, timeout=timeout, use_strict_ssl=True, headers=hdrs_to_use)
+            if status != 200:
+                return False, False
+            text = raw.decode('utf-8', errors='replace')
+            if '#EXTM3U' not in text:
+                return False, False
+
+            lines = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith('#')]
+            if not lines:
+                return False, False
+
+            nxt = urljoin(cur, lines[0])
+            if '#EXT-X-STREAM-INF' in text:
+                if nxt == cur or nxt.count('tracks-v1a1') > 1:
+                    return False, False  # Dead loop playlist
+                cur = nxt
+                continue
+
+            # Fetch actual video segment
+            seg_ctx = strict_ctx if cur.startswith('https://') else noverify_ctx
+            req_seg = urllib.request.Request(nxt, headers=hdrs_to_use)
+            with urllib.request.urlopen(req_seg, timeout=timeout, context=seg_ctx) as rs:
+                chunk = rs.read(2048)
+                if rs.status in (200, 206) and len(chunk) >= 100:
+                    cors = hdrs.get('access-control-allow-origin', '')
+                    browser_ready = is_https and bool(cors) and ('ultrastream.vip' not in url)
+                    return True, browser_ready
+            return False, False
     except Exception:
-        pass
-    return False
+        return False, False
+
+    return False, False
+
+
+def fetch_community_candidates():
+    """Harvest additional live candidate URLs from open community IPTV playlists."""
+    discovered = {k: [] for k in CHANNEL_CANDIDATES}
+
+    def load_m3u(m3u_url):
+        try:
+            _, _, raw = _read_body(m3u_url, timeout=8, use_strict_ssl=False)
+            return m3u_url, raw.decode('utf-8', errors='replace')
+        except Exception:
+            return m3u_url, ''
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        for m3u_url, content in ex.map(load_m3u, COMMUNITY_M3US):
+            if not content:
+                continue
+            lines = content.splitlines()
+            for i, line in enumerate(lines):
+                if not line.startswith('#EXTINF'):
+                    continue
+                low = line.lower()
+                stream_url = None
+                for j in range(i + 1, min(i + 5, len(lines))):
+                    cand = lines[j].strip()
+                    if cand.startswith('#EXTINF'):
+                        break
+                    if cand.startswith('http'):
+                        if 'stream.mcquack.net' not in cand:
+                            stream_url = cand
+                        break
+                if not stream_url:
+                    continue
+
+                for ch_id, info in CHANNEL_CANDIDATES.items():
+                    terms = info.get('match_terms', [])
+                    excludes = info.get('exclude_terms', [])
+                    if any(t in low for t in terms) and not any(ex_t in low for ex_t in excludes):
+                        label = '⚡ Авто-зеркало HTTPS' if stream_url.startswith('https://') else '⚡ Авто-зеркало HD'
+                        if not any(u == stream_url for _, u in discovered[ch_id]):
+                            discovered[ch_id].append((label, stream_url))
+
+    return discovered
+
 
 def harvest_live_streams():
-    """Verify candidate pools and pick working streams for every channel."""
-    print("=== [Stream Engine] Verifying all channel streams in parallel ===")
-    verified_channels = []
+    """Verify candidate pools + community mirrors with deep segment checks."""
+    print("=== [Stream Engine] Discovering and deep-verifying all channel streams ===")
+    community = fetch_community_candidates()
 
-    # Flatten stream check tasks
+    # Merge curated candidates + discovered community candidates (curated order preserved first)
+    all_candidates = {}
     tasks = []
     for ch_id, ch_info in CHANNEL_CANDIDATES.items():
-        for name, url in ch_info['urls']:
-            tasks.append((ch_id, name, url))
+        merged = []
+        seen_urls = set()
+        extra = [APK_ONLY_CANDIDATES[ch_id]] if ch_id in APK_ONLY_CANDIDATES else []
+        for name, url in ch_info['urls'] + community.get(ch_id, []) + extra:
+            if url not in seen_urls:
+                seen_urls.add(url)
+                merged.append((name, url))
+                tasks.append((ch_id, name, url))
+        all_candidates[ch_id] = merged
 
     results = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as executor:
-        future_to_task = {executor.submit(check_stream, url): (ch_id, name, url) for ch_id, name, url in tasks}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+        future_to_task = {executor.submit(check_stream_deep, url, 6): (ch_id, name, url) for ch_id, name, url in tasks}
         for future in concurrent.futures.as_completed(future_to_task):
             ch_id, name, url = future_to_task[future]
             try:
                 results[(ch_id, url)] = future.result()
-            except Exception as e:
-                results[(ch_id, url)] = False
+            except Exception:
+                results[(ch_id, url)] = (False, False)
 
-    # Build final structured channels STRICTLY PRESERVING candidate priority order
+    verified_channels = []
     for ch_id, ch_info in CHANNEL_CANDIDATES.items():
-        streams = []
-        for name, url in ch_info['urls']:
-            if results.get((ch_id, url), False):
-                streams.append({'name': name, 'url': url})
-                print(f"  [OK] {ch_id} -> {name}: {url}")
+        https_browser = []
+        http_streams = []
+        apk_streams = []
+        for name, url in all_candidates[ch_id]:
+            alive, browser_ready = results.get((ch_id, url), (False, False))
+            if alive:
+                entry = {'name': name, 'url': url}
+                if 'ultrastream.vip' in url:
+                    apk_streams.append(entry)
+                elif browser_ready:
+                    https_browser.append(entry)
+                else:
+                    http_streams.append(entry)
+                print(f"  [LIVE] {ch_id} -> {name} ({'HTTPS+CORS' if browser_ready else 'HTTP/Native'}): {url}")
             else:
-                print(f"  [FAIL] {ch_id} -> {name}: {url}")
+                print(f"  [DEAD] {ch_id} -> {name}: {url}")
 
-        # If no server responded, keep primary candidate as fallback
+        # Always rank browser-compatible HTTPS+CORS first, then HTTP, then APK-native
+        streams = https_browser + http_streams + apk_streams
+
+        # Keep tvdosug fallback if CI IP gets temporarily rate-limited on tvdosug
         if not streams:
-            print(f"  [WARN] No online stream for {ch_id}, preserving fallback.")
+            print(f"  [WARN] No CI-reachable stream for {ch_id}, keeping primary fallback.")
             streams = [{'name': ch_info['urls'][0][0], 'url': ch_info['urls'][0][1]}]
 
         verified_channels.append({
@@ -305,13 +486,11 @@ def harvest_live_streams():
 
     return verified_channels
 
-import datetime
 
 def update_channels_json(verified_channels):
-    """Write channels.json for dynamic in-app fetching."""
     out_path = os.path.join(REPO_DIR, 'channels.json')
     data = {
-        'version': '1.0.0',
+        'version': '1.1.0',
         'updated_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'channels': verified_channels
     }
@@ -319,8 +498,8 @@ def update_channels_json(verified_channels):
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(f"Saved: {out_path}")
 
+
 def update_m3u_playlist(verified_channels):
-    """Generate sport.m3u8 playlist for external IPTV players."""
     out_path = os.path.join(REPO_DIR, 'sport.m3u8')
     lines = ['#EXTM3U', '#EXT-X-VERSION:3', '']
     for ch in verified_channels:
@@ -333,8 +512,8 @@ def update_m3u_playlist(verified_channels):
         f.write('\n'.join(lines) + '\n')
     print(f"Saved: {out_path}")
 
+
 def update_msx_json_files(verified_channels):
-    """Update start.json, default.json, menu.json, msx.json, start_local.json with verified streams."""
     stream_map = {ch['name']: ch['streams'][0]['url'] for ch in verified_channels if ch['streams']}
 
     start_json_path = os.path.join(REPO_DIR, 'start.json')
@@ -352,19 +531,20 @@ def update_msx_json_files(verified_channels):
                     if title in stream_map:
                         item['action'] = f"[settings:validate_links:0|video:{stream_map[title]}]"
 
-    # Write to all JSON targets in msx_repo
     for fname in ['start.json', 'default.json', 'menu.json', 'msx.json', 'start_local.json']:
         p = os.path.join(REPO_DIR, fname)
         with open(p, 'w', encoding='utf-8') as f:
             json.dump(start_data, f, ensure_ascii=False, indent=2)
         print(f"Saved MSX file: {p}")
 
+
 def main():
     verified_channels = harvest_live_streams()
     update_channels_json(verified_channels)
     update_m3u_playlist(verified_channels)
     update_msx_json_files(verified_channels)
-    print("=== [Stream Engine] All streams verified and files generated successfully! ===")
+    print("=== [Stream Engine] Deep verification and update complete! ===")
+
 
 if __name__ == '__main__':
     main()

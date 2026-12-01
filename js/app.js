@@ -59,7 +59,7 @@
         return fetch(url, options);
     }
 
-    // 1. Static Sports TV Channels (24/7 Verified IPTV Streams with Authentic Official Logos & Redundant Mirrors)
+    // 1. Static Sports TV Channels (24/7 Verified IPTV Streams - Auto-refreshed via channels.json)
     let tvChannels = [
         {
                 "id": "ch-matchtv",
@@ -70,16 +70,16 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Flussonic HD)",
+                                "name": "⚡ Сервер 1 (Официальный HTTPS)",
+                                "url": "https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8"
+                        },
+                        {
+                                "name": "⚡ Сервер 2 (Flussonic HTTPS)",
                                 "url": "https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Официальный HD)",
-                                "url": "http://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 3 (Uplink KZ)",
-                                "url": "https://fs.uplink.kz/match/mono.m3u8?token=onlinetv2"
+                                "name": "⚡ Сервер 3 (Direct HD)",
+                                "url": "http://178.134.1.158:8081/matchtv/index.m3u8"
                         }
                 ]
         },
@@ -92,16 +92,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Flussonic HD)",
+                                "name": "⚡ Сервер 1 (Flussonic HTTPS)",
                                 "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Резерв HD)",
+                                "name": "⚡ Сервер 2 (Direct HD)",
                                 "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 3 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/58793/hlsx/pl.m3u8"
                         }
                 ]
         },
@@ -114,12 +110,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD)",
-                                "url": "https://stream8.cinerama.uz/1243/index.m3u8"
+                                "name": "⚡ Сервер 1 (TVDosug HD)",
+                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 3 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8"
+                                "name": "⚡ Сервер 2 (APK Native HD)",
+                                "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
                         }
                 ]
         },
@@ -136,8 +132,8 @@
                                 "url": "http://31.148.5.241/Match_Football_1_HD/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/52846/hlsx/pl.m3u8"
+                                "name": "⚡ Сервер 2 (Direct HD)",
+                                "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
                         }
                 ]
         },
@@ -176,8 +172,8 @@
                                 "url": "http://185.57.68.33/110/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 3 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/48756/hlsx/pl.m3u8"
+                                "name": "⚡ Сервер 3 (Direct HD)",
+                                "url": "http://176.100.46.245:90/matchfootball3/index.m3u8"
                         }
                 ]
         },
@@ -190,12 +186,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD)",
-                                "url": "https://stream8.cinerama.uz/1263/tracks-v1a1/mono.m3u8"
+                                "name": "⚡ Сервер 1 (Direct HD)",
+                                "url": "http://178.134.1.158:8081/setanta1/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Splay HD)",
-                                "url": "http://vod.splay.uz/live_splay/original/Setanta1HD/tracks-v1a1/mono.m3u8"
+                                "name": "⚡ Сервер 2 (APK Native HD)",
+                                "url": "https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8"
                         }
                 ]
         },
@@ -208,12 +204,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD)",
-                                "url": "https://stream8.cinerama.uz/1264/tracks-v1a1/mono.m3u8"
+                                "name": "⚡ Сервер 1 (Direct HD)",
+                                "url": "http://85.117.61.84/setanta2/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Splay HD)",
-                                "url": "http://vod.splay.uz/live_splay/original/Setanta2HD/tracks-v1a1/mono.m3u8"
+                                "name": "⚡ Сервер 2 (Setanta 3 HD)",
+                                "url": "http://85.117.61.84/setanta3/index.m3u8"
                         }
                 ]
         },
@@ -226,12 +222,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Белтелеком HD)",
+                                "name": "⚡ Сервер 1 (Белтелеком HTTPS)",
                                 "url": "https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/82294/hlsx/pl.m3u8"
+                                "name": "⚡ Сервер 2 (Белтелеком Резерв HTTPS)",
+                                "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8"
                         }
                 ]
         },
@@ -244,11 +240,11 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD 1080p)",
+                                "name": "⚡ Сервер 1 (Full HD 1080p HTTPS)",
                                 "url": "https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (HD 720p)",
+                                "name": "⚡ Сервер 2 (HD 720p HTTPS)",
                                 "url": "https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live_720.m3u8"
                         }
                 ]
@@ -262,20 +258,20 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD 1080p)",
-                                "url": "https://stream8.cinerama.uz/1439/tracks-v1a1/mono.m3u8"
+                                "name": "⚡ Сервер 1 (HTTPS Full HD)",
+                                "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Резерв HD)",
-                                "url": "https://s7.iptv-24.net/1439/playlist.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 3 (Splay HD)",
-                                "url": "http://vod.splay.uz/live_splay/original/Eurosport/tracks-v1a1/mono.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 4 (Direct HD)",
+                                "name": "⚡ Сервер 2 (Direct HD)",
                                 "url": "http://31.148.5.241/Eurosport_1_HD/index.m3u8"
+                        },
+                        {
+                                "name": "⚡ Сервер 3 (Direct 141 HD)",
+                                "url": "http://141.94.193.53:80/Eurosport_1_HD/index.m3u8"
+                        },
+                        {
+                                "name": "⚡ Сервер 4 (Direct 178 HD)",
+                                "url": "http://178.134.1.158:8081/eurosport/index.m3u8"
                         }
                 ]
         },
@@ -288,16 +284,16 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD 1080p)",
-                                "url": "https://stream8.cinerama.uz/1452/index.m3u8"
+                                "name": "⚡ Сервер 1 (HTTPS Full HD)",
+                                "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Резерв HD)",
-                                "url": "https://s7.iptv-24.net/1452/playlist.m3u8"
+                                "name": "⚡ Сервер 2 (Direct 141 HD)",
+                                "url": "http://141.94.193.53:80/Eurosport_2_HD/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 3 (Splay HD)",
-                                "url": "http://vod.splay.uz/live_splay/original/Eurosport2HD/tracks-v1a1/mono.m3u8"
+                                "name": "⚡ Сервер 3 (HTTPS Резерв)",
+                                "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_en/live.livx/playlist.m3u8"
                         }
                 ]
         },
@@ -310,16 +306,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Uplink KZ HD)",
-                                "url": "https://fs.uplink.kz/khl_prime/mono.m3u8?token=onlinetv2"
-                        },
-                        {
-                                "name": "⚡ Сервер 2 (Cinerama HD)",
-                                "url": "https://stream8.cinerama.uz/1422/tracks-v1a1/mono.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 3 (Flussonic HD)",
+                                "name": "⚡ Сервер 1 (Flussonic HTTPS)",
                                 "url": "https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8"
+                        },
+                        {
+                                "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
+                                "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
                         }
                 ]
         },
@@ -332,12 +324,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD)",
-                                "url": "https://stream8.cinerama.uz/1229/index.m3u8"
+                                "name": "⚡ Сервер 1 (Direct HD)",
+                                "url": "http://31.148.5.241/Viasat_Sport/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Direct HD)",
-                                "url": "http://31.148.5.241/Viasat_Sport/index.m3u8"
+                                "name": "⚡ Сервер 2 (Резерв HD)",
+                                "url": "http://178.134.1.158:8081/viasatsport/index.m3u8"
                         }
                 ]
         },
@@ -378,11 +370,7 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Cinerama HD)",
-                                "url": "https://stream8.cinerama.uz/1226/index.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 2 (Sofast HD)",
+                                "name": "⚡ Сервер 1 (Sofast HTTPS)",
                                 "url": "https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8"
                         }
                 ]
@@ -396,7 +384,7 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD 1080p)",
+                                "name": "⚡ Сервер 1 (OTCNet HTTPS 1080p)",
                                 "url": "https://live-3.otcnet.ru/sportivny/index.m3u8"
                         }
                 ]
@@ -424,12 +412,8 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Flussonic HD)",
+                                "name": "⚡ Сервер 1 (Flussonic HTTPS)",
                                 "url": "https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 2 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/26338/hlsx/pl.m3u8"
                         }
                 ]
         },
@@ -442,12 +426,8 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Flussonic HD)",
+                                "name": "⚡ Сервер 1 (Flussonic HTTPS)",
                                 "url": "https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 2 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/47/hlsx/pl.m3u8"
                         }
                 ]
         },
@@ -460,12 +440,16 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Flussonic HD)",
+                                "name": "⚡ Сервер 1 (Flussonic HTTPS)",
                                 "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
                         },
                         {
                                 "name": "⚡ Сервер 2 (1080p 50 FPS)",
                                 "url": "http://31.148.5.241/kanal_3/index.m3u8"
+                        },
+                        {
+                                "name": "⚡ Сервер 3 (APK Native HD)",
+                                "url": "https://t7.ultrastream.vip/marena/index.m3u8"
                         }
                 ]
         }
@@ -625,13 +609,20 @@
     // Resolves CDN3 / .php stream wrappers to valid direct HLS manifest URLs
     const CDN3_STREAM_MAP = {
         'mtv.php': 'https://t5.ultrastream.vip/mtv_laliga/index.m3u8',
+        'm1.php': 'https://t5.ultrastream.vip/m1_laliga/index.m3u8',
+        'm2.php': 'https://t5.ultrastream.vip/m2_laliga/index.m3u8',
+        'setanta1.php': 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8',
+        'setantaprem.php': 'https://t5.ultrastream.vip/SETANTAPREM/index.m3u8',
+        'sss5.php': 'https://t6.ultrastream.vip/sss5/index.m3u8',
+        'football.php': 'https://t6.ultrastream.vip/FOOTBALLRU/index.m3u8',
+        'dazne1.php': 'https://t7.ultrastream.vip/dazn1/index.m3u8',
         'mp.php': 'https://t5.ultrastream.vip/matchprem/index.m3u8',
         'marena.php': 'https://t7.ultrastream.vip/marena/index.m3u8',
         'start.php': 'https://t5.ultrastream.vip/Start/index.m3u8',
         'khl.php': 'https://t5.ultrastream.vip/KHL/index.m3u8',
         'b5.php': 'https://t7.ultrastream.vip/b5/index.m3u8',
-        'footballokko.php': 'https://t6.ultrastream.vip/footbolokko/index.m3u8',
-        'okko-sport.php': 'https://t6.ultrastream.vip/footbolokko/index.m3u8',
+        'footballokko.php': 'https://t6.ultrastream.vip/okkosport/index.m3u8',
+        'okko-sport.php': 'https://t6.ultrastream.vip/okkosport/index.m3u8',
         'reserv1.php': 'https://t6.ultrastream.vip/reserv1/index.m3u8',
         'reserv2.php': 'https://t6.ultrastream.vip/reserv2/index.m3u8',
         'reserv4.php': 'https://t6.ultrastream.vip/reserv4/index.m3u8',
@@ -657,7 +648,7 @@
     function resolveCdn3Fast(url) {
         if (!url || typeof url !== 'string') return url;
         if (url.includes('.m3u8') || url.includes('.mp4')) return url;
-        if (url.includes('/CDN3/') || url.includes('.php')) {
+        if (url.includes('/CDN3/') || url.includes('/stream3/') || url.includes('/PT/') || url.includes('.php')) {
             const filename = url.split('/').pop().split('?')[0].toLowerCase();
             if (CDN3_STREAM_MAP[filename]) {
                 return CDN3_STREAM_MAP[filename];
@@ -672,13 +663,21 @@
         return url;
     }
 
-    // Extracts real manifest URL directly from player HTML
+    // Extracts real manifest URL (.m3u8 / .mp4) directly from player HTML, never HTML embed URLs
     function extractStreamFromHtml(html) {
         if (!html || typeof html !== 'string') return null;
-        const m = html.match(/file:\s*["']([^"']+)["']/i);
-        if (m && m[1]) return m[1];
-        const m2 = html.match(/["'](https?:\/\/[^"']+\.m3u8[^"']*)["']/i);
-        if (m2 && m2[1]) return m2[1];
+        const m3u8Match = html.match(/["'](https?:\/\/[^"']+\.m3u8[^"']*)["']/i);
+        if (m3u8Match && m3u8Match[1]) return m3u8Match[1];
+        const fileMatch = html.match(/file:\s*["']([^"']+\.(?:m3u8|mp4)[^"']*)["']/i);
+        if (fileMatch && fileMatch[1]) return fileMatch[1];
+        return null;
+    }
+
+    // Extracts embeddable iframe URL (e.g. vk.ru/video_ext.php) for web browsers when direct HLS is geo/UA locked
+    function extractIframeFromHtml(html) {
+        if (!html || typeof html !== 'string') return null;
+        const vkMatch = html.match(/["'](https?:\/\/vk\.(?:ru|com)\/video_ext\.php[^"']+)["']/i);
+        if (vkMatch && vkMatch[1]) return vkMatch[1];
         return null;
     }
 
@@ -868,6 +867,8 @@
 
             // Stream Mirrors Discovery & Automatic Fallbacks
             const streams = [];
+            const minsToStart = startDate ? Math.round((startDate.getTime() - now.getTime()) / 60000) : 9999;
+            const isNearStartOrLive = isLive || (!isFinished && minsToStart <= 20);
 
             // 1. Primary match stream and genuine CDN edge mirrors
             if (m.stream && typeof m.stream === 'string' && m.stream.startsWith('http')) {
@@ -877,6 +878,15 @@
                     url: resolvedMain,
                     rawUrl: m.stream
                 });
+
+                // Web browser HTTPS embed fallback for liveone.top matches
+                if (m.stream.includes('liveone.top/')) {
+                    streams.push({
+                        name: '⚡ Веб-плеер (HTTPS)',
+                        url: m.stream,
+                        isIframe: true
+                    });
+                }
 
                 // Auto-discover alternative edge CDNs (t5, t6, t7) for ultrastream sources
                 if (resolvedMain.includes('.ultrastream.vip/')) {
@@ -895,29 +905,39 @@
             // 2. Alternative player variants from API
             if (Array.isArray(m.player_variants)) {
                 m.player_variants.forEach(v => {
-                    if (typeof v === 'string' && v.startsWith('http') && v !== m.stream && !v.includes('vkvideo.ru')) {
-                        const resolvedVar = resolveCdn3Fast(v);
-                        if (!streams.some(s => s.url === resolvedVar)) {
+                    if (typeof v === 'string' && v.startsWith('http') && v !== m.stream) {
+                        if (v.includes('vkvideo.ru') || v.includes('vk.ru/video_ext')) {
                             streams.push({
-                                name: `⚡ Резерв ${streams.length}`,
-                                url: resolvedVar,
-                                rawUrl: v
+                                name: `⚡ Веб-плеер ${streams.length}`,
+                                url: v,
+                                isIframe: true
                             });
+                        } else {
+                            const resolvedVar = resolveCdn3Fast(v);
+                            if (!streams.some(s => s.url === resolvedVar)) {
+                                streams.push({
+                                    name: `⚡ Резерв ${streams.length}`,
+                                    url: resolvedVar,
+                                    rawUrl: v
+                                });
+                            }
                         }
                     }
                 });
             }
 
-            // 3. Guaranteed tournament broadcast fallbacks (if primary stream is dead or blocked)
-            const fallbacks = getFallbackMirrorsForTournament(tournament.groupKey);
-            fallbacks.forEach(fb => {
-                if (!streams.some(s => s.url === fb.url)) {
-                    streams.push({
-                        name: `⚡ Резерв ${streams.length}`,
-                        url: fb.url
-                    });
-                }
-            });
+            // 3. Guaranteed tournament broadcast fallbacks ONLY for live/imminent matches
+            if (isNearStartOrLive) {
+                const fallbacks = getFallbackMirrorsForTournament(tournament.groupKey);
+                fallbacks.forEach(fb => {
+                    if (!streams.some(s => s.url === fb.url)) {
+                        streams.push({
+                            name: fb.name ? `📺 ${fb.name}` : `⚡ Резерв ${streams.length}`,
+                            url: fb.url
+                        });
+                    }
+                });
+            }
 
             parsed.push({
                 id: `var-${m.id || Math.random().toString(36).substring(2)}`,
@@ -987,7 +1007,7 @@
         let rawMatches = null;
 
         for (const domain of domains) {
-            const url = `https://${domain}/api/matchlist?limit=150`;
+            const url = `https://${domain}/api/matchlist?limit=500`;
             try {
                 const res = await fetchWithTimeout(url, {
                     headers: { 'Accept': 'application/json' }
@@ -1179,7 +1199,9 @@
         }
 
         card.addEventListener('click', () => {
-            if (item.isChannel || item.isLive || (item.streams && item.streams.length > 0)) {
+            const nowMs = Date.now();
+            const isNearStart = item.startDate && ((item.startDate.getTime() - nowMs) <= 20 * 60 * 1000);
+            if (item.isChannel || item.isLive || (!item.isFinished && isNearStart && item.streams && item.streams.length > 0)) {
                 openPlayer(item);
             } else {
                 openPrematch(item);
@@ -1504,123 +1526,169 @@
     // =========================================================================
     // Dynamic Stream Harvester & Autonomous Self-Healing Resolver
     // =========================================================================
-    const DYNAMIC_CACHE_KEY = 'footdroid_dynamic_streams_v7';
+    const DYNAMIC_CACHE_KEY = 'footdroid_dynamic_streams_v8';
     let dynamicStreamPool = {};
 
     try {
+        localStorage.removeItem('footdroid_dynamic_streams_v7');
+        localStorage.removeItem('footdroid_cached_channels_v2');
         const cached = localStorage.getItem(DYNAMIC_CACHE_KEY);
         if (cached) dynamicStreamPool = JSON.parse(cached);
     } catch(e) {}
 
-    // Verified Channel Clusters (Only Authentic Working Streams)
+    // Verified Channel Clusters (Cleaned of dead hosts; HTTPS prioritized)
     const CLUSTER_FALLBACKS = {
         'ch-matchtv': [
-            { name: '⚡ Резерв 1 (Официальный HD)', url: 'http://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8' }
+            { name: '⚡ Резерв 1 (Официальный HTTPS)', url: 'https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8' },
+            { name: '⚡ Резерв 2 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8' },
+            { name: '⚡ Резерв 3 (Direct HD)', url: 'http://178.134.1.158:8081/matchtv/index.m3u8' }
         ],
         'ch-premier': [
-            { name: '⚡ Резерв HD', url: 'http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8' }
+            { name: '⚡ Резерв 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8' },
+            { name: '⚡ Резерв 2 (Direct HD)', url: 'http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8' },
+            { name: '⚡ Резерв 3 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/58793/hlsx/pl.m3u8' }
         ],
         'ch-okko': [
-            { name: '⚡ Резерв 1 (1080p)', url: 'http://stream.mcquack.net/188/index.m3u8' }
+            { name: '⚡ Резерв 1 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8' },
+            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t6.ultrastream.vip/okkosport/index.m3u8' }
         ],
         'ch-futbol1': [
-            { name: '⚡ Сервер 1 (Full HD)', url: 'http://stream.mcquack.net/130/index.m3u8' }
+            { name: '⚡ Сервер 1 (Full HD)', url: 'http://31.148.5.241/Match_Football_1_HD/index.m3u8' },
+            { name: '⚡ Резерв 2 (Direct HD)', url: 'http://185.121.1.163:8083/FootballHD/index.m3u8' },
+            { name: '⚡ Резерв 3 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/52846/hlsx/pl.m3u8' }
         ],
         'ch-futbol2': [
-            { name: '⚡ Сервер 1 (Full HD)', url: 'http://stream.mcquack.net/142/index.m3u8' }
+            { name: '⚡ Сервер 1 (Full HD)', url: 'http://31.148.5.241/Match_Football_2_HD/index.m3u8' },
+            { name: '⚡ Резерв 2 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/35647/hlsx/pl.m3u8' }
         ],
         'ch-futbol3': [
-            { name: '⚡ Резерв HD', url: 'http://185.57.68.33/110/index.m3u8' }
+            { name: '⚡ Сервер 1 (Full HD)', url: 'http://31.148.5.241/Match_Football_3_HD/index.m3u8' },
+            { name: '⚡ Резерв 2 (Direct HD)', url: 'http://185.57.68.33/110/index.m3u8' },
+            { name: '⚡ Резерв 3 (Direct 176 HD)', url: 'http://176.100.46.245:90/matchfootball3/index.m3u8' }
         ],
         'ch-setanta1': [
-            { name: '⚡ Резерв 1 (Full HD)', url: 'http://stream.mcquack.net/234/index.m3u8' }
+            { name: '⚡ Сервер 1 (Direct HD)', url: 'http://178.134.1.158:8081/setanta1/index.m3u8' },
+            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8' }
         ],
         'ch-setanta2': [
-            { name: '⚡ Резерв 1 (Full HD)', url: 'http://stream.mcquack.net/235/index.m3u8' }
+            { name: '⚡ Сервер 1 (Direct HD)', url: 'http://85.117.61.84/setanta2/index.m3u8' },
+            { name: '⚡ Резерв 2 (Setanta 3 HD)', url: 'http://85.117.61.84/setanta3/index.m3u8' }
         ],
         'ch-bt5': [
-            { name: '⚡ Сервер 1 (1080p)', url: 'http://stream.mcquack.net/33/index.m3u8' }
+            { name: '⚡ Резерв 1 (Белтелеком HTTPS)', url: 'https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8' },
+            { name: '⚡ Резерв 2 (Белтелеком 2 HTTPS)', url: 'https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8' }
         ],
         'ch-wwe': [
             { name: '⚡ Резерв HD', url: 'https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live_720.m3u8' }
         ],
         'ch-euro1': [
-            { name: '⚡ Резерв HD', url: 'http://178.134.1.158:8081/eurosport/index.m3u8' }
+            { name: '⚡ Резерв 1 (HTTPS Full HD)', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8' },
+            { name: '⚡ Резерв 2 (Direct HD)', url: 'http://31.148.5.241/Eurosport_1_HD/index.m3u8' },
+            { name: '⚡ Резерв 3 (Direct 141 HD)', url: 'http://141.94.193.53:80/Eurosport_1_HD/index.m3u8' },
+            { name: '⚡ Резерв 4 (Direct 178 HD)', url: 'http://178.134.1.158:8081/eurosport/index.m3u8' }
         ],
         'ch-euro2': [
-            { name: '⚡ Резерв HD', url: 'https://s7.iptv-24.net/1452/playlist.m3u8' }
+            { name: '⚡ Резерв 1 (HTTPS Full HD)', url: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8' },
+            { name: '⚡ Резерв 2 (Direct 141 HD)', url: 'http://141.94.193.53:80/Eurosport_2_HD/index.m3u8' }
         ],
         'ch-khl': [
-            { name: '⚡ Резерв 1 (Full HD)', url: 'https://stream8.cinerama.uz/1422/index.m3u8' }
+            { name: '⚡ Резерв 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8' },
+            { name: '⚡ Резерв 2 (OTCNet Hockey HTTPS)', url: 'https://live-3.otcnet.ru/hockey/index.m3u8' }
         ],
         'ch-viju': [
-            { name: '⚡ Резерв HD', url: 'http://46.53.200.153:7777/play/a01l/index.m3u8' }
+            { name: '⚡ Сервер 1 (Direct HD)', url: 'http://31.148.5.241/Viasat_Sport/index.m3u8' },
+            { name: '⚡ Резерв 2 (Direct 178 HD)', url: 'http://178.134.1.158:8081/viasatsport/index.m3u8' }
         ],
         'ch-udar': [
-            { name: '⚡ Сервер 1 (1080p)', url: 'http://stream.mcquack.net/279/index.m3u8' }
+            { name: '⚡ Сервер 1 (TVDosug 1080p)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8' }
         ],
         'ch-boxtv': [
-            { name: '⚡ Сервер 1 (Full HD)', url: 'http://stream.mcquack.net/154/index.m3u8' }
+            { name: '⚡ Сервер 1 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8' }
         ],
         'ch-mmatv': [
-            { name: '⚡ Резерв HD', url: 'https://stream8.cinerama.uz/1226/index.m3u8' }
+            { name: '⚡ Резерв 1 (Sofast HTTPS)', url: 'https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8' }
         ],
         'ch-sportivny': [
-            { name: '⚡ Сервер 1 (Full HD)', url: 'https://live-3.otcnet.ru/sportivny/index.m3u8' }
+            { name: '⚡ Сервер 1 (OTCNet HTTPS)', url: 'https://live-3.otcnet.ru/sportivny/index.m3u8' }
         ],
         'ch-boets': [
-            { name: '⚡ Сервер 1 (Full HD)', url: 'http://stream.mcquack.net/112/index.m3u8' }
+            { name: '⚡ Сервер 1 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8' }
         ],
         'ch-strana': [
-            { name: '⚡ Сервер 1 (1080p)', url: 'http://stream.mcquack.net/143/index.m3u8' }
+            { name: '⚡ Сервер 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8' }
         ],
         'ch-igra': [
-            { name: '⚡ Сервер 1 (1080p)', url: 'http://stream.mcquack.net/188/index.m3u8' }
+            { name: '⚡ Сервер 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8' }
         ],
         'ch-arena': [
-            { name: '⚡ Резерв HD', url: 'https://stream8.cinerama.uz/1243/index.m3u8' }
+            { name: '⚡ Сервер 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8' },
+            { name: '⚡ Резерв 2 (Direct HD)', url: 'http://31.148.5.241/kanal_3/index.m3u8' },
+            { name: '⚡ Резерв 3 (APK Native HD)', url: 'https://t7.ultrastream.vip/marena/index.m3u8' }
         ]
     };
 
+    const M3U_CHANNEL_MATCHERS = [
+        { id: 'ch-matchtv', terms: ['матч тв', 'матч!', 'match tv', 'match!'], exclude: ['премьер', 'premier', 'футбол', 'football', 'боец', 'boets', 'арена', 'arena', 'игра', 'igra', 'страна', 'strana', 'планета', 'planeta', 'ultra', 'match4'] },
+        { id: 'ch-premier', terms: ['матч премьер', 'матч! премьер', 'match premier', 'match! premier'] },
+        { id: 'ch-okko', terms: ['okko спорт', 'окко спорт', 'okko sport'], exclude: ['setanta'] },
+        { id: 'ch-futbol1', terms: ['матч! футбол 1', 'матч футбол 1', 'match! football 1', 'match football 1'] },
+        { id: 'ch-futbol2', terms: ['матч! футбол 2', 'матч футбол 2', 'match! football 2', 'match football 2'] },
+        { id: 'ch-futbol3', terms: ['матч! футбол 3', 'матч футбол 3', 'match! football 3', 'match football 3'] },
+        { id: 'ch-setanta1', terms: ['setanta sports 1', 'setanta 1', 'сетанта 1'], exclude: ['ukraine', 'setanta 2', 'setanta 3'] },
+        { id: 'ch-setanta2', terms: ['setanta sports 2', 'setanta 2', 'сетанта 2'], exclude: ['ukraine'] },
+        { id: 'ch-bt5', terms: ['беларусь 5', 'belarus 5'] },
+        { id: 'ch-euro1', terms: ['eurosport 1', 'евроспорт 1'], exclude: ['polska', 'hungary', 'czech', 'romania', 'bulgaria', 'serbia', 'spain', 'portugal', 'germany', 'turkiye'] },
+        { id: 'ch-euro2', terms: ['eurosport 2', 'евроспорт 2'], exclude: ['polska', 'hungary', 'czech', 'romania', 'bulgaria', 'serbia', 'spain', 'portugal', 'germany', 'turkiye'] },
+        { id: 'ch-khl', terms: ['khl prime', 'кхл prime', 'кхл прайм', 'кхл khl'] },
+        { id: 'ch-viju', terms: ['viju+ sport', 'viju sport', 'viasat sport'] },
+        { id: 'ch-udar', terms: ['удар', 'udar'] },
+        { id: 'ch-boxtv', terms: ['бокс тв', 'box tv'] },
+        { id: 'ch-mmatv', terms: ['mma-tv', 'mma tv'] },
+        { id: 'ch-sportivny', terms: ['спортивный', 'sportivny'] },
+        { id: 'ch-boets', terms: ['матч! боец', 'матч боец', 'match! boets'] },
+        { id: 'ch-strana', terms: ['матч! страна', 'матч страна', 'match! strana'] },
+        { id: 'ch-igra', terms: ['матч! игра', 'матч игра', 'match! igra'] },
+        { id: 'ch-arena', terms: ['матч! арена', 'матч арена', 'match! arena'] }
+    ];
+
     async function harvestOnlineStreams() {
         console.log('[StreamHarvester] Automated online discovery started...');
+        // 1. Refresh latest verified channels.json from GitHub cloud first
+        await loadDynamicChannels();
+
         const endpoints = [
-            'https://varline.store/api/matchlist?limit=500',
-            'https://lsport.vip/api/matchlist?limit=500',
-            'https://iptv-org.github.io/iptv/countries/ru.m3u'
+            'https://raw.githubusercontent.com/ngrch/iptv/main/ru.m3u',
+            'https://iptv-org.github.io/iptv/countries/ru.m3u',
+            'https://iptv-org.github.io/iptv/categories/sports.m3u'
         ];
 
         for (const ep of endpoints) {
             try {
-                const res = await fetchWithTimeout(ep, {}, 6000);
+                const res = await fetchWithTimeout(ep, {}, 6500);
                 if (!res.ok) continue;
-
-                if (ep.endsWith('.m3u')) {
-                    const text = await res.text();
-                    const lines = text.split('\n');
-                    for (let i = 0; i < lines.length; i++) {
-                        const line = lines[i];
-                        const nextLine = lines[i+1] ? lines[i+1].trim() : '';
-                        if (line.startsWith('#EXTINF') && nextLine.startsWith('http')) {
-                            if (line.includes('MatchPremier') || line.includes('Матч Премьер')) {
-                                addStreamToPool('ch-premier', nextLine, '⚡ Онлайн Резерв');
-                            } else if ((line.includes('Okko') || line.includes('Окко')) && !nextLine.toLowerCase().includes('setanta')) {
-                                addStreamToPool('ch-okko', nextLine, '⚡ Онлайн Резерв');
-                            }
+                const text = await res.text();
+                const lines = text.split('\n');
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (!line.startsWith('#EXTINF')) continue;
+                    const low = line.toLowerCase();
+                    let nextUrl = null;
+                    for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
+                        const cand = lines[j].trim();
+                        if (cand.startsWith('#EXTINF')) break;
+                        if (cand.startsWith('http')) {
+                            nextUrl = cand;
+                            break;
                         }
                     }
-                } else {
-                    const data = await res.json();
-                    if (Array.isArray(data)) {
-                        data.forEach(m => {
-                            if (m.stream && typeof m.stream === 'string') {
-                                if (m.stream.includes('mp.php')) {
-                                    addStreamToPool('ch-premier', 'https://t5.ultrastream.vip/matchprem/index.m3u8', '⚡ Matchtvlive CDN');
-                                } else if (m.stream.includes('okko-sport.php') || m.stream.includes('footballokko.php')) {
-                                    addStreamToPool('ch-okko', 'https://t6.ultrastream.vip/okkosport/index.m3u8', '⚡ Okko Live');
-                                }
-                            }
-                        });
+                    if (!nextUrl || nextUrl.includes('stream.mcquack.net') || nextUrl.includes('stream8.cinerama.uz')) continue;
+
+                    for (const matcher of M3U_CHANNEL_MATCHERS) {
+                        const hasMatch = matcher.terms.some(t => low.includes(t));
+                        const hasExclude = matcher.exclude && matcher.exclude.some(e => low.includes(e));
+                        if (hasMatch && !hasExclude) {
+                            addStreamToPool(matcher.id, nextUrl, nextUrl.startsWith('https://') ? '⚡ Онлайн HTTPS' : '⚡ Онлайн Резерв');
+                        }
                     }
                 }
             } catch (err) {
@@ -1635,6 +1703,7 @@
 
     function addStreamToPool(channelId, url, name) {
         if (!url || typeof url !== 'string') return;
+        if (url.includes('stream.mcquack.net')) return;
         if (!dynamicStreamPool[channelId]) dynamicStreamPool[channelId] = [];
         if (!dynamicStreamPool[channelId].some(s => s.url === url)) {
             dynamicStreamPool[channelId].push({ name: name || '⚡ Онлайн Резерв', url: url });
@@ -1645,88 +1714,109 @@
     const deadStreamUrls = new Set();
 
     function buildUnifiedStreamPool(item) {
-        const pool = [];
+        const httpsPool = [];
+        const httpPool = [];
         const seenUrls = new Set();
+        const isHttpsWeb = !isNativeAndroid && window.location.protocol === 'https:';
 
-        const addCandidate = (url, name) => {
+        const addCandidate = (url, name, isIframe = false) => {
             if (!url || typeof url !== 'string') return;
             const cleanUrl = url.trim();
-            // Automatically exclude known dead streams and duplicates
             if (deadStreamUrls.has(cleanUrl) || seenUrls.has(cleanUrl)) return;
+            if (cleanUrl.includes('stream.mcquack.net')) return;
+            // In web browsers on HTTPS, raw ultrastream.vip URLs always fail 403 (UA/Referer locked)
+            if (isHttpsWeb && !isIframe && cleanUrl.includes('ultrastream.vip')) return;
             seenUrls.add(cleanUrl);
-            pool.push({
-                name: name || (pool.length === 0 ? '⚡ Основной поток' : `⚡ Резерв ${pool.length}`),
-                url: cleanUrl
-            });
+            const entry = {
+                name: name || ((httpsPool.length + httpPool.length) === 0 ? '⚡ Основной поток' : `⚡ Резерв ${httpsPool.length + httpPool.length}`),
+                url: cleanUrl,
+                isIframe: !!isIframe
+            };
+            if (cleanUrl.startsWith('https://')) {
+                httpsPool.push(entry);
+            } else {
+                httpPool.push(entry);
+            }
         };
 
-        // 1. Primary item streams (HIGHEST PRIORITY - always placed first)
+        // 1. Primary item streams
         if (Array.isArray(item.streams)) {
-            item.streams.forEach((s, idx) => addCandidate(s.url, s.name));
+            item.streams.forEach(s => addCandidate(s.url, s.name, s.isIframe));
         }
 
         // 2. Verified Channel Cluster Streams
         if (item.isChannel && CLUSTER_FALLBACKS[item.id]) {
-            CLUSTER_FALLBACKS[item.id].forEach(s => addCandidate(s.url, s.name));
+            CLUSTER_FALLBACKS[item.id].forEach(s => addCandidate(s.url, s.name, false));
         }
 
-        // 3. Dynamically harvested streams (only if valid)
+        // 3. Dynamically harvested streams
         if (item.isChannel && dynamicStreamPool[item.id]) {
-            dynamicStreamPool[item.id].forEach(s => addCandidate(s.url, s.name));
+            dynamicStreamPool[item.id].forEach(s => addCandidate(s.url, s.name, false));
         }
 
-        return pool;
+        // On HTTPS web pages, Mixed Content blocks http:// streams - omit them unless none exist
+        if (isHttpsWeb) {
+            item._hasSkippedHttpStreams = httpPool.length > 0 && httpsPool.length === 0;
+            return httpsPool;
+        }
+
+        return [...httpsPool, ...httpPool];
     }
 
     // Auto-search for new streams if current pool is failing
     async function autoSearchStreamsForActiveMatch() {
         if (!currentMatch) return false;
         playerLoader.classList.remove('hidden');
+        const spinner = playerLoader.querySelector('.spinner');
+        if (spinner) spinner.style.display = 'block';
         loaderText.innerHTML = `
             <div style="font-size: 1.15rem; font-weight: 700; color: #38bdf8; margin-bottom: 6px;">⚡ Автоматический поиск рабочего потока...</div>
-            <div style="font-size: 0.9rem; color: #94a3b8;">Поиск свежих онлайн-зеркал и альтернативных серверов...</div>
+            <div style="font-size: 0.9rem; color: #94a3b8;">Опрос облачных зеркал и свежих плейлистов...</div>
         `;
 
-        // 1. If it's a channel, harvest streams
+        // 1. Refresh channels & playlists from GitHub
+        await harvestOnlineStreams();
+
         if (currentMatch.isChannel) {
-            await harvestOnlineStreams();
-            const updatedPool = buildUnifiedStreamPool(currentMatch);
-            if (updatedPool && updatedPool.length > currentMatch.streams.length) {
+            const updatedChannel = tvChannels.find(c => c.id === currentMatch.id) || currentMatch;
+            const updatedPool = buildUnifiedStreamPool(updatedChannel);
+            if (updatedPool && updatedPool.length > 0) {
                 currentMatch.streams = updatedPool;
-                currentStreamIndex = Math.min(failoverAttempts, currentMatch.streams.length - 1);
+                currentStreamIndex = 0;
                 renderServerButtons();
-                playStream(currentStreamIndex, false);
+                playStream(0, false);
                 return true;
             }
         } else {
-            // 2. If it's a match, re-fetch matchlist to find live stream updates
+            // 2. If it's a match, re-fetch matchlist + tournament fallback channels
             try {
                 const domains = cachedVarDomains && cachedVarDomains.length > 0 ? cachedVarDomains : DEFAULT_VAR_DOMAINS;
                 let freshMatches = null;
                 for (const d of domains) {
                     try {
-                        const r = await fetchWithTimeout(`https://${d}/api/matchlist?limit=150`, {}, 4000);
+                        const r = await fetchWithTimeout(`https://${d}/api/matchlist?limit=500`, {}, 4500);
                         if (r.ok) {
                             freshMatches = await r.json();
                             if (Array.isArray(freshMatches) && freshMatches.length > 0) break;
                         }
                     } catch (_) {}
                 }
-                const res = { ok: Array.isArray(freshMatches), json: async () => freshMatches };
-                if (res.ok) {
-                    const freshMatches = await res.json();
+                if (Array.isArray(freshMatches)) {
                     const homeTarget = (currentMatch.team1 ? currentMatch.team1.name : '').toLowerCase();
                     const awayTarget = (currentMatch.team2 ? currentMatch.team2.name : '').toLowerCase();
                     const matched = freshMatches.find(m => {
                         const h = (m.home || m.home_en || '').toLowerCase();
                         const a = (m.away || m.away_en || '').toLowerCase();
-                        return (m.id && m.id === currentMatch.id) || (h && homeTarget && h.includes(homeTarget)) || (a && awayTarget && a.includes(awayTarget));
+                        return (m.id && m.id === currentMatch.rawId) || (h && homeTarget && h.includes(homeTarget)) || (a && awayTarget && a.includes(awayTarget));
                     });
 
                     if (matched && matched.stream) {
                         const newUrl = resolveCdn3Fast(matched.stream);
-                        if (!currentMatch.streams.some(s => s.url === newUrl)) {
-                            currentMatch.streams.push({ name: '⚡ Свежий автопоток', url: newUrl });
+                        const isHttpsWeb = !isNativeAndroid && window.location.protocol === 'https:';
+                        const candUrl = (isHttpsWeb && matched.stream.includes('liveone.top/')) ? matched.stream : newUrl;
+                        const candIframe = isHttpsWeb && matched.stream.includes('liveone.top/');
+                        if (!deadStreamUrls.has(candUrl) && !(isHttpsWeb && !candIframe && candUrl.includes('ultrastream.vip'))) {
+                            currentMatch.streams.push({ name: '⚡ Свежий автопоток', url: candUrl, isIframe: candIframe });
                             currentStreamIndex = currentMatch.streams.length - 1;
                             renderServerButtons();
                             playStream(currentStreamIndex, false);
@@ -1736,6 +1826,21 @@
                 }
             } catch (err) {
                 console.warn('[StreamEngine] Match re-fetch error:', err);
+            }
+
+            // Last-resort match fallback: check updated tvChannels for the match tournament
+            if (currentMatch.tournament) {
+                const fallbackItem = {
+                    streams: getFallbackMirrorsForTournament(currentMatch.tournament.groupKey)
+                };
+                const freshPool = buildUnifiedStreamPool(fallbackItem);
+                if (freshPool.length > 0) {
+                    currentMatch.streams = freshPool;
+                    currentStreamIndex = 0;
+                    renderServerButtons();
+                    playStream(0, false);
+                    return true;
+                }
             }
         }
         return false;
@@ -1829,24 +1934,80 @@
         });
     }
 
-    // Pre-flight Stream Health Probe (Non-blocking background check)
-    async function probeStreamAlive(url) {
-        if (!url || typeof url !== 'string' || deadStreamUrls.has(url)) return false;
+    function clearPlayerIframe() {
+        const existing = document.getElementById('playerIframe');
+        if (existing) existing.remove();
+        if (tvVideo) tvVideo.style.display = '';
+    }
 
-        // 1. In Android APK: use AndroidBridge.fetchNative
-        if (window.AndroidBridge && typeof window.AndroidBridge.fetchNative === 'function') {
-            try {
-                const res = window.AndroidBridge.fetchNative(url);
-                return !!(res && (res.includes('#EXTM3U') || res.includes('.m3u8') || res.includes('.ts') || res.length > 20));
-            } catch (_) {
+    function showPlaybackError(message) {
+        if (failoverTimer) {
+            clearTimeout(failoverTimer);
+            failoverTimer = null;
+        }
+        if (stallCheckTimer) {
+            clearInterval(stallCheckTimer);
+            stallCheckTimer = null;
+        }
+        clearPlayerIframe();
+
+        const isHttpsWeb = !isNativeAndroid && window.location.protocol === 'https:';
+        const extraHint = (isHttpsWeb && currentMatch && currentMatch._hasSkippedHttpStreams)
+            ? '<div style="font-size:0.9rem;color:#fbbf24;margin-top:8px;max-width:560px;line-height:1.45;">Этот канал сейчас вещает по HTTP — в защищённом веб-браузере такие потоки блокируются. Откройте канал в Android-приложении FootDroid или напрямую через плитку Media Station X.</div>'
+            : '<div style="font-size:0.9rem;color:#94a3b8;margin-top:6px;">Попробуйте повторить поиск или выбрать другой канал.</div>';
+
+        playerLoader.classList.remove('hidden');
+        const spinner = playerLoader.querySelector('.spinner');
+        if (spinner) spinner.style.display = 'none';
+
+        loaderText.innerHTML = `
+            <div style="text-align:center;max-width:620px;padding:12px;">
+                <div style="font-size:2.2rem;margin-bottom:8px;">📡</div>
+                <div style="font-size:1.15rem;font-weight:700;color:#f87171;margin-bottom:4px;">${message || 'Источник временно недоступен'}</div>
+                ${extraHint}
+                <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+                    <button id="btnRetryStream" class="server-btn focusable" tabindex="0" style="padding:10px 18px;background:#0284c7;color:#fff;">🔄 Повторить поиск</button>
+                    <button id="btnErrorClosePlayer" class="server-btn focusable" tabindex="0" style="padding:10px 18px;">◀ Назад к списку</button>
+                </div>
+            </div>
+        `;
+
+        const btnRetry = document.getElementById('btnRetryStream');
+        const btnClose = document.getElementById('btnErrorClosePlayer');
+        if (btnRetry) {
+            btnRetry.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!currentMatch) return;
+                deadStreamUrls.clear();
+                autoSearchStreamsForActiveMatch().then(ok => {
+                    if (!ok) showPlaybackError('Рабочие зеркала пока не найдены.');
+                });
+            });
+            setFocus(btnRetry);
+        }
+        if (btnClose) {
+            btnClose.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closePlayer();
+            });
+        }
+    }
+
+    // Pre-flight Stream Health Probe (Always Asynchronous & Non-Blocking)
+    async function probeStreamAlive(url, isIframe = false) {
+        if (!url || typeof url !== 'string' || deadStreamUrls.has(url)) return false;
+        if (isIframe) return true; // Iframes cannot be probed via CORS fetch
+
+        try {
+            const resp = await fetchWithTimeout(url, { method: 'GET' }, 3000);
+            if (!resp.ok) return false;
+            const text = await resp.text();
+            if (!text || !text.includes('#EXTM3U')) return false;
+            // Reject dead Cinerama-style infinite loops
+            if (text.includes('tracks-v1a1/mono.m3u8') && url.includes('tracks-v1a1/mono.m3u8')) {
                 return false;
             }
-        }
-
-        // 2. In Web / MSX browser: use fetch with safe timeout
-        try {
-            const resp = await fetchWithTimeout(url, { method: 'GET' }, 2600);
-            return resp.ok;
+            return true;
         } catch (_) {
             return false;
         }
@@ -1857,14 +2018,16 @@
         if (!matchRef || !matchRef.streams || matchRef.streams.length <= 1) return;
         const targetId = matchRef.id;
 
-        // Candidate mirrors to test in background (excluding the active playing one)
-        const candidates = matchRef.streams.map((s, idx) => ({ ...s, origIdx: idx })).filter(s => s.origIdx !== currentStreamIndex);
+        const candidates = matchRef.streams
+            .map((s, idx) => ({ ...s, origIdx: idx }))
+            .filter(s => s.origIdx !== currentStreamIndex && !s.isIframe);
 
         for (const item of candidates) {
             if (!currentMatch || currentMatch.id !== targetId) break;
+            if (currentMatch.streams.length <= 1) break;
 
-            const alive = await probeStreamAlive(item.url);
-            if (!alive && currentMatch && currentMatch.id === targetId) {
+            const alive = await probeStreamAlive(item.url, item.isIframe);
+            if (!alive && currentMatch && currentMatch.id === targetId && currentMatch.streams.length > 1) {
                 console.warn(`[Auto-Prune] Background probe detected dead mirror: "${item.name}" (${item.url}). Removing button...`);
                 deadStreamUrls.add(item.url);
                 const curIdx = currentMatch.streams.findIndex(s => s.url === item.url);
@@ -1891,7 +2054,6 @@
         }
 
         failoverAttempts++;
-        // Permanently prune the broken stream from active mirror list
         currentMatch.streams.splice(idx, 1);
 
         if (currentMatch.streams.length > 0) {
@@ -1902,8 +2064,8 @@
 
             playerLoader.classList.remove('hidden');
             loaderText.innerHTML = `
-                <div style="font-size: 1.05rem; font-weight: 600; color: #f87171; margin-bottom: 4px;">⚡ Зеркало не отвечает (убрано из списка)</div>
-                <div style="font-size: 0.9rem; color: #38bdf8;">Авто-переключение на рабочее зеркало ${currentStreamIndex + 1}...</div>
+                <div style="font-size: 1.05rem; font-weight: 600; color: #f87171; margin-bottom: 4px;">⚡ Зеркало не отвечает (${reason || 'сбой'})</div>
+                <div style="font-size: 0.9rem; color: #38bdf8;">Авто-переключение на зеркало ${currentStreamIndex + 1} из ${currentMatch.streams.length}...</div>
             `;
 
             playStream(currentStreamIndex, false);
@@ -1927,8 +2089,8 @@
     function playStream(index, resetAttempts = true) {
         const spinner = playerLoader.querySelector('.spinner');
         if (spinner) spinner.style.display = 'block';
-        if (!currentMatch.streams || currentMatch.streams.length === 0 || !currentMatch.streams[index]) {
-            showPlaybackError(currentMatch.isChannel ? 'Прямой эфир появится во время трансляций матчей' : 'Трансляция временно недоступна. Попробуйте позже.');
+        if (!currentMatch || !currentMatch.streams || currentMatch.streams.length === 0 || !currentMatch.streams[index]) {
+            showPlaybackError(currentMatch && currentMatch.isChannel ? 'Прямой эфир появится во время трансляций матчей' : 'Трансляция временно недоступна. Попробуйте позже.');
             return;
         }
         if (resetAttempts) failoverAttempts = 0;
@@ -1941,11 +2103,41 @@
             hls.destroy();
             hls = null;
         }
+        clearPlayerIframe();
+
+        // Handle embeddable HTTPS iframe players (e.g., liveone.top / vk.ru in Web/iPad)
+        if (stream.isIframe) {
+            if (failoverTimer) {
+                clearTimeout(failoverTimer);
+                failoverTimer = null;
+            }
+            tvVideo.pause();
+            tvVideo.removeAttribute('src');
+            tvVideo.style.display = 'none';
+
+            const iframe = document.createElement('iframe');
+            iframe.id = 'playerIframe';
+            iframe.src = stream.url;
+            iframe.setAttribute('allowfullscreen', 'true');
+            iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+            iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1;background:#000;';
+            iframe.onload = () => {
+                playerLoader.classList.add('hidden');
+                showOverlay(3000);
+            };
+            playerModal.insertBefore(iframe, playerOverlay);
+            setTimeout(() => {
+                if (document.getElementById('playerIframe')) {
+                    playerLoader.classList.add('hidden');
+                }
+            }, 3500);
+            return;
+        }
 
         let videoSrc = stream.url;
 
-        // If the stream is a .php or CDN wrapper, fetch the real manifest URL
-        if (videoSrc.includes('.php') || videoSrc.includes('/CDN3/')) {
+        // If the stream is a .php or CDN wrapper, fetch the real .m3u8 manifest URL
+        if (videoSrc.includes('.php') || videoSrc.includes('/CDN3/') || videoSrc.includes('/stream3/')) {
             if (window.AndroidBridge && typeof window.AndroidBridge.fetchNative === 'function') {
                 try {
                     const html = window.AndroidBridge.fetchNative(videoSrc);
@@ -1964,6 +2156,34 @@
 
         console.log(`[Player] Playing stream ${index} (${stream.name}):`, videoSrc);
 
+        const markPlayingSuccess = () => {
+            playerLoader.classList.add('hidden');
+            if (failoverTimer) {
+                clearTimeout(failoverTimer);
+                failoverTimer = null;
+            }
+        };
+
+        tvVideo.onplaying = function () {
+            markPlayingSuccess();
+            showOverlay(3500);
+        };
+        tvVideo.oncanplay = function () {
+            markPlayingSuccess();
+        };
+        tvVideo.onwaiting = function () {
+            if (tvVideo.readyState < 3) {
+                playerLoader.classList.remove('hidden');
+                if (spinner) spinner.style.display = 'block';
+                loaderText.textContent = 'Буферизация Full HD...';
+            }
+        };
+        tvVideo.onerror = function () {
+            if (!Hls.isSupported()) {
+                triggerFailoverNow('Ошибка нативного HLS плеера');
+            }
+        };
+
         if (Hls.isSupported()) {
             hls = new Hls({
                 enableWorker: false,
@@ -1973,10 +2193,10 @@
                 maxBufferLength: 30,
                 maxMaxBufferLength: 60,
                 maxBufferSize: 60 * 1000 * 1000,
-                manifestLoadingTimeOut: 15000,
-                manifestLoadingMaxRetry: 3,
-                fragLoadingTimeOut: 20000,
-                fragLoadingMaxRetry: 3,
+                manifestLoadingTimeOut: 12000,
+                manifestLoadingMaxRetry: 2,
+                fragLoadingTimeOut: 15000,
+                fragLoadingMaxRetry: 2,
                 lowLatencyMode: false
             });
 
@@ -2017,19 +2237,19 @@
                 }).catch(err => {
                     console.warn('Playback with sound blocked, trying muted:', err);
                     tvVideo.muted = true;
-                    tvVideo.play();
+                    tvVideo.play().catch(() => {});
                 });
             });
 
             hls.on(Hls.Events.ERROR, function (event, data) {
                 console.warn('[HLS Event Error]', data.type, data.details, data.response ? data.response.code : '');
                 if (data.fatal) {
-                    // Immediate Failover on HTTP 404, 403, 500 or manifest load failures
                     if (data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR || 
                         data.details === Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT ||
+                        data.details === Hls.ErrorDetails.LEVEL_LOAD_ERROR ||
                         (data.response && (data.response.code === 404 || data.response.code === 403 || data.response.code >= 500))) {
                         console.error('[HLS] Stream URL unavailable (HTTP error), immediate automatic failover...');
-                        triggerFailoverNow('Поток недоступен (HTTP 404/403)');
+                        triggerFailoverNow('Поток недоступен');
                         return;
                     }
 
@@ -2057,32 +2277,27 @@
                 }
             });
         } else if (tvVideo.canPlayType('application/vnd.apple.mpegurl')) {
+            tvVideo.muted = true;
             tvVideo.src = videoSrc;
-            tvVideo.play();
+            tvVideo.play().then(() => {
+                setTimeout(() => { tvVideo.muted = false; }, 500);
+            }).catch(() => {
+                tvVideo.muted = true;
+                tvVideo.play().catch(() => {});
+            });
+        } else {
+            showPlaybackError('Ваш браузер не поддерживает воспроизведение HLS.');
+            return;
         }
-
-        tvVideo.onplaying = function () {
-            playerLoader.classList.add('hidden');
-            if (failoverTimer) {
-                clearTimeout(failoverTimer);
-                failoverTimer = null;
-            }
-            showOverlay(3500);
-        };
-
-        tvVideo.onwaiting = function () {
-            playerLoader.classList.remove('hidden');
-            loaderText.textContent = 'Буферизация Full HD...';
-        };
 
         // Automatic failover watchdog timer: if stream hangs without response, automatically try next mirror
         if (failoverTimer) clearTimeout(failoverTimer);
         failoverTimer = setTimeout(() => {
             if (playerLoader && !playerLoader.classList.contains('hidden')) {
-                console.warn('[Player] Connection timed out after 12s. Initiating automatic failover...');
-                triggerFailoverNow('Таймаут подключения (12 сек)');
+                console.warn('[Player] Connection timed out after 10s. Initiating automatic failover...');
+                triggerFailoverNow('Таймаут подключения (10 сек)');
             }
-        }, 12000);
+        }, 10000);
     }
 
     let stallCheckTimer = null;
@@ -2433,6 +2648,11 @@
             hls.destroy();
             hls = null;
         }
+        clearPlayerIframe();
+        tvVideo.onplaying = null;
+        tvVideo.oncanplay = null;
+        tvVideo.onwaiting = null;
+        tvVideo.onerror = null;
         tvVideo.pause();
         tvVideo.removeAttribute('src');
         tvVideo.load();
@@ -2523,6 +2743,28 @@
                     closePlayer();
                 }
                 return;
+            }
+
+            // Error dialog controls inside playerLoader
+            const btnRetry = document.getElementById('btnRetryStream');
+            const btnErrClose = document.getElementById('btnErrorClosePlayer');
+            if (btnRetry && btnErrClose && !playerLoader.classList.contains('hidden')) {
+                if (isLeft || isUp) {
+                    e.preventDefault();
+                    setFocus(btnRetry);
+                    return;
+                }
+                if (isRight || isDown) {
+                    e.preventDefault();
+                    setFocus(btnErrClose);
+                    return;
+                }
+                if (isEnter) {
+                    e.preventDefault();
+                    if (focusedElement === btnErrClose) btnErrClose.click();
+                    else btnRetry.click();
+                    return;
+                }
             }
 
             // If overlay is hidden, any navigation key wakes up the overlay on demand!
@@ -2941,7 +3183,7 @@
                         console.log(`[Channels] Successfully loaded ${data.channels.length} dynamic channels from ${src}`);
                         tvChannels = data.channels;
                         try {
-                            localStorage.setItem('footdroid_cached_channels_v2', JSON.stringify(data.channels));
+                            localStorage.setItem('footdroid_cached_channels_v3', JSON.stringify(data.channels));
                         } catch(_) {}
                         return;
                     }
@@ -2953,7 +3195,7 @@
 
         // 3. Cached fallback
         try {
-            const cached = localStorage.getItem('footdroid_cached_channels_v2');
+            const cached = localStorage.getItem('footdroid_cached_channels_v3');
             if (cached) {
                 const parsed = JSON.parse(cached);
                 if (Array.isArray(parsed) && parsed.length > 0) {
