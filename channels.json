@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-01T12:52:14Z",
+  "updated_at": "2026-12-01T15:23:04Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -27,6 +27,10 @@
           "url": "http://178.134.1.158:8081/matchtv/index.m3u8"
         },
         {
+          "name": "⚡ Сервер 4 (Резерв HD)",
+          "url": "http://tv.tuva.ru/machtv/index.m3u8"
+        },
+        {
           "name": "⚡ Авто-зеркало HD",
           "url": "http://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8"
         }
@@ -40,6 +44,10 @@
       "desc": "Все матчи Российской Премьер-Лиги (РПЛ) и Кубка России",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
+        },
         {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
@@ -55,8 +63,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (TVDosug HD)",
-          "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8"
+          "name": "⚡ Сервер 4 (APK Native HD)",
+          "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
         }
       ]
     },
@@ -201,6 +209,10 @@
         {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://31.148.5.241/Eurosport_1_HD/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 3 (Direct 141 HD)",
+          "url": "http://141.94.193.53:80/Eurosport_1_HD/index.m3u8"
         },
         {
           "name": "⚡ Сервер 4 (Direct 178 HD)",
