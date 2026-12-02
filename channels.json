@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-01T15:23:04Z",
+  "updated_at": "2026-12-02T13:43:45Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -23,10 +23,6 @@
           "url": "https://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8"
         },
         {
-          "name": "⚡ Сервер 3 (Direct HD)",
-          "url": "http://178.134.1.158:8081/matchtv/index.m3u8"
-        },
-        {
           "name": "⚡ Сервер 4 (Резерв HD)",
           "url": "http://tv.tuva.ru/machtv/index.m3u8"
         },
@@ -44,10 +40,6 @@
       "desc": "Все матчи Российской Премьер-Лиги (РПЛ) и Кубка России",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
-          "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
-        },
         {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
@@ -115,6 +107,10 @@
         {
           "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://185.57.68.33/110/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 3 (Direct HD)",
+          "url": "http://176.100.46.245:90/matchfootball3/index.m3u8"
         }
       ]
     },

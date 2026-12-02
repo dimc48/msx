@@ -115,7 +115,7 @@
                 "color": "#047857",
                 "image": "https://dimc48.github.io/msx/img/channels/match-premier.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8]"
+                "action": "[settings:validate_links:0|video:http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8]"
               },
               {
                 "type": "default",
