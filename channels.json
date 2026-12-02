@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-02T13:43:45Z",
+  "updated_at": "2026-12-02T07:16:10Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -21,6 +21,10 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 4 (Резерв HD)",
+          "url": "http://tv.tuva.ru/machtv/index.m3u8"
         },
         {
           "name": "⚡ Сервер 4 (Резерв HD)",
@@ -55,7 +59,7 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 4 (APK Native HD)",
+          "name": "⚡ Сервер 1 (APK Native HD)",
           "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
         }
       ]
@@ -69,12 +73,12 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Full HD 50 FPS)",
-          "url": "http://31.148.5.241/Match_Football_1_HD/index.m3u8"
+          "name": "⚡ Сервер 1 (Direct HD)",
+          "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
         },
         {
-          "name": "⚡ Сервер 3 (Direct HD)",
-          "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
+          "name": "⚡ Сервер 2 (APK Native HD)",
+          "url": "https://t5.ultrastream.vip/m1_laliga/index.m3u8"
         }
       ]
     },
@@ -209,10 +213,6 @@
         {
           "name": "⚡ Сервер 3 (Direct 141 HD)",
           "url": "http://141.94.193.53:80/Eurosport_1_HD/index.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 4 (Direct 178 HD)",
-          "url": "http://178.134.1.158:8081/eurosport/index.m3u8"
         }
       ]
     },
@@ -270,10 +270,6 @@
       "streams": [
         {
           "name": "⚡ Сервер 1 (Direct HD)",
-          "url": "http://31.148.5.241/Viasat_Sport/index.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://178.134.1.158:8081/viasatsport/index.m3u8"
         }
       ]
@@ -343,8 +339,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (TVDosug HD)",
-          "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8"
+          "name": "⚡ Сервер 1 (APK Native HD)",
+          "url": "https://t7.ultrastream.vip/mboyets/index.m3u8"
         }
       ]
     },

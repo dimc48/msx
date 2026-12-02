@@ -27,7 +27,7 @@ noverify_ctx.check_hostname = False
 noverify_ctx.verify_mode = ssl.CERT_NONE
 
 CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-EXO_UA = 'ExoPlayerLib/1.8.0'
+EXO_UA = 'ExoPlayerLib/2.18.1'
 
 BROWSER_HEADERS = {
     'User-Agent': CHROME_UA,
@@ -60,7 +60,7 @@ CHANNEL_CANDIDATES = {
         'urls': [
             ('⚡ Сервер 1 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8'),
             ('⚡ Сервер 2 (Direct HD)', 'http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8'),
-            ('⚡ Сервер 3 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/58793/hlsx/pl.m3u8'),
+            ('⚡ Сервер 3 (APK Native HD)', 'https://t5.ultrastream.vip/matchprem/index.m3u8'),
         ]
     },
     'ch-okko': {
@@ -70,9 +70,8 @@ CHANNEL_CANDIDATES = {
         'match_terms': ['okko спорт', 'окко спорт', 'okko sport', 'okko прайм', 'okko prajm'],
         'exclude_terms': ['setanta'],
         'urls': [
-            ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8'),
-            ('⚡ Сервер 2 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1243/index.m3u8'),
-            ('⚡ Сервер 3 (Direct HD)', 'http://185.221.213.254:8080/Okko/tracks-v1a1/index.m3u8'),
+            ('⚡ Сервер 1 (APK Native HD)', 'https://t6.ultrastream.vip/okkosport/index.m3u8'),
+            ('⚡ Сервер 2 (Direct HD)', 'http://185.221.213.254:8080/Okko/tracks-v1a1/index.m3u8'),
         ]
     },
     'ch-futbol1': {
@@ -82,9 +81,8 @@ CHANNEL_CANDIDATES = {
         'match_terms': ['матч! футбол 1', 'матч футбол 1', 'match! football 1', 'match football 1', 'match! futbol 1'],
         'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Full HD 50 FPS)', 'http://31.148.5.241/Match_Football_1_HD/index.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/52846/hlsx/pl.m3u8'),
-            ('⚡ Сервер 3 (Direct HD)', 'http://185.121.1.163:8083/FootballHD/index.m3u8'),
+            ('⚡ Сервер 1 (Direct HD)', 'http://185.121.1.163:8083/FootballHD/index.m3u8'),
+            ('⚡ Сервер 2 (APK Native HD)', 'https://t5.ultrastream.vip/m1_laliga/index.m3u8'),
         ]
     },
     'ch-futbol2': {
@@ -202,9 +200,7 @@ CHANNEL_CANDIDATES = {
         'match_terms': ['viju+ sport', 'viju sport', 'viasat sport'],
         'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Direct HD)', 'http://31.148.5.241/Viasat_Sport/index.m3u8'),
-            ('⚡ Сервер 2 (Резерв HD)', 'http://178.134.1.158:8081/viasatsport/index.m3u8'),
-            ('⚡ Сервер 3 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1229/index.m3u8'),
+            ('⚡ Сервер 1 (Direct HD)', 'http://178.134.1.158:8081/viasatsport/index.m3u8'),
         ]
     },
     'ch-udar': {
@@ -255,7 +251,7 @@ CHANNEL_CANDIDATES = {
         'match_terms': ['матч! боец', 'матч боец', 'match! boets', 'match boets'],
         'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8'),
+            ('⚡ Сервер 1 (APK Native HD)', 'https://t7.ultrastream.vip/mboyets/index.m3u8'),
         ]
     },
     'ch-strana': {
@@ -305,6 +301,7 @@ APK_ONLY_CANDIDATES = {
     'ch-okko': ('⚡ Сервер 4 (APK Native HD)', 'https://t6.ultrastream.vip/okkosport/index.m3u8'),
     'ch-setanta1': ('⚡ Сервер 4 (APK Native HD)', 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8'),
     'ch-arena': ('⚡ Сервер 3 (APK Native HD)', 'https://t7.ultrastream.vip/marena/index.m3u8'),
+    'ch-boets': ('⚡ Сервер 1 (APK Native HD)', 'https://t7.ultrastream.vip/mboyets/index.m3u8'),
 }
 
 

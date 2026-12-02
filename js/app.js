@@ -110,12 +110,13 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8"
+                                "name": "⚡ Сервер 1 (APK Native HD)",
+                                "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (APK Native HD)",
-                                "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
+                                "name": "⚡ Сервер 2 (Веб / VK)",
+                                "url": "https://liveone.top/stream3/okkosport.php",
+                                "isIframe": true
                         }
                 ]
         },
@@ -128,12 +129,12 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Full HD 50 FPS)",
-                                "url": "http://31.148.5.241/Match_Football_1_HD/index.m3u8"
+                                "name": "⚡ Сервер 1 (Direct HD)",
+                                "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
                         },
                         {
-                                "name": "⚡ Сервер 2 (Direct HD)",
-                                "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
+                                "name": "⚡ Сервер 2 (APK Native HD)",
+                                "url": "https://t5.ultrastream.vip/m1_laliga/index.m3u8"
                         }
                 ]
         },
@@ -324,11 +325,7 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (Direct HD)",
-                                "url": "http://31.148.5.241/Viasat_Sport/index.m3u8"
-                        },
-                        {
-                                "name": "⚡ Сервер 2 (Резерв HD)",
+                                "name": "⚡ Сервер 1 (Резерв HD)",
                                 "url": "http://178.134.1.158:8081/viasatsport/index.m3u8"
                         }
                 ]
@@ -398,8 +395,13 @@
                 "quality": "Full HD 1080p / 50 FPS",
                 "streams": [
                         {
-                                "name": "⚡ Сервер 1 (TVDosug HD)",
-                                "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8"
+                                "name": "⚡ Сервер 1 (APK Native HD)",
+                                "url": "https://t7.ultrastream.vip/mboyets/index.m3u8"
+                        },
+                        {
+                                "name": "⚡ Сервер 2 (Веб / VK)",
+                                "url": "https://liveone.top/stream3/mboyets.php",
+                                "isIframe": true
                         }
                 ]
         },
@@ -611,16 +613,21 @@
         'mtv.php': 'https://t5.ultrastream.vip/mtv_laliga/index.m3u8',
         'm1.php': 'https://t5.ultrastream.vip/m1_laliga/index.m3u8',
         'm2.php': 'https://t5.ultrastream.vip/m2_laliga/index.m3u8',
+        'm3.php': 'https://t5.ultrastream.vip/m3_laliga/index.m3u8',
         'setanta1.php': 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8',
+        'setanta2.php': 'https://t5.ultrastream.vip/Setanta2_La_Liga/index.m3u8',
         'setantaprem.php': 'https://t5.ultrastream.vip/SETANTAPREM/index.m3u8',
         'sss5.php': 'https://t6.ultrastream.vip/sss5/index.m3u8',
         'football.php': 'https://t6.ultrastream.vip/FOOTBALLRU/index.m3u8',
         'dazne1.php': 'https://t7.ultrastream.vip/dazn1/index.m3u8',
         'mp.php': 'https://t5.ultrastream.vip/matchprem/index.m3u8',
         'marena.php': 'https://t7.ultrastream.vip/marena/index.m3u8',
+        'mboyets.php': 'https://t7.ultrastream.vip/mboyets/index.m3u8',
         'start.php': 'https://t5.ultrastream.vip/Start/index.m3u8',
         'khl.php': 'https://t5.ultrastream.vip/KHL/index.m3u8',
-        'b5.php': 'https://t7.ultrastream.vip/b5/index.m3u8',
+        'kazsport.php': 'https://t6.ultrastream.vip/kazsport/index.m3u8',
+        'footbolokko.php': 'https://t6.ultrastream.vip/footbolokko/index.m3u8',
+        'okkosport.php': 'https://t6.ultrastream.vip/okkosport/index.m3u8',
         'footballokko.php': 'https://t6.ultrastream.vip/okkosport/index.m3u8',
         'okko-sport.php': 'https://t6.ultrastream.vip/okkosport/index.m3u8',
         'reserv1.php': 'https://t6.ultrastream.vip/reserv1/index.m3u8',
@@ -648,6 +655,8 @@
     function resolveCdn3Fast(url) {
         if (!url || typeof url !== 'string') return url;
         if (url.includes('.m3u8') || url.includes('.mp4')) return url;
+        // Peerflow P2P /stream2/ pages (e.g. b5.php) do not expose direct .m3u8 manifests
+        if (url.includes('/stream2/')) return url;
         if (url.includes('/CDN3/') || url.includes('/stream3/') || url.includes('/PT/') || url.includes('.php')) {
             const filename = url.split('/').pop().split('?')[0].toLowerCase();
             if (CDN3_STREAM_MAP[filename]) {
@@ -873,23 +882,28 @@
             // 1. Primary match stream and genuine CDN edge mirrors
             if (m.stream && typeof m.stream === 'string' && m.stream.startsWith('http')) {
                 const resolvedMain = resolveCdn3Fast(m.stream);
-                streams.push({
-                    name: '⚡ Основной поток (1080p)',
-                    url: resolvedMain,
-                    rawUrl: m.stream
-                });
+                const isWebWrapper = resolvedMain === m.stream && (m.stream.includes('.php') || m.stream.includes('/stream2/'));
 
-                // Web browser HTTPS embed fallback for liveone.top matches
-                if (m.stream.includes('liveone.top/')) {
+                if (!isWebWrapper) {
                     streams.push({
-                        name: '⚡ Веб-плеер (HTTPS)',
+                        name: '⚡ Основной поток (1080p)',
+                        url: resolvedMain,
+                        rawUrl: m.stream
+                    });
+                }
+
+                // VAR.TV dual web player (works for liveone.top VK/Peerflow & native matchtvlive WebView)
+                if (m.stream.includes('liveone.top/') || m.stream.includes('matchtvlive.com/') || m.stream.includes('.php')) {
+                    streams.push({
+                        name: m.stream.includes('/stream2/') ? '⚡ Основной поток (Peerflow P2P)' : '⚡ Веб-плеер (VK / VAR.TV)',
                         url: m.stream,
+                        rawUrl: m.stream,
                         isIframe: true
                     });
                 }
 
                 // Auto-discover alternative edge CDNs (t5, t6, t7) for ultrastream sources
-                if (resolvedMain.includes('.ultrastream.vip/')) {
+                if (!isWebWrapper && resolvedMain.includes('.ultrastream.vip/')) {
                     ['t5', 't6', 't7'].forEach(edge => {
                         const edgeUrl = resolvedMain.replace(/t\d+\.ultrastream\.vip/, `${edge}.ultrastream.vip`);
                         if (!streams.some(s => s.url === edgeUrl)) {
@@ -972,27 +986,35 @@
         return parsed;
     }
 
-    // Dynamic Mirror Domains (Resilient Domain Manager like VAR.TV)
-    const BOOTSTRAP_MIRRORS_URL = 'https://raw.githubusercontent.com/FletCHGM/3c1f9b7a-5e6d-4d2a-9f13-8c7b2a91e4c6/main/1.json';
+    // Dynamic Mirror Domains (Resilient Domain Manager matching VAR.TV bootstrap endpoints)
+    const BOOTSTRAP_MIRRORS_URLS = [
+        'https://raw.githubusercontent.com/FletCHGM/3c1f9b7a-5e6d-4d2a-9f13-8c7b2a91e4c6/main/1.json',
+        'https://www.jsonkeeper.com/b/X5V4L',
+        'https://gitlab.com/FletCHGM/3c1f9b7a-5e6d-4d2a-9f13-8c7b2a91e4c6/-/raw/main/1.json?ref_type=heads'
+    ];
     const DEFAULT_VAR_DOMAINS = [
-        'xlsport.vip',
-        'hpsport.vip',
+        'varline.store',
         'lsport.vip',
         'msport.vip',
-        'varline.store'
+        'xlsport.vip',
+        'hpsport.vip'
     ];
     let cachedVarDomains = [...DEFAULT_VAR_DOMAINS];
 
     async function resolveLiveVarDomains() {
-        try {
-            const res = await fetchWithTimeout(BOOTSTRAP_MIRRORS_URL + '?t=' + Date.now(), {}, 3000);
-            if (res.ok) {
-                const json = await res.json();
-                if (Array.isArray(json.domains) && json.domains.length > 0) {
-                    cachedVarDomains = json.domains;
+        for (const bootstrapUrl of BOOTSTRAP_MIRRORS_URLS) {
+            try {
+                const sep = bootstrapUrl.includes('?') ? '&' : '?';
+                const res = await fetchWithTimeout(bootstrapUrl + sep + 't=' + Date.now(), {}, 3000);
+                if (res.ok) {
+                    const json = await res.json();
+                    if (Array.isArray(json.domains) && json.domains.length > 0) {
+                        cachedVarDomains = json.domains;
+                        return cachedVarDomains;
+                    }
                 }
-            }
-        } catch (_) {}
+            } catch (_) {}
+        }
         return cachedVarDomains;
     }
 
@@ -1536,43 +1558,50 @@
         if (cached) dynamicStreamPool = JSON.parse(cached);
     } catch(e) {}
 
-    // Verified Channel Clusters (Cleaned of dead hosts; HTTPS prioritized)
+    // Verified Channel Clusters (Cleaned of dead hosts; HTTPS & Native fallbacks prioritized)
     const CLUSTER_FALLBACKS = {
         'ch-matchtv': [
             { name: '⚡ Резерв 1 (Официальный HTTPS)', url: 'https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8' },
             { name: '⚡ Резерв 2 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8' },
-            { name: '⚡ Резерв 3 (Direct HD)', url: 'http://178.134.1.158:8081/matchtv/index.m3u8' }
+            { name: '⚡ Резерв 3 (Direct HD)', url: 'http://178.134.1.158:8081/matchtv/index.m3u8' },
+            { name: '⚡ Резерв 4 (Веб / VK)', url: 'https://liveone.top/stream3/mtv.php', isIframe: true }
         ],
         'ch-premier': [
             { name: '⚡ Резерв 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8' },
             { name: '⚡ Резерв 2 (Direct HD)', url: 'http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8' },
-            { name: '⚡ Резерв 3 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/58793/hlsx/pl.m3u8' }
+            { name: '⚡ Резерв 3 (APK Native HD)', url: 'https://t5.ultrastream.vip/matchprem/index.m3u8' },
+            { name: '⚡ Резерв 4 (Веб / VK)', url: 'https://liveone.top/stream3/mp.php', isIframe: true }
         ],
         'ch-okko': [
-            { name: '⚡ Резерв 1 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/63048/hlsx/pl.m3u8' },
-            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t6.ultrastream.vip/okkosport/index.m3u8' }
+            { name: '⚡ Сервер 1 (APK Native HD)', url: 'https://t6.ultrastream.vip/okkosport/index.m3u8' },
+            { name: '⚡ Сервер 2 (Веб / VK)', url: 'https://liveone.top/stream3/okkosport.php', isIframe: true }
         ],
         'ch-futbol1': [
-            { name: '⚡ Сервер 1 (Full HD)', url: 'http://31.148.5.241/Match_Football_1_HD/index.m3u8' },
-            { name: '⚡ Резерв 2 (Direct HD)', url: 'http://185.121.1.163:8083/FootballHD/index.m3u8' },
-            { name: '⚡ Резерв 3 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/52846/hlsx/pl.m3u8' }
+            { name: '⚡ Сервер 1 (Direct HD)', url: 'http://185.121.1.163:8083/FootballHD/index.m3u8' },
+            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t5.ultrastream.vip/m1_laliga/index.m3u8' },
+            { name: '⚡ Резерв 3 (Веб / VK)', url: 'https://liveone.top/stream3/m1.php', isIframe: true }
         ],
         'ch-futbol2': [
             { name: '⚡ Сервер 1 (Full HD)', url: 'http://31.148.5.241/Match_Football_2_HD/index.m3u8' },
-            { name: '⚡ Резерв 2 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/35647/hlsx/pl.m3u8' }
+            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t5.ultrastream.vip/m2_laliga/index.m3u8' },
+            { name: '⚡ Резерв 3 (Веб / VK)', url: 'https://liveone.top/stream3/m2.php', isIframe: true }
         ],
         'ch-futbol3': [
             { name: '⚡ Сервер 1 (Full HD)', url: 'http://31.148.5.241/Match_Football_3_HD/index.m3u8' },
             { name: '⚡ Резерв 2 (Direct HD)', url: 'http://185.57.68.33/110/index.m3u8' },
-            { name: '⚡ Резерв 3 (Direct 176 HD)', url: 'http://176.100.46.245:90/matchfootball3/index.m3u8' }
+            { name: '⚡ Резерв 3 (Direct 176 HD)', url: 'http://176.100.46.245:90/matchfootball3/index.m3u8' },
+            { name: '⚡ Резерв 4 (APK Native HD)', url: 'https://t5.ultrastream.vip/m3_laliga/index.m3u8' },
+            { name: '⚡ Резерв 5 (Веб / VK)', url: 'https://liveone.top/stream3/m3.php', isIframe: true }
         ],
         'ch-setanta1': [
             { name: '⚡ Сервер 1 (Direct HD)', url: 'http://178.134.1.158:8081/setanta1/index.m3u8' },
-            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8' }
+            { name: '⚡ Резерв 2 (APK Native HD)', url: 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8' },
+            { name: '⚡ Резерв 3 (Веб / VK)', url: 'https://liveone.top/stream3/setanta1.php', isIframe: true }
         ],
         'ch-setanta2': [
             { name: '⚡ Сервер 1 (Direct HD)', url: 'http://85.117.61.84/setanta2/index.m3u8' },
-            { name: '⚡ Резерв 2 (Setanta 3 HD)', url: 'http://85.117.61.84/setanta3/index.m3u8' }
+            { name: '⚡ Резерв 2 (Setanta 3 HD)', url: 'http://85.117.61.84/setanta3/index.m3u8' },
+            { name: '⚡ Резерв 3 (Веб / VK)', url: 'https://liveone.top/stream3/setanta2.php', isIframe: true }
         ],
         'ch-bt5': [
             { name: '⚡ Резерв 1 (Белтелеком HTTPS)', url: 'https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8' },
@@ -1593,18 +1622,14 @@
         ],
         'ch-khl': [
             { name: '⚡ Резерв 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8' },
-            { name: '⚡ Резерв 2 (OTCNet Hockey HTTPS)', url: 'https://live-3.otcnet.ru/hockey/index.m3u8' }
+            { name: '⚡ Резерв 2 (OTCNet Hockey HTTPS)', url: 'https://live-3.otcnet.ru/hockey/index.m3u8' },
+            { name: '⚡ Резерв 3 (Веб / VK)', url: 'https://liveone.top/stream3/khl.php', isIframe: true }
         ],
         'ch-viju': [
-            { name: '⚡ Сервер 1 (Direct HD)', url: 'http://31.148.5.241/Viasat_Sport/index.m3u8' },
-            { name: '⚡ Резерв 2 (Direct 178 HD)', url: 'http://178.134.1.158:8081/viasatsport/index.m3u8' }
+            { name: '⚡ Сервер 1 (Direct 178 HD)', url: 'http://178.134.1.158:8081/viasatsport/index.m3u8' }
         ],
-        'ch-udar': [
-            { name: '⚡ Сервер 1 (TVDosug 1080p)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8' }
-        ],
-        'ch-boxtv': [
-            { name: '⚡ Сервер 1 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8' }
-        ],
+        'ch-udar': [],
+        'ch-boxtv': [],
         'ch-mmatv': [
             { name: '⚡ Резерв 1 (Sofast HTTPS)', url: 'https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8' }
         ],
@@ -1612,7 +1637,8 @@
             { name: '⚡ Сервер 1 (OTCNet HTTPS)', url: 'https://live-3.otcnet.ru/sportivny/index.m3u8' }
         ],
         'ch-boets': [
-            { name: '⚡ Сервер 1 (TVDosug HD)', url: 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8' }
+            { name: '⚡ Сервер 1 (APK Native HD)', url: 'https://t7.ultrastream.vip/mboyets/index.m3u8' },
+            { name: '⚡ Сервер 2 (Веб / VK)', url: 'https://liveone.top/stream3/mboyets.php', isIframe: true }
         ],
         'ch-strana': [
             { name: '⚡ Сервер 1 (Flussonic HTTPS)', url: 'https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8' }
@@ -1719,18 +1745,20 @@
         const seenUrls = new Set();
         const isHttpsWeb = !isNativeAndroid && window.location.protocol === 'https:';
 
-        const addCandidate = (url, name, isIframe = false) => {
+        const addCandidate = (url, name, isIframe = false, rawUrl = null) => {
             if (!url || typeof url !== 'string') return;
             const cleanUrl = url.trim();
             if (deadStreamUrls.has(cleanUrl) || seenUrls.has(cleanUrl)) return;
             if (cleanUrl.includes('stream.mcquack.net')) return;
-            // In web browsers on HTTPS, raw ultrastream.vip URLs always fail 403 (UA/Referer locked)
+            // In web browsers on HTTPS, raw ultrastream.vip URLs fail 403 and matchtvlive.com sends X-Frame-Options: DENY
             if (isHttpsWeb && !isIframe && cleanUrl.includes('ultrastream.vip')) return;
+            if (isHttpsWeb && isIframe && cleanUrl.includes('matchtvlive.com')) return;
             seenUrls.add(cleanUrl);
             const entry = {
                 name: name || ((httpsPool.length + httpPool.length) === 0 ? '⚡ Основной поток' : `⚡ Резерв ${httpsPool.length + httpPool.length}`),
                 url: cleanUrl,
-                isIframe: !!isIframe
+                isIframe: !!isIframe,
+                rawUrl: rawUrl || null
             };
             if (cleanUrl.startsWith('https://')) {
                 httpsPool.push(entry);
@@ -1741,17 +1769,17 @@
 
         // 1. Primary item streams
         if (Array.isArray(item.streams)) {
-            item.streams.forEach(s => addCandidate(s.url, s.name, s.isIframe));
+            item.streams.forEach(s => addCandidate(s.url, s.name, s.isIframe, s.rawUrl));
         }
 
         // 2. Verified Channel Cluster Streams
         if (item.isChannel && CLUSTER_FALLBACKS[item.id]) {
-            CLUSTER_FALLBACKS[item.id].forEach(s => addCandidate(s.url, s.name, false));
+            CLUSTER_FALLBACKS[item.id].forEach(s => addCandidate(s.url, s.name, !!s.isIframe, s.rawUrl));
         }
 
         // 3. Dynamically harvested streams
         if (item.isChannel && dynamicStreamPool[item.id]) {
-            dynamicStreamPool[item.id].forEach(s => addCandidate(s.url, s.name, false));
+            dynamicStreamPool[item.id].forEach(s => addCandidate(s.url, s.name, !!s.isIframe, s.rawUrl));
         }
 
         // On HTTPS web pages, Mixed Content blocks http:// streams - omit them unless none exist
@@ -1850,6 +1878,53 @@
     setTimeout(harvestOnlineStreams, 1500);
     setInterval(harvestOnlineStreams, 15 * 60 * 1000);
 
+    // VAR.TV Native Hybrid Player Bridge (Hardware MediaPlayer + Embedded WebView)
+    function launchNativePlayerIfAndroid(title, streamsList, startIndex) {
+        if (!isNativeAndroid || !window.AndroidBridge || typeof window.AndroidBridge.playNativeList !== 'function') {
+            return false;
+        }
+        if (!Array.isArray(streamsList) || streamsList.length === 0) return false;
+
+        const expanded = [];
+        const seen = new Set();
+        const pushUnique = (name, url, isWeb) => {
+            if (!url || seen.has(url)) return;
+            seen.add(url);
+            expanded.push({ name: name || 'Поток', url: url, isWeb: !!isWeb });
+        };
+
+        for (const s of streamsList) {
+            const raw = s.rawUrl || s.url;
+            // Enrich liveone.top/stream3/*.php pages by extracting real VK embed & castFile .m3u8
+            if (raw && raw.includes('liveone.top/stream3/') && typeof window.AndroidBridge.fetchNative === 'function') {
+                try {
+                    const html = window.AndroidBridge.fetchNative(raw);
+                    const extM3u8 = extractStreamFromHtml(html);
+                    const extVk = extractIframeFromHtml(html);
+                    if (extM3u8) pushUnique('⚡ Основной (Native HD)', extM3u8, false);
+                    if (extVk) {
+                        const vkAuto = extVk.includes('autoplay=') ? extVk : (extVk + (extVk.includes('?') ? '&autoplay=1' : '?autoplay=1'));
+                        pushUnique('⚡ VK Плеер (VAR.TV)', vkAuto, true);
+                    }
+                } catch (_) {}
+            }
+            const isWebUrl = !!(s.isIframe
+                || (s.url && (s.url.includes('.php') || s.url.includes('vk.ru/') || s.url.includes('vk.com/')
+                    || s.url.includes('liveone.top/') || s.url.includes('matchtvlive.com/') || s.url.includes('smotrimatch.com/'))));
+            pushUnique(s.name, s.url, isWebUrl);
+        }
+
+        if (expanded.length === 0) return false;
+        try {
+            const idx = Math.max(0, Math.min(startIndex || 0, expanded.length - 1));
+            window.AndroidBridge.playNativeList(JSON.stringify(expanded), idx, title || 'FootDroid TV');
+            return true;
+        } catch (err) {
+            console.warn('[NativePlayer] Launch failed:', err);
+            return false;
+        }
+    }
+
     // Fullscreen TV Video Player Engine
     function openPlayer(item) {
         const fullStreams = buildUnifiedStreamPool(item);
@@ -1858,6 +1933,11 @@
             streams: fullStreams.length > 0 ? fullStreams : (item.streams || []).map(s => ({ ...s }))
         };
         currentStreamIndex = 0;
+
+        const matchTitle = item.isChannel ? item.name : `${item.team1.name} — ${item.team2.name}`;
+        if (currentMatch.streams.length > 0 && launchNativePlayerIfAndroid(matchTitle, currentMatch.streams, 0)) {
+            return;
+        }
 
         playerModal.classList.remove('hidden');
         playerLoader.classList.remove('hidden');
@@ -2117,7 +2197,11 @@
 
             const iframe = document.createElement('iframe');
             iframe.id = 'playerIframe';
-            iframe.src = stream.url;
+            let iframeSrc = stream.url;
+            if ((iframeSrc.includes('vk.ru/video_ext.php') || iframeSrc.includes('vk.com/video_ext.php')) && !iframeSrc.includes('autoplay=')) {
+                iframeSrc += (iframeSrc.includes('?') ? '&autoplay=1' : '?autoplay=1');
+            }
+            iframe.src = iframeSrc;
             iframe.setAttribute('allowfullscreen', 'true');
             iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
             iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1;background:#000;';

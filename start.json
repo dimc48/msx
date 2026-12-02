@@ -137,7 +137,7 @@
                 "color": "#0369a1",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol1.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://31.148.5.241/Match_Football_1_HD/index.m3u8]"
+                "action": "[settings:validate_links:0|video:http://185.121.1.163:8083/FootballHD/index.m3u8]"
               },
               {
                 "type": "default",
@@ -255,7 +255,7 @@
                 "color": "#991b1b",
                 "image": "https://dimc48.github.io/msx/img/channels/match-boets.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/54482/hlsx/pl.m3u8]"
+                "action": "[settings:validate_links:0|video:https://t7.ultrastream.vip/mboyets/index.m3u8]"
               },
               {
                 "type": "default",
