@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-03T17:58:39Z",
+  "updated_at": "2026-12-04T10:10:25Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -13,6 +13,10 @@
         {
           "name": "⚡ Сервер 1 (Официальный HTTPS)",
           "url": "https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 2 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8"
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
@@ -150,10 +154,6 @@
       "desc": "Главный спортивный телеканал Республики Беларусь",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Сервер 1 (Белтелеком HTTPS)",
-          "url": "https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8"
-        },
         {
           "name": "⚡ Сервер 2 (Белтелеком Резерв HTTPS)",
           "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8"
