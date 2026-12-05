@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-05T07:00:56Z",
+  "updated_at": "2026-12-05T16:56:35Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -105,8 +105,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Full HD 50 FPS)",
-          "url": "http://31.148.5.241/Match_Football_3_HD/index.m3u8"
+          "name": "⚡ Сервер 2 (Резерв HD)",
+          "url": "http://185.57.68.33/110/index.m3u8"
         },
         {
           "name": "⚡ Сервер 3 (Direct HD)",
@@ -154,10 +154,6 @@
       "desc": "Главный спортивный телеканал Республики Беларусь",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Сервер 1 (Белтелеком HTTPS)",
-          "url": "https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8"
-        },
         {
           "name": "⚡ Сервер 2 (Белтелеком Резерв HTTPS)",
           "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8"
