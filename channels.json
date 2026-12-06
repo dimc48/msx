@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-06T13:06:07Z",
+  "updated_at": "2026-12-06T22:42:43Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -29,10 +29,6 @@
         {
           "name": "⚡ Сервер 4 (Резерв HD)",
           "url": "http://tv.tuva.ru/machtv/index.m3u8"
-        },
-        {
-          "name": "⚡ Авто-зеркало HD",
-          "url": "http://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8"
         }
       ]
     },
@@ -105,10 +101,6 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Full HD 50 FPS)",
-          "url": "http://31.148.5.241/Match_Football_3_HD/index.m3u8"
-        },
-        {
           "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://185.57.68.33/110/index.m3u8"
         },
@@ -165,6 +157,10 @@
         {
           "name": "⚡ Сервер 2 (Белтелеком Резерв HTTPS)",
           "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5/index.m3u8"
         }
       ]
     },
@@ -239,10 +235,6 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_it/live.livx/playlist.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 2 (Direct 141 HD)",
-          "url": "http://141.94.193.53:80/Eurosport_2_HD/index.m3u8"
         }
       ]
     },

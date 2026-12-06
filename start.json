@@ -159,7 +159,7 @@
                 "color": "#0284c7",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol3.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://31.148.5.241/Match_Football_3_HD/index.m3u8]"
+                "action": "[settings:validate_links:0|video:http://185.57.68.33/110/index.m3u8]"
               }
             ]
           },

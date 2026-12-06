@@ -12,7 +12,7 @@ http://185.121.1.163:8083/FootballHD/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol2" tvg-name="Матч! Футбол 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol2.png" group-title="Спорт HD",Матч! Футбол 2 HD
 http://31.148.5.241/Match_Football_2_HD/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol3" tvg-name="Матч! Футбол 3 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol3.png" group-title="Спорт HD",Матч! Футбол 3 HD
-http://31.148.5.241/Match_Football_3_HD/index.m3u8
+http://185.57.68.33/110/index.m3u8
 #EXTINF:-1 tvg-id="ch-setanta1" tvg-name="Setanta Sports 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta1.png" group-title="Спорт HD",Setanta Sports 1 HD
 http://178.134.1.158:8081/setanta1/index.m3u8
 #EXTINF:-1 tvg-id="ch-setanta2" tvg-name="Setanta Sports 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta2.png" group-title="Спорт HD",Setanta Sports 2 HD
