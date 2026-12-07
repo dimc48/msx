@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-07T07:24:04Z",
+  "updated_at": "2026-12-07T21:36:52Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -100,6 +100,10 @@
       "desc": "Немецкая Бундеслига и итальянская Серия А",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Сервер 1 (Full HD 50 FPS)",
+          "url": "http://31.148.5.241/Match_Football_3_HD/index.m3u8"
+        },
         {
           "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://185.57.68.33/110/index.m3u8"
@@ -247,6 +251,10 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
+          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8"
+        },
+        {
           "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
         }
@@ -375,6 +383,10 @@
         {
           "name": "⚡ Сервер 2 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 1 (1080p 50 FPS)",
+          "url": "http://31.148.5.241/kanal_3/index.m3u8"
         }
       ]
     }
