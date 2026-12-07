@@ -18,7 +18,7 @@ http://178.134.1.158:8081/setanta1/index.m3u8
 #EXTINF:-1 tvg-id="ch-setanta2" tvg-name="Setanta Sports 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta2.png" group-title="Спорт HD",Setanta Sports 2 HD
 http://85.117.61.84/setanta2/index.m3u8
 #EXTINF:-1 tvg-id="ch-bt5" tvg-name="Беларусь 5 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/belarus5.png" group-title="Спорт HD",Беларусь 5 HD
-https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8
+https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8
 #EXTINF:-1 tvg-id="ch-wwe" tvg-name="WWE TV HD" tvg-logo="https://dimc48.github.io/msx/img/channels/wwe.svg" group-title="Спорт HD",WWE TV HD
 https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="ch-euro1" tvg-name="Eurosport 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/eurosport1.png" group-title="Спорт HD",Eurosport 1 HD
@@ -26,7 +26,7 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.
 #EXTINF:-1 tvg-id="ch-euro2" tvg-name="Eurosport 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/eurosport2.png" group-title="Спорт HD",Eurosport 2 HD
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="ch-khl" tvg-name="KHL Prime HD" tvg-logo="https://dimc48.github.io/msx/img/channels/khl-prime.png" group-title="Спорт HD",KHL Prime HD
-https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8
+https://live-3.otcnet.ru/hockey/index.m3u8
 #EXTINF:-1 tvg-id="ch-viju" tvg-name="viju+ Sport HD" tvg-logo="https://dimc48.github.io/msx/img/channels/viju-sport.png" group-title="Спорт HD",viju+ Sport HD
 http://178.134.1.158:8081/viasatsport/index.m3u8
 #EXTINF:-1 tvg-id="ch-udar" tvg-name="Телеканал UDAR HD" tvg-logo="https://dimc48.github.io/msx/img/channels/udar.svg" group-title="Спорт HD",Телеканал UDAR HD

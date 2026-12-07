@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-06T22:42:43Z",
+  "updated_at": "2026-12-07T07:24:04Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -151,10 +151,6 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Белтелеком HTTPS)",
-          "url": "https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8"
-        },
-        {
           "name": "⚡ Сервер 2 (Белтелеком Резерв HTTPS)",
           "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8"
         },
@@ -235,6 +231,10 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_it/live.livx/playlist.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 2 (Direct 141 HD)",
+          "url": "http://141.94.193.53:80/Eurosport_2_HD/index.m3u8"
         }
       ]
     },
@@ -246,10 +246,6 @@
       "desc": "Матчи Континентальной Хоккейной Лиги и Кубок Гагарина",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
-          "url": "https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8"
-        },
         {
           "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
@@ -379,10 +375,6 @@
         {
           "name": "⚡ Сервер 2 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 1 (1080p 50 FPS)",
-          "url": "http://31.148.5.241/kanal_3/index.m3u8"
         }
       ]
     }
