@@ -115,7 +115,7 @@
                 "color": "#047857",
                 "image": "https://dimc48.github.io/msx/img/channels/match-premier.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8]"
+                "action": "[settings:validate_links:0|video:http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8]"
               },
               {
                 "type": "default",
@@ -159,7 +159,7 @@
                 "color": "#0284c7",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol3.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://31.148.5.241/Match_Football_3_HD/index.m3u8]"
+                "action": "[settings:validate_links:0|video:http://185.57.68.33/110/index.m3u8]"
               }
             ]
           },
@@ -196,7 +196,7 @@
                 "color": "#15803d",
                 "image": "https://dimc48.github.io/msx/img/channels/belarus5.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5.smil/index.m3u8]"
+                "action": "[settings:validate_links:0|video:https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8]"
               },
               {
                 "type": "default",
