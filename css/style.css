@@ -581,6 +581,54 @@ body {
     pointer-events: auto;
 }
 
+.player-transport-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.player-ctrl-btn {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    color: #f8fafc;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+
+.player-ctrl-btn:hover {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: #38bdf8;
+}
+
+.player-ctrl-btn:focus, .player-ctrl-btn.focused {
+    background: #0ea5e9 !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.7);
+    z-index: 20;
+    outline: none;
+}
+
+.player-ctrl-btn.ctrl-danger {
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fecaca;
+}
+
+.player-ctrl-btn.ctrl-danger:hover,
+.player-ctrl-btn.ctrl-danger:focus,
+.player-ctrl-btn.ctrl-danger.focused {
+    background: #dc2626 !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.75);
+}
+
 .server-selectors-wrapper {
     display: flex;
     flex-direction: column;

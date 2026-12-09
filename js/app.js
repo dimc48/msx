@@ -698,48 +698,100 @@
         return [];
     }
 
-    // High quality alternative broadcast fallbacks by competition
+    const WRAPPER_TO_CHANNEL_MAP = {
+        'mtv.php': 'ch-matchtv',
+        'matchtv.php': 'ch-matchtv',
+        'mp.php': 'ch-premier',
+        'mpremier.php': 'ch-premier',
+        'matchprem.php': 'ch-premier',
+        'm1.php': 'ch-futbol1',
+        'football.php': 'ch-futbol1',
+        'm2.php': 'ch-futbol2',
+        'm22.php': 'ch-futbol2',
+        'm3.php': 'ch-futbol3',
+        'marena.php': 'ch-arena',
+        'migra.php': 'ch-igra',
+        'mstrana.php': 'ch-strana',
+        'mboyets.php': 'ch-boets',
+        'b5.php': 'ch-bt5',
+        'khl.php': 'ch-khl',
+        'okko-sport.php': 'ch-okko',
+        'okkosport.php': 'ch-okko',
+        'footballokko.php': 'ch-okko',
+        'footbolokko.php': 'ch-okko',
+        'setanta1.php': 'ch-setanta1',
+        'setantaprem.php': 'ch-setanta1',
+        'setanta_prem.php': 'ch-setanta1',
+        'setanta2.php': 'ch-setanta2',
+        'eurosport1.php': 'ch-euro1',
+        'eurosport2.php': 'ch-euro2',
+        'starttv.php': 'ch-sportivny'
+    };
+
+    function mapStreamWrapperToChannelUrls(wrapperUrl) {
+        if (!wrapperUrl || typeof wrapperUrl !== 'string') return [];
+        const filename = wrapperUrl.split('/').pop().split('?')[0].toLowerCase();
+        const chId = WRAPPER_TO_CHANNEL_MAP[filename];
+        return chId ? getChannelUrls(chId) : [];
+    }
+
+    // High quality alternative broadcast fallbacks by competition (always includes HTTPS+CORS channels for MSX/Web)
     function getFallbackMirrorsForTournament(groupKey) {
+        const httpsSportCore = [
+            ...getChannelUrls('ch-matchtv'),
+            ...getChannelUrls('ch-bt5'),
+            ...getChannelUrls('ch-arena'),
+            ...getChannelUrls('ch-sportivny'),
+            ...getChannelUrls('ch-igra'),
+            ...getChannelUrls('ch-strana')
+        ];
         if (groupKey === 'uefa') {
             return [
                 ...getChannelUrls('ch-okko'),
                 ...getChannelUrls('ch-futbol1'),
                 ...getChannelUrls('ch-bt5'),
-                ...getChannelUrls('ch-setanta1')
+                ...getChannelUrls('ch-setanta1'),
+                ...httpsSportCore
             ];
         } else if (groupKey === 'russia') {
             return [
                 ...getChannelUrls('ch-premier'),
-                ...getChannelUrls('ch-matchtv')
+                ...getChannelUrls('ch-matchtv'),
+                ...getChannelUrls('ch-arena'),
+                ...getChannelUrls('ch-strana')
             ];
         } else if (groupKey === 'england') {
             return [
                 ...getChannelUrls('ch-setanta1'),
                 ...getChannelUrls('ch-setanta2'),
-                ...getChannelUrls('ch-futbol1')
+                ...getChannelUrls('ch-futbol1'),
+                ...httpsSportCore
             ];
         } else if (groupKey === 'spain' || groupKey === 'italy') {
             return [
                 ...getChannelUrls('ch-futbol2'),
                 ...getChannelUrls('ch-futbol3'),
-                ...getChannelUrls('ch-setanta1')
+                ...getChannelUrls('ch-setanta1'),
+                ...httpsSportCore
             ];
         } else if (groupKey === 'germany') {
             return [
                 ...getChannelUrls('ch-futbol3'),
-                ...getChannelUrls('ch-setanta2')
+                ...getChannelUrls('ch-setanta2'),
+                ...httpsSportCore
             ];
         }
         return [
             ...getChannelUrls('ch-matchtv'),
             ...getChannelUrls('ch-premier'),
-            ...getChannelUrls('ch-setanta1')
+            ...getChannelUrls('ch-setanta1'),
+            ...httpsSportCore
         ];
     }
 
     let allMatchesCache = null;
     let lastCacheTime = 0;
-    const CACHE_TTL_MS = 60 * 1000;
+    const CACHE_TTL_MS = 25 * 1000;
 
     function pad2(num) {
         return (num < 10 ? '0' : '') + num;
@@ -779,9 +831,9 @@
             const awayName = (m.away || m.away_en || '').trim();
             if (!homeName || !awayName) return;
 
-            // Keep ONLY Football Matches!
+            // Keep Football / Futsal Matches
             const sportStr = (m.sport || '').toLowerCase();
-            const isFootball = sportStr.includes('футбол') || sportStr.includes('football');
+            const isFootball = sportStr.includes('футбол') || sportStr.includes('football') || sportStr.includes('soccer') || sportStr.includes('футзал');
             if (!isFootball) return;
 
             const leagueTitle = (m.league || m.league_en || 'Футбольный турнир').trim();
@@ -820,13 +872,25 @@
                 } catch (_) {}
             }
 
-            // Live vs Scheduled vs Finished
-            const statusRaw = (m.status || '').toLowerCase();
-            const liveStatusRaw = (m.live_status || '').toLowerCase();
-            const isLive = statusRaw === 'live' || liveStatusRaw.includes('live') || 
-                           liveStatusRaw.includes('тайм') || liveStatusRaw.includes('перерыв');
-            const isFinished = statusRaw === 'finished' || liveStatusRaw.includes('завершен') || 
-                               liveStatusRaw.includes('fin') || liveStatusRaw.includes('ft');
+            // Live vs Scheduled vs Finished (also promote matches already past kickoff to Live)
+            const statusRaw = (m.status || '').toLowerCase().trim();
+            const liveStatusRaw = (m.live_status || '').toLowerCase().trim();
+            const isCanceled = statusRaw.includes('cancel') || statusRaw.includes('postpon')
+                || liveStatusRaw.includes('отмен') || liveStatusRaw.includes('перенес');
+            const isFinished = statusRaw === 'finished' || statusRaw === 'ft' || statusRaw === 'ended'
+                || liveStatusRaw.includes('завершен') || liveStatusRaw.includes('окончен')
+                || liveStatusRaw.includes('fin') || liveStatusRaw === 'ft';
+            const isExplicitLive = statusRaw === 'live' || statusRaw === 'online' || statusRaw === 'inprogress'
+                || statusRaw === 'playing' || statusRaw === 'ht' || statusRaw === 'started' || statusRaw === '1'
+                || liveStatusRaw.includes('live') || liveStatusRaw.includes('тайм') || liveStatusRaw.includes('перерыв')
+                || liveStatusRaw.includes('идет') || liveStatusRaw.includes('эфир') || liveStatusRaw.includes('доп')
+                || liveStatusRaw.includes('пенальт') || liveStatusRaw.includes('начался')
+                || liveStatusRaw.includes('1т') || liveStatusRaw.includes('2т')
+                || m.is_live === true || m.live === true
+                || (m.minute !== null && m.minute !== undefined && Number(m.minute) > 0);
+            const elapsedMs = startDate && !isNaN(startDate.getTime()) ? (now.getTime() - startDate.getTime()) : -1;
+            const isStartedByTime = !isFinished && !isCanceled && startDate && elapsedMs >= 0 && elapsedMs <= 135 * 60 * 1000;
+            const isLive = !isFinished && !isCanceled && (isExplicitLive || isStartedByTime);
             const isScheduled = !isLive && !isFinished;
 
             // Robust Live Match Normalization
@@ -848,7 +912,8 @@
 
             if (isLive) {
                 badgeClass = 'badge-live';
-                statusText = m.minute ? `${m.minute}' • ${m.live_status || 'Идет игра'}` : (m.live_status || 'Идет игра');
+                const cleanLiveLabel = (m.live_status && !liveStatusRaw.includes('не начался')) ? m.live_status : 'Идет игра';
+                statusText = m.minute ? `${m.minute}' • ${cleanLiveLabel}` : cleanLiveLabel;
             } else if (isFinished) {
                 badgeClass = 'badge-finished';
                 statusText = 'Завершен';
@@ -879,12 +944,23 @@
             const minsToStart = startDate ? Math.round((startDate.getTime() - now.getTime()) / 60000) : 9999;
             const isNearStartOrLive = isLive || (!isFinished && minsToStart <= 20);
 
-            // 1. Primary match stream and genuine CDN edge mirrors
+            // 1. Primary match stream, mapped channel HLS mirrors, and CDN edge mirrors
             if (m.stream && typeof m.stream === 'string' && m.stream.startsWith('http')) {
                 const resolvedMain = resolveCdn3Fast(m.stream);
-                const isWebWrapper = resolvedMain === m.stream && (m.stream.includes('.php') || m.stream.includes('/stream2/'));
+                const isDirectMedia = resolvedMain.includes('.m3u8') || resolvedMain.includes('.mp4');
 
-                if (!isWebWrapper) {
+                // Map known broadcast wrapper (mtv.php, m1.php, marena.php, b5.php, okko, etc.) to verified direct HLS channels
+                const mappedChannels = mapStreamWrapperToChannelUrls(m.stream);
+                mappedChannels.forEach(mc => {
+                    if (!streams.some(s => s.url === mc.url)) {
+                        streams.push({
+                            name: `📺 ${mc.name}`,
+                            url: mc.url
+                        });
+                    }
+                });
+
+                if (isDirectMedia && !streams.some(s => s.url === resolvedMain)) {
                     streams.push({
                         name: '⚡ Основной поток (1080p)',
                         url: resolvedMain,
@@ -892,10 +968,10 @@
                     });
                 }
 
-                // VAR.TV dual web player (works for liveone.top VK/Peerflow & native matchtvlive WebView)
-                if (m.stream.includes('liveone.top/') || m.stream.includes('matchtvlive.com/') || m.stream.includes('.php')) {
+                // Dual web embed fallback reserved for Android native WebView bridge only (disabled in MSX/Web so FootDroid player controls stay active)
+                if (isNativeAndroid && (m.stream.includes('liveone.top/') || m.stream.includes('matchtvlive.com/') || m.stream.includes('.php'))) {
                     streams.push({
-                        name: m.stream.includes('/stream2/') ? '⚡ Основной поток (Peerflow P2P)' : '⚡ Веб-плеер (VK / VAR.TV)',
+                        name: m.stream.includes('/stream2/') ? '⚡ Основной поток (P2P)' : '⚡ Веб-поток (Резерв)',
                         url: m.stream,
                         rawUrl: m.stream,
                         isIframe: true
@@ -903,7 +979,7 @@
                 }
 
                 // Auto-discover alternative edge CDNs (t5, t6, t7) for ultrastream sources
-                if (!isWebWrapper && resolvedMain.includes('.ultrastream.vip/')) {
+                if (isDirectMedia && resolvedMain.includes('.ultrastream.vip/')) {
                     ['t5', 't6', 't7'].forEach(edge => {
                         const edgeUrl = resolvedMain.replace(/t\d+\.ultrastream\.vip/, `${edge}.ultrastream.vip`);
                         if (!streams.some(s => s.url === edgeUrl)) {
@@ -916,19 +992,23 @@
                 }
             }
 
-            // 2. Alternative player variants from API
+            // 2. Alternative player variants from API (direct media & channel mirrors only in Web/MSX)
             if (Array.isArray(m.player_variants)) {
                 m.player_variants.forEach(v => {
                     if (typeof v === 'string' && v.startsWith('http') && v !== m.stream) {
+                        const mappedVars = mapStreamWrapperToChannelUrls(v);
+                        mappedVars.forEach(mv => {
+                            if (!streams.some(s => s.url === mv.url)) {
+                                streams.push({ name: `📺 ${mv.name}`, url: mv.url });
+                            }
+                        });
                         if (v.includes('vkvideo.ru') || v.includes('vk.ru/video_ext')) {
-                            streams.push({
-                                name: `⚡ Веб-плеер ${streams.length}`,
-                                url: v,
-                                isIframe: true
-                            });
+                            if (isNativeAndroid) {
+                                streams.push({ name: `⚡ Резерв ${streams.length}`, url: v, isIframe: true });
+                            }
                         } else {
                             const resolvedVar = resolveCdn3Fast(v);
-                            if (!streams.some(s => s.url === resolvedVar)) {
+                            if ((resolvedVar.includes('.m3u8') || resolvedVar.includes('.mp4')) && !streams.some(s => s.url === resolvedVar)) {
                                 streams.push({
                                     name: `⚡ Резерв ${streams.length}`,
                                     url: resolvedVar,
@@ -954,7 +1034,7 @@
             }
 
             parsed.push({
-                id: `var-${m.id || Math.random().toString(36).substring(2)}`,
+                id: `fd-${m.id || Math.random().toString(36).substring(2)}`,
                 rawId: m.id,
                 sport: 'Футбол',
                 sportType: 'football',
@@ -986,22 +1066,22 @@
         return parsed;
     }
 
-    // Dynamic Mirror Domains (Resilient Domain Manager matching VAR.TV bootstrap endpoints)
+    // Dynamic Mirror Domains (Resilient Domain Manager)
     const BOOTSTRAP_MIRRORS_URLS = [
         'https://raw.githubusercontent.com/FletCHGM/3c1f9b7a-5e6d-4d2a-9f13-8c7b2a91e4c6/main/1.json',
         'https://www.jsonkeeper.com/b/X5V4L',
         'https://gitlab.com/FletCHGM/3c1f9b7a-5e6d-4d2a-9f13-8c7b2a91e4c6/-/raw/main/1.json?ref_type=heads'
     ];
-    const DEFAULT_VAR_DOMAINS = [
+    const DEFAULT_API_DOMAINS = [
         'varline.store',
         'lsport.vip',
         'msport.vip',
         'xlsport.vip',
         'hpsport.vip'
     ];
-    let cachedVarDomains = [...DEFAULT_VAR_DOMAINS];
+    let cachedApiDomains = [...DEFAULT_API_DOMAINS];
 
-    async function resolveLiveVarDomains() {
+    async function resolveLiveApiDomains() {
         for (const bootstrapUrl of BOOTSTRAP_MIRRORS_URLS) {
             try {
                 const sep = bootstrapUrl.includes('?') ? '&' : '?';
@@ -1009,23 +1089,23 @@
                 if (res.ok) {
                     const json = await res.json();
                     if (Array.isArray(json.domains) && json.domains.length > 0) {
-                        cachedVarDomains = json.domains;
-                        return cachedVarDomains;
+                        cachedApiDomains = json.domains;
+                        return cachedApiDomains;
                     }
                 }
             } catch (_) {}
         }
-        return cachedVarDomains;
+        return cachedApiDomains;
     }
 
-    // Fetch Football Matches from VAR TV API
-    async function fetchAllVarlineMatches(forceRefresh = false) {
+    // Fetch Football Matches from Live Broadcast API
+    async function fetchAllLiveMatches(forceRefresh = false) {
         const now = Date.now();
         if (!forceRefresh && allMatchesCache && (now - lastCacheTime < CACHE_TTL_MS)) {
             return allMatchesCache;
         }
 
-        const domains = await resolveLiveVarDomains();
+        const domains = await resolveLiveApiDomains();
         let rawMatches = null;
 
         for (const domain of domains) {
@@ -1085,6 +1165,14 @@
     const playerModal = document.getElementById('playerModal');
     const tvVideo = document.getElementById('tvVideo');
     const playerOverlay = document.getElementById('playerOverlay');
+    const playerTransportBar = document.getElementById('playerTransportBar');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnMuteToggle = document.getElementById('btnMuteToggle');
+    const btnVolDown = document.getElementById('btnVolDown');
+    const btnVolUp = document.getElementById('btnVolUp');
+    const btnReloadStream = document.getElementById('btnReloadStream');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const btnClosePlayerOverlay = document.getElementById('btnClosePlayerOverlay');
     const playerLeague = document.getElementById('playerLeague');
     const playerTitle = document.getElementById('playerTitle');
     const playerQualityBadge = document.getElementById('playerQualityBadge');
@@ -1396,8 +1484,8 @@
             return;
         }
 
-        // Fetch football matches from VAR TV API
-        const allMatches = await fetchAllVarlineMatches();
+        // Fetch live football matches from broadcast feed
+        const allMatches = await fetchAllLiveMatches();
 
         // 2. LIVE TAB (Strictly Live Football Matches)
         if (currentCategory === 'live') {
@@ -1750,8 +1838,10 @@
             const cleanUrl = url.trim();
             if (deadStreamUrls.has(cleanUrl) || seenUrls.has(cleanUrl)) return;
             if (cleanUrl.includes('stream.mcquack.net')) return;
-            // In web browsers on HTTPS, raw ultrastream.vip URLs fail 403 and matchtvlive.com sends X-Frame-Options: DENY
-            if (isHttpsWeb && !isIframe && cleanUrl.includes('ultrastream.vip')) return;
+            // In Web / MediaStation X, never mount external player iframes so FootDroid's player & controls stay in full control
+            if (!isNativeAndroid && isIframe) return;
+            // In web browsers without native UA override, raw ultrastream.vip URLs return HTTP 403
+            if (!isNativeAndroid && cleanUrl.includes('ultrastream.vip')) return;
             if (isHttpsWeb && isIframe && cleanUrl.includes('matchtvlive.com')) return;
             seenUrls.add(cleanUrl);
             const entry = {
@@ -1818,7 +1908,7 @@
         } else {
             // 2. If it's a match, re-fetch matchlist + tournament fallback channels
             try {
-                const domains = cachedVarDomains && cachedVarDomains.length > 0 ? cachedVarDomains : DEFAULT_VAR_DOMAINS;
+                const domains = cachedApiDomains && cachedApiDomains.length > 0 ? cachedApiDomains : DEFAULT_API_DOMAINS;
                 let freshMatches = null;
                 for (const d of domains) {
                     try {
@@ -1839,13 +1929,16 @@
                     });
 
                     if (matched && matched.stream) {
+                        const mappedList = mapStreamWrapperToChannelUrls(matched.stream);
+                        const freshCandidates = mappedList.map(mc => ({ name: `📺 ${mc.name}`, url: mc.url }));
                         const newUrl = resolveCdn3Fast(matched.stream);
-                        const isHttpsWeb = !isNativeAndroid && window.location.protocol === 'https:';
-                        const candUrl = (isHttpsWeb && matched.stream.includes('liveone.top/')) ? matched.stream : newUrl;
-                        const candIframe = isHttpsWeb && matched.stream.includes('liveone.top/');
-                        if (!deadStreamUrls.has(candUrl) && !(isHttpsWeb && !candIframe && candUrl.includes('ultrastream.vip'))) {
-                            currentMatch.streams.push({ name: '⚡ Свежий автопоток', url: candUrl, isIframe: candIframe });
-                            currentStreamIndex = currentMatch.streams.length - 1;
+                        if (newUrl.includes('.m3u8') || newUrl.includes('.mp4')) {
+                            freshCandidates.push({ name: '⚡ Свежий автопоток', url: newUrl });
+                        }
+                        const validPool = buildUnifiedStreamPool({ streams: freshCandidates });
+                        if (validPool.length > 0) {
+                            currentMatch.streams.push(...validPool);
+                            currentStreamIndex = currentMatch.streams.length - validPool.length;
                             renderServerButtons();
                             playStream(currentStreamIndex, false);
                             return true;
@@ -1878,7 +1971,7 @@
     setTimeout(harvestOnlineStreams, 1500);
     setInterval(harvestOnlineStreams, 15 * 60 * 1000);
 
-    // VAR.TV Native Hybrid Player Bridge (Hardware MediaPlayer + Embedded WebView)
+    // Native Hybrid Player Bridge (Hardware MediaPlayer + Embedded WebView on Android APK)
     function launchNativePlayerIfAndroid(title, streamsList, startIndex) {
         if (!isNativeAndroid || !window.AndroidBridge || typeof window.AndroidBridge.playNativeList !== 'function') {
             return false;
@@ -1895,7 +1988,7 @@
 
         for (const s of streamsList) {
             const raw = s.rawUrl || s.url;
-            // Enrich liveone.top/stream3/*.php pages by extracting real VK embed & castFile .m3u8
+            // Enrich stream3 wrapper pages by extracting real embed & m3u8
             if (raw && raw.includes('liveone.top/stream3/') && typeof window.AndroidBridge.fetchNative === 'function') {
                 try {
                     const html = window.AndroidBridge.fetchNative(raw);
@@ -1904,7 +1997,7 @@
                     if (extM3u8) pushUnique('⚡ Основной (Native HD)', extM3u8, false);
                     if (extVk) {
                         const vkAuto = extVk.includes('autoplay=') ? extVk : (extVk + (extVk.includes('?') ? '&autoplay=1' : '?autoplay=1'));
-                        pushUnique('⚡ VK Плеер (VAR.TV)', vkAuto, true);
+                        pushUnique('⚡ Веб-резерв (VK)', vkAuto, true);
                     }
                 } catch (_) {}
             }
@@ -1972,16 +2065,20 @@
         }
 
         tvVideo.muted = true;
+        if (typeof syncPlayerControlsUI === 'function') syncPlayerControlsUI();
 
         renderServerButtons();
         playStream(currentStreamIndex);
-        showOverlay(3800);
+        showOverlay(4500);
         startStallDetector();
         validateBackgroundMirrors(currentMatch);
 
         setTimeout(() => {
+            const firstCtrl = (btnPlayPause && btnPlayPause.offsetParent !== null) ? btnPlayPause : null;
             const activeServerBtn = serverButtons.querySelector('.server-btn.active') || serverButtons.querySelector('.server-btn');
-            if (activeServerBtn) {
+            if (firstCtrl) {
+                setFocus(firstCtrl);
+            } else if (activeServerBtn) {
                 setFocus(activeServerBtn);
             }
         }, 100);
@@ -2185,7 +2282,13 @@
         }
         clearPlayerIframe();
 
-        // Handle embeddable HTTPS iframe players (e.g., liveone.top / vk.ru in Web/iPad)
+        // Skip external iframe wrappers on Web/MSX so FootDroid's native HTML5 player stays active
+        if (stream.isIframe && !isNativeAndroid) {
+            triggerFailoverNow('Внешний фрейм отключен в пользу встроенного плеера');
+            return;
+        }
+
+        // Handle embeddable pages in native Android fallback only
         if (stream.isIframe) {
             if (failoverTimer) {
                 clearTimeout(failoverTimer);
@@ -2780,32 +2883,151 @@
         playerOverlay.classList.add('idle');
     }
 
+    function syncPlayerControlsUI() {
+        if (btnPlayPause && tvVideo) {
+            btnPlayPause.textContent = tvVideo.paused ? '▶ Пуск' : '⏸ Пауза';
+        }
+        if (btnMuteToggle && tvVideo) {
+            const volPct = Math.round((tvVideo.volume || 0) * 100);
+            btnMuteToggle.textContent = (tvVideo.muted || volPct === 0) ? '🔇 Без звука' : `🔊 Звук ${volPct}%`;
+        }
+        if (btnFullscreen) {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            btnFullscreen.textContent = isFs ? '⛶ Свернуть' : '⛶ Экран';
+        }
+    }
+
     function togglePlayPause() {
         if (tvVideo.paused) {
-            tvVideo.play();
+            const p = tvVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
         } else {
             tvVideo.pause();
         }
-        showOverlay(3500);
+        syncPlayerControlsUI();
+        showOverlay(4500);
+    }
+
+    function toggleMute() {
+        if (tvVideo.muted || tvVideo.volume === 0) {
+            tvVideo.muted = false;
+            if (tvVideo.volume === 0) tvVideo.volume = 1.0;
+        } else {
+            tvVideo.muted = true;
+        }
+        syncPlayerControlsUI();
+        showOverlay(4500);
+    }
+
+    function togglePlayerFullscreen() {
+        try {
+            const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+            if (fsEl) {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } else {
+                if (playerModal.requestFullscreen) playerModal.requestFullscreen();
+                else if (playerModal.webkitRequestFullscreen) playerModal.webkitRequestFullscreen();
+                else if (tvVideo.webkitEnterFullscreen) tvVideo.webkitEnterFullscreen();
+            }
+        } catch (err) {
+            console.warn('[Player] Fullscreen toggle skipped:', err.message);
+        }
+        syncPlayerControlsUI();
+        showOverlay(4500);
+    }
+
+    if (tvVideo) {
+        tvVideo.addEventListener('play', syncPlayerControlsUI);
+        tvVideo.addEventListener('pause', syncPlayerControlsUI);
+        tvVideo.addEventListener('volumechange', syncPlayerControlsUI);
+    }
+    document.addEventListener('fullscreenchange', syncPlayerControlsUI);
+
+    if (btnPlayPause) {
+        btnPlayPause.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlayPause();
+        });
+    }
+    if (btnMuteToggle) {
+        btnMuteToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMute();
+        });
+    }
+    if (btnVolDown) {
+        btnVolDown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tvVideo.muted = false;
+            tvVideo.volume = Math.max(0, Math.round(((tvVideo.volume || 0) - 0.2) * 10) / 10);
+            syncPlayerControlsUI();
+            showOverlay(4500);
+        });
+    }
+    if (btnVolUp) {
+        btnVolUp.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tvVideo.muted = false;
+            tvVideo.volume = Math.min(1, Math.round(((tvVideo.volume || 0) + 0.2) * 10) / 10);
+            syncPlayerControlsUI();
+            showOverlay(4500);
+        });
+    }
+    if (btnReloadStream) {
+        btnReloadStream.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showOverlay(4500);
+            if (currentMatch && currentMatch.streams && currentMatch.streams.length > 0) {
+                playStream(currentStreamIndex, true);
+            }
+        });
+    }
+    if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlayerFullscreen();
+        });
+    }
+    if (btnClosePlayerOverlay) {
+        btnClosePlayerOverlay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closePlayer();
+        });
+    }
+
+    function getPlayerControlRows() {
+        const rows = [];
+        if (playerTransportBar) {
+            const tBtns = Array.from(playerTransportBar.querySelectorAll('.player-ctrl-btn'))
+                .filter(b => b.offsetParent !== null);
+            if (tBtns.length > 0) rows.push(tBtns);
+        }
+        if (serverButtons) {
+            const sBtns = Array.from(serverButtons.querySelectorAll('.server-btn'))
+                .filter(b => b.offsetParent !== null);
+            if (sBtns.length > 0) rows.push(sBtns);
+        }
+        return rows;
     }
 
     playerModal.addEventListener('click', (e) => {
-        if (e.target.closest('.server-btn') || e.target.closest('.player-action-btn')) {
-            showOverlay(4000);
+        if (e.target.closest('.server-btn') || e.target.closest('.player-action-btn') || e.target.closest('.player-ctrl-btn')) {
+            showOverlay(4500);
             return;
         }
         if (isOverlayVisible()) {
             hideOverlay();
         } else {
-            showOverlay(4000);
+            showOverlay(4500);
         }
     });
 
     playerModal.addEventListener('mousemove', () => {
-        showOverlay(3500);
+        showOverlay(4000);
     });
 
-    // Android TV Leanback D-Pad / Remote Control Navigation
+    // Android TV / MediaStation X D-Pad & Remote Control Navigation
     document.addEventListener('keydown', (e) => {
         const keyCode = e.keyCode;
         const key = e.key;
@@ -2815,6 +3037,10 @@
         const isLeft = keyCode === 21 || keyCode === 37 || key === 'ArrowLeft';
         const isRight = keyCode === 22 || keyCode === 39 || key === 'ArrowRight';
         const isEnter = keyCode === 23 || keyCode === 66 || keyCode === 13 || key === 'Enter';
+        const isPlayPauseKey = keyCode === 179 || keyCode === 32 || key === 'MediaPlayPause' || key === ' ';
+        const isMuteKey = keyCode === 173 || key === 'AudioVolumeMute';
+        const isChUp = keyCode === 427 || keyCode === 33 || key === 'ChannelUp';
+        const isChDown = keyCode === 428 || keyCode === 34 || key === 'ChannelDown';
         const isBack = keyCode === 4 || keyCode === 27 || keyCode === 8 || keyCode === 10009 || keyCode === 461 || key === 'Escape' || key === 'GoBack' || key === 'Back' || key === 'Backspace';
 
         // 1. In Fullscreen Player
@@ -2825,6 +3051,30 @@
                     hideOverlay();
                 } else {
                     closePlayer();
+                }
+                return;
+            }
+
+            if (isPlayPauseKey) {
+                e.preventDefault();
+                togglePlayPause();
+                return;
+            }
+
+            if (isMuteKey) {
+                e.preventDefault();
+                toggleMute();
+                return;
+            }
+
+            if (isChUp || isChDown) {
+                e.preventDefault();
+                if (currentMatch && currentMatch.streams && currentMatch.streams.length > 1) {
+                    const delta = isChUp ? 1 : -1;
+                    currentStreamIndex = (currentStreamIndex + delta + currentMatch.streams.length) % currentMatch.streams.length;
+                    renderServerButtons();
+                    playStream(currentStreamIndex);
+                    showOverlay(4500);
                 }
                 return;
             }
@@ -2851,52 +3101,82 @@
                 }
             }
 
-            // If overlay is hidden, any navigation key wakes up the overlay on demand!
+            // If overlay is hidden, navigation wakes up the overlay and focuses a control button
             if (!isOverlayVisible()) {
                 e.preventDefault();
-                showOverlay(4000);
+                showOverlay(5000);
+                const rows = getPlayerControlRows();
+                const targetBtn = (rows[0] && rows[0][0]) || serverButtons.querySelector('.server-btn.active');
+                if (targetBtn) setFocus(targetBtn);
                 return;
             }
 
             // Overlay is already visible: refresh timeout on user action
-            showOverlay(4000);
+            showOverlay(5000);
+
+            const rows = getPlayerControlRows();
+            let curRowIdx = -1;
+            let curColIdx = -1;
+            const curEl = (focusedElement && playerOverlay.contains(focusedElement))
+                ? focusedElement
+                : (document.activeElement && playerOverlay.contains(document.activeElement) ? document.activeElement : null);
+
+            rows.forEach((row, rIdx) => {
+                const cIdx = row.indexOf(curEl);
+                if (cIdx !== -1) {
+                    curRowIdx = rIdx;
+                    curColIdx = cIdx;
+                }
+            });
 
             if (isDown) {
                 e.preventDefault();
-                hideOverlay();
+                if (curRowIdx >= 0 && curRowIdx + 1 < rows.length) {
+                    const nextRow = rows[curRowIdx + 1];
+                    setFocus(nextRow[Math.min(curColIdx, nextRow.length - 1)]);
+                } else {
+                    hideOverlay();
+                }
                 return;
             }
 
-            if (isEnter) {
+            if (isUp) {
                 e.preventDefault();
-                if (document.activeElement && document.activeElement.classList.contains('server-btn')) {
-                    document.activeElement.click();
-                } else {
-                    togglePlayPause();
+                if (curRowIdx > 0) {
+                    const prevRow = rows[curRowIdx - 1];
+                    setFocus(prevRow[Math.min(curColIdx, prevRow.length - 1)]);
+                } else if (rows[0] && rows[0][0]) {
+                    setFocus(rows[0][0]);
                 }
                 return;
             }
 
             if (isRight) {
                 e.preventDefault();
-                if (currentMatch && currentMatch.streams && currentMatch.streams.length > 1) {
-                    currentStreamIndex = (currentStreamIndex + 1) % currentMatch.streams.length;
-                    renderServerButtons();
-                    playStream(currentStreamIndex);
-                    const activeBtn = serverButtons.querySelector('.server-btn.active');
-                    if (activeBtn) setFocus(activeBtn);
+                if (rows.length > 0) {
+                    const r = curRowIdx >= 0 ? rows[curRowIdx] : rows[0];
+                    const nextCol = curColIdx >= 0 ? (curColIdx + 1) % r.length : 0;
+                    setFocus(r[nextCol]);
                 }
                 return;
             }
 
             if (isLeft) {
                 e.preventDefault();
-                if (currentMatch && currentMatch.streams && currentMatch.streams.length > 1) {
-                    currentStreamIndex = (currentStreamIndex - 1 + currentMatch.streams.length) % currentMatch.streams.length;
-                    renderServerButtons();
-                    playStream(currentStreamIndex);
-                    const activeBtn = serverButtons.querySelector('.server-btn.active');
-                    if (activeBtn) setFocus(activeBtn);
+                if (rows.length > 0) {
+                    const r = curRowIdx >= 0 ? rows[curRowIdx] : rows[0];
+                    const prevCol = curColIdx >= 0 ? (curColIdx - 1 + r.length) % r.length : 0;
+                    setFocus(r[prevCol]);
+                }
+                return;
+            }
+
+            if (isEnter) {
+                e.preventDefault();
+                if (curEl && (curEl.classList.contains('player-ctrl-btn') || curEl.classList.contains('server-btn'))) {
+                    curEl.click();
+                } else {
+                    togglePlayPause();
                 }
                 return;
             }
@@ -3170,7 +3450,7 @@
     setInterval(async () => {
         try {
             if (playerModal && !playerModal.classList.contains('hidden')) return;
-            await fetchAllVarlineMatches(true);
+            await fetchAllLiveMatches(true);
             await renderCurrentCategory();
         } catch (_) {}
     }, 60000);
