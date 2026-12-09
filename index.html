@@ -69,6 +69,7 @@
         <!-- Fullscreen Video Player Modal -->
         <div id="playerModal" class="player-modal hidden">
             <video id="tvVideo" class="tv-video" playsinline></video>
+            <button type="button" id="btnClosePlayerFloat" class="player-floating-close focusable" tabindex="0">✕ Закрыть</button>
             
             <div id="playerOverlay" class="player-overlay">
                 <div class="player-header">
@@ -87,10 +88,10 @@
 
                 <div class="player-controls-bottom">
                     <div class="player-transport-bar" id="playerTransportBar">
-                        <button type="button" id="btnPlayPause" class="player-ctrl-btn focusable" tabindex="0">⏸ Пауза</button>
-                        <button type="button" id="btnMuteToggle" class="player-ctrl-btn focusable" tabindex="0">🔊 Звук</button>
-                        <button type="button" id="btnVolDown" class="player-ctrl-btn focusable" tabindex="0">🔉 -</button>
-                        <button type="button" id="btnVolUp" class="player-ctrl-btn focusable" tabindex="0">🔊 +</button>
+                        <button type="button" id="btnPlayPause" class="player-ctrl-btn video-only-ctrl focusable" tabindex="0">⏸ Пауза</button>
+                        <button type="button" id="btnMuteToggle" class="player-ctrl-btn video-only-ctrl focusable" tabindex="0">🔊 Звук</button>
+                        <button type="button" id="btnVolDown" class="player-ctrl-btn video-only-ctrl focusable" tabindex="0">🔉 -</button>
+                        <button type="button" id="btnVolUp" class="player-ctrl-btn video-only-ctrl focusable" tabindex="0">🔊 +</button>
                         <button type="button" id="btnReloadStream" class="player-ctrl-btn focusable" tabindex="0">🔄 Обновить</button>
                         <button type="button" id="btnFullscreen" class="player-ctrl-btn focusable" tabindex="0">⛶ Экран</button>
                         <button type="button" id="btnClosePlayerOverlay" class="player-ctrl-btn ctrl-danger focusable" tabindex="0">✕ Выход</button>

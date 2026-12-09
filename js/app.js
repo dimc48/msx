@@ -837,21 +837,6 @@
             if (!isFootball) return;
 
             const leagueTitle = (m.league || m.league_en || 'Футбольный турнир').trim();
-            const leagueLower = leagueTitle.toLowerCase();
-            const countryLower = ((m.country || '') + ' ' + (m.country_en || '')).toLowerCase();
-
-            // Strict Filter: Completely exclude Ukrainian championship and domestic cup matches
-            if (
-                leagueLower.includes('украин') || 
-                leagueLower.includes('ukrain') || 
-                leagueLower.includes('упл') || 
-                leagueLower.includes('upl') || 
-                countryLower.includes('украин') || 
-                countryLower.includes('ukrain')
-            ) {
-                return; // Exclude Ukrainian domestic championships and cups completely
-            }
-
             const tournament = classifyTournament(leagueTitle, homeName, awayName);
 
             // Parse Start Date & Kickoff
@@ -879,15 +864,18 @@
                 || liveStatusRaw.includes('отмен') || liveStatusRaw.includes('перенес');
             const isFinished = statusRaw === 'finished' || statusRaw === 'ft' || statusRaw === 'ended'
                 || liveStatusRaw.includes('завершен') || liveStatusRaw.includes('окончен')
-                || liveStatusRaw.includes('fin') || liveStatusRaw === 'ft';
-            const isExplicitLive = statusRaw === 'live' || statusRaw === 'online' || statusRaw === 'inprogress'
+                || liveStatusRaw === 'fin' || liveStatusRaw === 'finished' || liveStatusRaw === 'ft';
+            const isNotStartedText = liveStatusRaw.includes('не начался') || statusRaw === 'prematch' || statusRaw === 'ns' || statusRaw === 'scheduled';
+            const isExplicitLive = !isNotStartedText && (
+                statusRaw === 'live' || statusRaw === 'online' || statusRaw === 'inprogress'
                 || statusRaw === 'playing' || statusRaw === 'ht' || statusRaw === 'started' || statusRaw === '1'
                 || liveStatusRaw.includes('live') || liveStatusRaw.includes('тайм') || liveStatusRaw.includes('перерыв')
                 || liveStatusRaw.includes('идет') || liveStatusRaw.includes('эфир') || liveStatusRaw.includes('доп')
-                || liveStatusRaw.includes('пенальт') || liveStatusRaw.includes('начался')
+                || liveStatusRaw.includes('пенальт') || liveStatusRaw.includes('матч начался')
                 || liveStatusRaw.includes('1т') || liveStatusRaw.includes('2т')
                 || m.is_live === true || m.live === true
-                || (m.minute !== null && m.minute !== undefined && Number(m.minute) > 0);
+                || (m.minute !== null && m.minute !== undefined && Number(m.minute) > 0)
+            );
             const elapsedMs = startDate && !isNaN(startDate.getTime()) ? (now.getTime() - startDate.getTime()) : -1;
             const isStartedByTime = !isFinished && !isCanceled && startDate && elapsedMs >= 0 && elapsedMs <= 135 * 60 * 1000;
             const isLive = !isFinished && !isCanceled && (isExplicitLive || isStartedByTime);
@@ -939,96 +927,86 @@
             const homeLogo = m.home_logo || getTeamLogo(homeName);
             const awayLogo = m.away_logo || getTeamLogo(awayName);
 
-            // Stream Mirrors Discovery & Automatic Fallbacks
+            // Stream Resolution Strictly for THIS Match (No unrelated channel substitutions)
             const streams = [];
-            const minsToStart = startDate ? Math.round((startDate.getTime() - now.getTime()) / 60000) : 9999;
-            const isNearStartOrLive = isLive || (!isFinished && minsToStart <= 20);
+            const appendMatchStreamSources = (srcUrl, labelPrefix) => {
+                if (!srcUrl || typeof srcUrl !== 'string' || !srcUrl.startsWith('http')) return;
+                const cleanSrc = srcUrl.trim();
+                const filename = cleanSrc.split('/').pop().split('?')[0].toLowerCase();
 
-            // 1. Primary match stream, mapped channel HLS mirrors, and CDN edge mirrors
-            if (m.stream && typeof m.stream === 'string' && m.stream.startsWith('http')) {
-                const resolvedMain = resolveCdn3Fast(m.stream);
-                const isDirectMedia = resolvedMain.includes('.m3u8') || resolvedMain.includes('.mp4');
+                // 1. Direct media URL (.m3u8 / .mp4)
+                if (cleanSrc.includes('.m3u8') || cleanSrc.includes('.mp4')) {
+                    if (!streams.some(s => s.url === cleanSrc)) {
+                        streams.push({ name: `${labelPrefix} (Direct HD)`, url: cleanSrc, rawUrl: cleanSrc });
+                    }
+                    return;
+                }
 
-                // Map known broadcast wrapper (mtv.php, m1.php, marena.php, b5.php, okko, etc.) to verified direct HLS channels
-                const mappedChannels = mapStreamWrapperToChannelUrls(m.stream);
-                mappedChannels.forEach(mc => {
+                // 2. If match explicitly airs on a named TV channel (e.g. mtv.php, m1.php, b5.php), add that exact channel's HLS mirrors
+                const mappedExact = mapStreamWrapperToChannelUrls(cleanSrc);
+                mappedExact.forEach(mc => {
                     if (!streams.some(s => s.url === mc.url)) {
-                        streams.push({
-                            name: `📺 ${mc.name}`,
-                            url: mc.url
-                        });
+                        streams.push({ name: `📺 ${mc.name}`, url: mc.url });
                     }
                 });
 
-                if (isDirectMedia && !streams.some(s => s.url === resolvedMain)) {
-                    streams.push({
-                        name: '⚡ Основной поток (1080p)',
-                        url: resolvedMain,
-                        rawUrl: m.stream
-                    });
+                // 3. Native APK resolved .m3u8 (filtered out automatically on browsers by buildUnifiedStreamPool)
+                const resolvedDirect = resolveCdn3Fast(cleanSrc);
+                if ((resolvedDirect.includes('.m3u8') || resolvedDirect.includes('.mp4')) && !streams.some(s => s.url === resolvedDirect)) {
+                    streams.push({ name: `${labelPrefix} (Native HD)`, url: resolvedDirect, rawUrl: cleanSrc });
                 }
 
-                // Dual web embed fallback reserved for Android native WebView bridge only (disabled in MSX/Web so FootDroid player controls stay active)
-                if (isNativeAndroid && (m.stream.includes('liveone.top/') || m.stream.includes('matchtvlive.com/') || m.stream.includes('.php'))) {
-                    streams.push({
-                        name: m.stream.includes('/stream2/') ? '⚡ Основной поток (P2P)' : '⚡ Веб-поток (Резерв)',
-                        url: m.stream,
-                        rawUrl: m.stream,
-                        isIframe: true
-                    });
+                // 4. Exact match web player stream (embeddable liveone.top stream2/stream3 endpoints with no X-Frame-Options block)
+                if (cleanSrc.includes('liveone.top/stream2/') || cleanSrc.includes('liveone.top/stream3/')) {
+                    if (!streams.some(s => s.url === cleanSrc)) {
+                        streams.push({
+                            name: `${labelPrefix} (${cleanSrc.includes('/stream2/') ? 'P2P Плеер' : 'Веб-поток'})`,
+                            url: cleanSrc,
+                            rawUrl: cleanSrc,
+                            isIframe: true
+                        });
+                    }
+                    const altFile = filename;
+                    const altUrl = cleanSrc.includes('/stream2/')
+                        ? `https://liveone.top/stream3/${altFile}`
+                        : `https://liveone.top/stream2/${altFile}`;
+                    if (!streams.some(s => s.url === altUrl)) {
+                        streams.push({
+                            name: `${labelPrefix} (Резерв ${cleanSrc.includes('/stream2/') ? 'Поток 3' : 'Поток 2'})`,
+                            url: altUrl,
+                            rawUrl: altUrl,
+                            isIframe: true
+                        });
+                    }
+                } else if (cleanSrc.includes('matchtvlive.com/CDN3/') || cleanSrc.includes('smotrimatch.com/CDN3/')) {
+                    // matchtvlive.com/smotrimatch.com block iframes (X-Frame-Options: DENY), so map the exact match filename to liveone.top stream3/stream2
+                    const embedFile = (filename === 'okko-sport.php' || filename === 'footballokko.php') ? 'okkosport.php' : filename;
+                    const s3 = `https://liveone.top/stream3/${embedFile}`;
+                    const s2 = `https://liveone.top/stream2/${embedFile}`;
+                    if (!streams.some(s => s.url === s3)) {
+                        streams.push({ name: `${labelPrefix} (Веб-поток)`, url: s3, rawUrl: cleanSrc, isIframe: true });
+                    }
+                    if (!streams.some(s => s.url === s2)) {
+                        streams.push({ name: `${labelPrefix} (Резерв P2P)`, url: s2, rawUrl: cleanSrc, isIframe: true });
+                    }
+                    // Keep original URL for native Android APK WebView fallback
+                    if (isNativeAndroid && !streams.some(s => s.url === cleanSrc)) {
+                        streams.push({ name: `${labelPrefix} (Native Web)`, url: cleanSrc, rawUrl: cleanSrc, isIframe: true });
+                    }
+                } else if (cleanSrc.includes('vk.ru/video_ext') || cleanSrc.includes('vkvideo.ru') || cleanSrc.includes('.php')) {
+                    if (!streams.some(s => s.url === cleanSrc)) {
+                        streams.push({ name: `${labelPrefix}`, url: cleanSrc, rawUrl: cleanSrc, isIframe: true });
+                    }
                 }
+            };
 
-                // Auto-discover alternative edge CDNs (t5, t6, t7) for ultrastream sources
-                if (isDirectMedia && resolvedMain.includes('.ultrastream.vip/')) {
-                    ['t5', 't6', 't7'].forEach(edge => {
-                        const edgeUrl = resolvedMain.replace(/t\d+\.ultrastream\.vip/, `${edge}.ultrastream.vip`);
-                        if (!streams.some(s => s.url === edgeUrl)) {
-                            streams.push({
-                                name: `⚡ Резерв ${edge.toUpperCase()} (CDN)`,
-                                url: edgeUrl
-                            });
-                        }
-                    });
-                }
+            if (m.stream) {
+                appendMatchStreamSources(m.stream, '⚡ Основной поток');
             }
-
-            // 2. Alternative player variants from API (direct media & channel mirrors only in Web/MSX)
             if (Array.isArray(m.player_variants)) {
-                m.player_variants.forEach(v => {
-                    if (typeof v === 'string' && v.startsWith('http') && v !== m.stream) {
-                        const mappedVars = mapStreamWrapperToChannelUrls(v);
-                        mappedVars.forEach(mv => {
-                            if (!streams.some(s => s.url === mv.url)) {
-                                streams.push({ name: `📺 ${mv.name}`, url: mv.url });
-                            }
-                        });
-                        if (v.includes('vkvideo.ru') || v.includes('vk.ru/video_ext')) {
-                            if (isNativeAndroid) {
-                                streams.push({ name: `⚡ Резерв ${streams.length}`, url: v, isIframe: true });
-                            }
-                        } else {
-                            const resolvedVar = resolveCdn3Fast(v);
-                            if ((resolvedVar.includes('.m3u8') || resolvedVar.includes('.mp4')) && !streams.some(s => s.url === resolvedVar)) {
-                                streams.push({
-                                    name: `⚡ Резерв ${streams.length}`,
-                                    url: resolvedVar,
-                                    rawUrl: v
-                                });
-                            }
-                        }
-                    }
-                });
-            }
-
-            // 3. Guaranteed tournament broadcast fallbacks ONLY for live/imminent matches
-            if (isNearStartOrLive) {
-                const fallbacks = getFallbackMirrorsForTournament(tournament.groupKey);
-                fallbacks.forEach(fb => {
-                    if (!streams.some(s => s.url === fb.url)) {
-                        streams.push({
-                            name: fb.name ? `📺 ${fb.name}` : `⚡ Резерв ${streams.length}`,
-                            url: fb.url
-                        });
+                m.player_variants.forEach((v, vIdx) => {
+                    if (typeof v === 'string' && v !== m.stream) {
+                        appendMatchStreamSources(v, `⚡ Источник ${vIdx + 2}`);
                     }
                 });
             }
@@ -1164,6 +1142,7 @@
     // Player Elements
     const playerModal = document.getElementById('playerModal');
     const tvVideo = document.getElementById('tvVideo');
+    const btnClosePlayerFloat = document.getElementById('btnClosePlayerFloat');
     const playerOverlay = document.getElementById('playerOverlay');
     const playerTransportBar = document.getElementById('playerTransportBar');
     const btnPlayPause = document.getElementById('btnPlayPause');
@@ -1425,6 +1404,7 @@
             filterPills.style.display = 'flex';
             filterPills.innerHTML = `
                 <button class="pill-btn active focusable" data-filter="all" tabindex="0">Все турниры</button>
+                <button class="pill-btn focusable" data-filter="today" tabindex="0">⏰ Сегодня</button>
                 <button class="pill-btn focusable" data-filter="uefa" tabindex="0">🇪🇺 Еврокубки</button>
                 <button class="pill-btn focusable" data-filter="russia" tabindex="0">🇷🇺 Россия</button>
                 <button class="pill-btn focusable" data-filter="england" tabindex="0">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Англия</button>
@@ -1440,7 +1420,7 @@
             live: '🔴 Футбольные матчи в прямом эфире',
             today: '⏰ Футбол: Расписание матчей на Сегодня',
             channels: '📺 Спортивные телеканалы Full HD',
-            future: '📅 Будущие трансляции футбола на неделю'
+            future: '📅 Будущие трансляции (сегодня и на неделю)'
         };
         sectionTitle.textContent = titles[cat] || 'Футбольные трансляции';
 
@@ -1557,11 +1537,13 @@
             return;
         }
 
-        // 4. FUTURE TAB: Matches for the week, distributed by country and championship!
+        // 4. FUTURE TAB: All upcoming scheduled matches today & for the week, distributed by competition
         if (currentCategory === 'future') {
-            let futureMatches = allMatches.filter(m => m.diffDays >= 1 && m.diffDays <= 8 && !m.isFinished);
+            let futureMatches = allMatches.filter(m => !m.isLive && !m.isFinished && m.diffDays >= 0 && m.diffDays <= 8);
 
-            if (currentFilter !== 'all') {
+            if (currentFilter === 'today') {
+                futureMatches = futureMatches.filter(m => m.diffDays === 0);
+            } else if (currentFilter !== 'all') {
                 futureMatches = futureMatches.filter(m => m.tournament && m.tournament.groupKey === currentFilter);
             }
 
@@ -1838,11 +1820,12 @@
             const cleanUrl = url.trim();
             if (deadStreamUrls.has(cleanUrl) || seenUrls.has(cleanUrl)) return;
             if (cleanUrl.includes('stream.mcquack.net')) return;
-            // In Web / MediaStation X, never mount external player iframes so FootDroid's player & controls stay in full control
-            if (!isNativeAndroid && isIframe) return;
             // In web browsers without native UA override, raw ultrastream.vip URLs return HTTP 403
-            if (!isNativeAndroid && cleanUrl.includes('ultrastream.vip')) return;
-            if (isHttpsWeb && isIframe && cleanUrl.includes('matchtvlive.com')) return;
+            if (!isNativeAndroid && !isIframe && cleanUrl.includes('ultrastream.vip')) return;
+            // In web browsers, matchtvlive.com, smotrimatch.com and liveone.top/PT/ send X-Frame-Options: DENY
+            if (!isNativeAndroid && isIframe && (cleanUrl.includes('matchtvlive.com') || cleanUrl.includes('smotrimatch.com') || cleanUrl.includes('liveone.top/PT/'))) return;
+            // For TV channels on Web/MSX, keep direct native HLS streams only (no iframe hijack on TV channels unless zero HLS exist)
+            if (!isNativeAndroid && item.isChannel && isIframe && httpsPool.length > 0) return;
             seenUrls.add(cleanUrl);
             const entry = {
                 name: name || ((httpsPool.length + httpPool.length) === 0 ? '⚡ Основной поток' : `⚡ Резерв ${httpsPool.length + httpPool.length}`),
@@ -1929,11 +1912,25 @@
                     });
 
                     if (matched && matched.stream) {
+                        const freshCandidates = [];
+                        const addFresh = (name, url, isIframe = false) => {
+                            if (url && !freshCandidates.some(s => s.url === url)) {
+                                freshCandidates.push({ name, url, isIframe });
+                            }
+                        };
                         const mappedList = mapStreamWrapperToChannelUrls(matched.stream);
-                        const freshCandidates = mappedList.map(mc => ({ name: `📺 ${mc.name}`, url: mc.url }));
+                        mappedList.forEach(mc => addFresh(`📺 ${mc.name}`, mc.url, false));
                         const newUrl = resolveCdn3Fast(matched.stream);
                         if (newUrl.includes('.m3u8') || newUrl.includes('.mp4')) {
-                            freshCandidates.push({ name: '⚡ Свежий автопоток', url: newUrl });
+                            addFresh('⚡ Свежий автопоток', newUrl, false);
+                        }
+                        if (matched.stream.includes('liveone.top/stream2/') || matched.stream.includes('liveone.top/stream3/')) {
+                            addFresh('⚡ Свежий веб-поток', matched.stream, true);
+                        } else if (matched.stream.includes('matchtvlive.com/CDN3/') || matched.stream.includes('smotrimatch.com/CDN3/')) {
+                            const fn = matched.stream.split('/').pop().split('?')[0].toLowerCase();
+                            const embedFile = (fn === 'okko-sport.php' || fn === 'footballokko.php') ? 'okkosport.php' : fn;
+                            addFresh('⚡ Свежий веб-поток', `https://liveone.top/stream3/${embedFile}`, true);
+                            addFresh('⚡ Свежий резерв P2P', `https://liveone.top/stream2/${embedFile}`, true);
                         }
                         const validPool = buildUnifiedStreamPool({ streams: freshCandidates });
                         if (validPool.length > 0) {
@@ -1947,21 +1944,6 @@
                 }
             } catch (err) {
                 console.warn('[StreamEngine] Match re-fetch error:', err);
-            }
-
-            // Last-resort match fallback: check updated tvChannels for the match tournament
-            if (currentMatch.tournament) {
-                const fallbackItem = {
-                    streams: getFallbackMirrorsForTournament(currentMatch.tournament.groupKey)
-                };
-                const freshPool = buildUnifiedStreamPool(fallbackItem);
-                if (freshPool.length > 0) {
-                    currentMatch.streams = freshPool;
-                    currentStreamIndex = 0;
-                    renderServerButtons();
-                    playStream(0, false);
-                    return true;
-                }
             }
         }
         return false;
@@ -2099,7 +2081,8 @@
             btn.textContent = stream.name || (idx === 0 ? '⚡ Основной поток' : `⚡ Резерв ${idx}`);
             btn.tabIndex = 0;
             btn.setAttribute('data-stream-idx', String(idx));
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 if (currentStreamIndex !== idx) {
                     currentStreamIndex = idx;
                     renderServerButtons();
@@ -2115,6 +2098,7 @@
         const existing = document.getElementById('playerIframe');
         if (existing) existing.remove();
         if (tvVideo) tvVideo.style.display = '';
+        if (playerOverlay) playerOverlay.classList.remove('iframe-mode');
     }
 
     function showPlaybackError(message) {
@@ -2282,13 +2266,7 @@
         }
         clearPlayerIframe();
 
-        // Skip external iframe wrappers on Web/MSX so FootDroid's native HTML5 player stays active
-        if (stream.isIframe && !isNativeAndroid) {
-            triggerFailoverNow('Внешний фрейм отключен в пользу встроенного плеера');
-            return;
-        }
-
-        // Handle embeddable pages in native Android fallback only
+        // Handle embeddable match streams in non-blocking iframe container (center clicks reach player; bars stay clickable)
         if (stream.isIframe) {
             if (failoverTimer) {
                 clearTimeout(failoverTimer);
@@ -2297,6 +2275,7 @@
             tvVideo.pause();
             tvVideo.removeAttribute('src');
             tvVideo.style.display = 'none';
+            if (playerOverlay) playerOverlay.classList.add('iframe-mode');
 
             const iframe = document.createElement('iframe');
             iframe.id = 'playerIframe';
@@ -2310,7 +2289,7 @@
             iframe.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1;background:#000;';
             iframe.onload = () => {
                 playerLoader.classList.add('hidden');
-                showOverlay(3000);
+                showOverlay(4500);
             };
             playerModal.insertBefore(iframe, playerOverlay);
             setTimeout(() => {
@@ -2991,6 +2970,12 @@
     }
     if (btnClosePlayerOverlay) {
         btnClosePlayerOverlay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closePlayer();
+        });
+    }
+    if (btnClosePlayerFloat) {
+        btnClosePlayerFloat.addEventListener('click', (e) => {
             e.stopPropagation();
             closePlayer();
         });
