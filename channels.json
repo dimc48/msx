@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-10T02:44:47Z",
+  "updated_at": "2026-12-10T19:25:28Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -19,6 +19,10 @@
           "url": "https://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8"
         },
         {
+          "name": "⚡ Сервер 3 (Direct HD)",
+          "url": "http://178.134.1.158:8081/matchtv/index.m3u8"
+        },
+        {
           "name": "⚡ Сервер 4 (Резерв HD)",
           "url": "http://tv.tuva.ru/machtv/index.m3u8"
         }
@@ -32,6 +36,10 @@
       "desc": "Все матчи Российской Премьер-Лиги (РПЛ) и Кубка России",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
+        },
         {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
@@ -193,6 +201,10 @@
         {
           "name": "⚡ Сервер 3 (Direct 141 HD)",
           "url": "http://141.94.193.53:80/Eurosport_1_HD/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 4 (Direct 178 HD)",
+          "url": "http://178.134.1.158:8081/eurosport/index.m3u8"
         }
       ]
     },
@@ -230,6 +242,10 @@
       "desc": "Матчи Континентальной Хоккейной Лиги и Кубок Гагарина",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8"
+        },
         {
           "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
@@ -357,8 +373,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (1080p 50 FPS)",
-          "url": "http://31.148.5.241/kanal_3/index.m3u8"
+          "name": "⚡ Сервер 2 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
         }
       ]
     }
