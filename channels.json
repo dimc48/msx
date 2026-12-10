@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-09T10:43:28Z",
+  "updated_at": "2026-12-10T02:44:47Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -17,10 +17,6 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 3 (Direct HD)",
-          "url": "http://178.134.1.158:8081/matchtv/index.m3u8"
         },
         {
           "name": "⚡ Сервер 4 (Резерв HD)",
