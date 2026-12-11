@@ -148,7 +148,7 @@
                 "color": "#1d4ed8",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol2.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://31.148.5.241/Match_Football_2_HD/index.m3u8]"
+                "action": "[settings:validate_links:0|video:https://t5.ultrastream.vip/m2_laliga/index.m3u8]"
               },
               {
                 "type": "default",

@@ -2,8 +2,8 @@ name: Auto Update & Verify Sports Streams
 
 on:
   schedule:
-    # Run every 4 hours automatically 24/7 without requiring user app to be open
-    - cron: '0 */4 * * *'
+    # Run every 2 hours automatically 24/7 without requiring user app to be open
+    - cron: '0 */2 * * *'
   workflow_dispatch:
   push:
     branches:

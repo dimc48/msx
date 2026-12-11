@@ -48,7 +48,8 @@ CHANNEL_CANDIDATES = {
             ('⚡ Сервер 1 (Официальный HTTPS)', 'https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8'),
             ('⚡ Сервер 2 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8'),
             ('⚡ Сервер 3 (Direct HD)', 'http://178.134.1.158:8081/matchtv/index.m3u8'),
-            ('⚡ Сервер 4 (Резерв HD)', 'http://tv.tuva.ru/machtv/index.m3u8'),
+            ('⚡ Сервер 4 (Резерв HD)', 'http://31.131.141.195:8000/play/1030/index.m3u8'),
+            ('⚡ Сервер 5 (Tuva HD)', 'http://tv.tuva.ru/machtv/index.m3u8'),
         ]
     },
     'ch-premier': {
@@ -92,8 +93,8 @@ CHANNEL_CANDIDATES = {
         'match_terms': ['матч! футбол 2', 'матч футбол 2', 'match! football 2', 'match football 2', 'match! futbol 2'],
         'exclude_terms': [],
         'urls': [
-            ('⚡ Сервер 1 (Full HD 50 FPS)', 'http://31.148.5.241/Match_Football_2_HD/index.m3u8'),
-            ('⚡ Сервер 2 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/35647/hlsx/pl.m3u8'),
+            ('⚡ Сервер 1 (APK Native HD)', 'https://t5.ultrastream.vip/m2_laliga/index.m3u8'),
+            ('⚡ Сервер 2 (Full HD 50 FPS)', 'http://31.148.5.241/Match_Football_2_HD/index.m3u8'),
         ]
     },
     'ch-futbol3': {
@@ -185,12 +186,12 @@ CHANNEL_CANDIDATES = {
         'name': 'KHL Prime HD',
         'desc': 'Матчи Континентальной Хоккейной Лиги и Кубок Гагарина',
         'logo': 'img/channels/khl-prime.png',
-        'match_terms': ['khl prime', 'кхл prime', 'кхл прайм', 'кхл khl'],
-        'exclude_terms': [],
+        'match_terms': ['khl prime', 'кхл prime', 'кхл прайм', 'кхл khl', 'кхл тв', 'khl'],
+        'exclude_terms': ['nhl', 'нхл'],
         'urls': [
             ('⚡ Сервер 1 (Flussonic HTTPS)', 'https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8'),
             ('⚡ Сервер 2 (OTCNet Hockey HTTPS)', 'https://live-3.otcnet.ru/hockey/index.m3u8'),
-            ('⚡ Сервер 3 (Cinerama HTTPS)', 'https://stream8.cinerama.uz/1422/index.m3u8'),
+            ('⚡ Сервер 3 (Direct HD)', 'http://85.117.61.84/khl/index.m3u8'),
         ]
     },
     'ch-viju': {
@@ -208,19 +209,19 @@ CHANNEL_CANDIDATES = {
         'desc': 'Top Dog, Hardcore FC, кулачные бои и турниры MMA',
         'logo': 'img/channels/udar.svg',
         'match_terms': ['удар', 'udar'],
-        'exclude_terms': [],
+        'exclude_terms': ['муз', 'кино', 'фильм'],
         'urls': [
-            ('⚡ Сервер 1 (TVDosug 1080p)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8'),
+            ('⚡ Сервер 1 (Резерв HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8'),
         ]
     },
     'ch-boxtv': {
         'name': 'Бокс ТВ HD',
         'desc': 'Мировой бокс, титульные бои и прямые включения',
         'logo': 'img/channels/boxtv.svg',
-        'match_terms': ['бокс тв', 'box tv'],
-        'exclude_terms': [],
+        'match_terms': ['бокс тв', 'бокс!', 'box tv'],
+        'exclude_terms': ['juke', 'radio', 'music', 'film', 'movie', 'asian', 'fast', 'fightbox', 'cast'],
         'urls': [
-            ('⚡ Сервер 1 (TVDosug HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8'),
+            ('⚡ Сервер 1 (Резерв HD)', 'http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8'),
         ]
     },
     'ch-mmatv': {
@@ -290,18 +291,45 @@ CHANNEL_CANDIDATES = {
 }
 
 COMMUNITY_M3US = [
+    'https://iptv.org.ua/iptv/sport.m3u',
     'https://raw.githubusercontent.com/ngrch/iptv/main/ru.m3u',
+    'https://raw.githubusercontent.com/mellefresh13-tech/russian-iptv/main/playlist.m3u',
+    'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u',
+    'https://raw.githubusercontent.com/andrey4100/iptv/main/playlist-working.m3u',
+    'https://raw.githubusercontent.com/LsMacox/iptv/main/playlist-working.m3u',
+    'https://raw.githubusercontent.com/substanc1/iptv-russia/main/streams/ru.m3u',
+    'https://raw.githubusercontent.com/substanc1/iptv-russia/main/streams/ru_tvteleport.m3u',
     'https://iptv-org.github.io/iptv/countries/ru.m3u',
     'https://iptv-org.github.io/iptv/categories/sports.m3u',
+    'https://iptv-org.github.io/iptv/languages/rus.m3u',
     'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',
 ]
 
 # APK-compatible ultrastream mirrors kept as native fallbacks
 APK_ONLY_CANDIDATES = {
     'ch-okko': ('⚡ Сервер 4 (APK Native HD)', 'https://t6.ultrastream.vip/okkosport/index.m3u8'),
+    'ch-futbol1': ('⚡ Сервер 3 (APK Native HD)', 'https://t5.ultrastream.vip/m1_laliga/index.m3u8'),
+    'ch-futbol2': ('⚡ Сервер 2 (APK Native HD)', 'https://t5.ultrastream.vip/m2_laliga/index.m3u8'),
+    'ch-futbol3': ('⚡ Сервер 4 (APK Native HD)', 'https://t5.ultrastream.vip/m3_laliga/index.m3u8'),
     'ch-setanta1': ('⚡ Сервер 4 (APK Native HD)', 'https://t5.ultrastream.vip/Setanta1_La_Liga/index.m3u8'),
     'ch-arena': ('⚡ Сервер 3 (APK Native HD)', 'https://t7.ultrastream.vip/marena/index.m3u8'),
     'ch-boets': ('⚡ Сервер 1 (APK Native HD)', 'https://t7.ultrastream.vip/mboyets/index.m3u8'),
+}
+
+# Verified HTTPS web-player fallbacks (used automatically when direct browser CORS .m3u8 is unavailable or stalls)
+WEB_EMBED_FALLBACKS = {
+    'ch-matchtv': [('⚡ Веб-поток (Резерв)', 'https://liveone.top/stream3/mtv.php')],
+    'ch-premier': [('⚡ Веб-поток (Резерв)', 'https://liveone.top/stream3/mp.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/mp.php')],
+    'ch-okko': [('⚡ Веб-поток (Основной)', 'https://liveone.top/stream3/okkosport.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/okkosport.php')],
+    'ch-futbol1': [('⚡ Веб-поток (Основной)', 'https://liveone.top/stream3/m1.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/m1.php')],
+    'ch-futbol2': [('⚡ Веб-поток (Основной)', 'https://liveone.top/stream3/m2.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/m2.php')],
+    'ch-futbol3': [('⚡ Веб-поток (Основной)', 'https://liveone.top/stream3/m3.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/m3.php')],
+    'ch-setanta1': [('⚡ Веб-поток (Резерв)', 'https://liveone.top/stream3/setanta1.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/setanta1.php')],
+    'ch-setanta2': [('⚡ Веб-поток (Резерв)', 'https://liveone.top/stream3/setanta2.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/setanta2.php')],
+    'ch-bt5': [('⚡ Веб-поток (P2P Резерв)', 'https://liveone.top/stream2/b5.php')],
+    'ch-khl': [('⚡ Веб-поток (Резерв)', 'https://liveone.top/stream3/khl.php')],
+    'ch-sportivny': [('⚡ Веб-поток (P2P Резерв)', 'https://liveone.top/stream2/starttv.php')],
+    'ch-boets': [('⚡ Веб-поток (Основной)', 'https://liveone.top/stream3/mboyets.php'), ('⚡ Веб-поток 2 (P2P)', 'https://liveone.top/stream2/mboyets.php')],
 }
 
 
@@ -325,22 +353,20 @@ def check_stream_deep(url, timeout=5):
     1. Verifies HTTP 200 and #EXTM3U.
     2. Follows master -> child playlists and rejects infinite loops (like dead Cinerama).
     3. Downloads first actual media segment (.ts/.aac/.m4s) to guarantee real live video.
+    4. Tests browser CORS compatibility (Origin: https://dimc48.github.io) vs native-only HLS.
     """
     is_https = url.startswith('https://')
-    # Reject known dead mcquack links immediately
-    if 'stream.mcquack.net' in url:
+    if 'stream.mcquack.net' in url or 'stream8.cinerama.uz' in url:
         return False, False
 
-    hdrs_to_use = BROWSER_HEADERS
-    if 'ultrastream.vip' in url:
-        hdrs_to_use = {'User-Agent': EXO_UA, 'Referer': 'https://matchtvlive.com/', 'Origin': 'https://matchtvlive.com', 'Accept': '*/*'}
-
-    try:
+    def _run_probe(hdrs_to_use):
         cur = url
+        cors = ''
         for _ in range(4):
             status, hdrs, raw = _read_body(cur, timeout=timeout, use_strict_ssl=True, headers=hdrs_to_use)
             if status != 200:
                 return False, False
+            cors = cors or hdrs.get('access-control-allow-origin', '')
             text = raw.decode('utf-8', errors='replace')
             if '#EXTM3U' not in text:
                 return False, False
@@ -352,22 +378,41 @@ def check_stream_deep(url, timeout=5):
             nxt = urljoin(cur, lines[0])
             if '#EXT-X-STREAM-INF' in text:
                 if nxt == cur or nxt.count('tracks-v1a1') > 1:
-                    return False, False  # Dead loop playlist
+                    return False, False
                 cur = nxt
                 continue
 
-            # Fetch actual video segment
             seg_ctx = strict_ctx if cur.startswith('https://') else noverify_ctx
             req_seg = urllib.request.Request(nxt, headers=hdrs_to_use)
             with urllib.request.urlopen(req_seg, timeout=timeout, context=seg_ctx) as rs:
                 chunk = rs.read(2048)
                 if rs.status in (200, 206) and len(chunk) >= 100:
-                    cors = hdrs.get('access-control-allow-origin', '')
-                    browser_ready = is_https and bool(cors) and ('ultrastream.vip' not in url)
+                    browser_ready = is_https and bool(cors) and ('ultrastream.vip' not in url) and ('Origin' in hdrs_to_use)
                     return True, browser_ready
             return False, False
-    except Exception:
         return False, False
+
+    if 'ultrastream.vip' in url:
+        try:
+            ok, _ = _run_probe({'User-Agent': EXO_UA, 'Referer': 'https://matchtvlive.com/', 'Origin': 'https://matchtvlive.com', 'Accept': '*/*'})
+            return ok, False
+        except Exception:
+            return False, False
+
+    try:
+        ok, browser_ready = _run_probe(BROWSER_HEADERS)
+        if ok:
+            return True, browser_ready
+    except Exception:
+        pass
+
+    # Fallback check without Origin header (for native Safari/iPad/SmartTV/Android HLS that don't send Origin)
+    try:
+        ok, _ = _run_probe({'User-Agent': CHROME_UA, 'Accept': '*/*'})
+        if ok:
+            return True, False
+    except Exception:
+        pass
 
     return False, False
 
@@ -448,6 +493,7 @@ def harvest_live_streams():
     for ch_id, ch_info in CHANNEL_CANDIDATES.items():
         https_browser = []
         http_streams = []
+        https_native = []
         apk_streams = []
         for name, url in all_candidates[ch_id]:
             alive, browser_ready = results.get((ch_id, url), (False, False))
@@ -457,16 +503,28 @@ def harvest_live_streams():
                     apk_streams.append(entry)
                 elif browser_ready:
                     https_browser.append(entry)
+                elif url.startswith('https://'):
+                    https_native.append(entry)
                 else:
                     http_streams.append(entry)
-                print(f"  [LIVE] {ch_id} -> {name} ({'HTTPS+CORS' if browser_ready else 'HTTP/Native'}): {url}")
+                print(f"  [LIVE] {ch_id} -> {name} ({'HTTPS+CORS' if browser_ready else ('HTTPS/Native' if url.startswith('https://') else 'HTTP/Native')}): {url}")
             else:
                 print(f"  [DEAD] {ch_id} -> {name}: {url}")
 
-        # Always rank browser-compatible HTTPS+CORS first, then HTTP, then APK-native
-        streams = https_browser + http_streams + apk_streams
+        web_embeds = []
+        for wname, wurl in WEB_EMBED_FALLBACKS.get(ch_id, []):
+            try:
+                req = urllib.request.Request(wurl, headers={'User-Agent': CHROME_UA, 'Referer': 'https://varline.store/'})
+                with urllib.request.urlopen(req, timeout=5, context=noverify_ctx) as r:
+                    xfo = (r.headers.get('X-Frame-Options') or '').upper()
+                    if r.status == 200 and xfo != 'DENY':
+                        web_embeds.append({'name': wname, 'url': wurl, 'isIframe': True})
+            except Exception:
+                pass
 
-        # Keep tvdosug fallback if CI IP gets temporarily rate-limited on tvdosug
+        # Rank: Browser HTTPS+CORS -> Direct HTTP -> HTTPS Native-only (Safari/iPad/APK) -> APK Native -> Web embeds
+        streams = https_browser + http_streams + https_native + apk_streams + web_embeds
+
         if not streams:
             print(f"  [WARN] No CI-reachable stream for {ch_id}, keeping primary fallback.")
             streams = [{'name': ch_info['urls'][0][0], 'url': ch_info['urls'][0][1]}]
@@ -487,7 +545,7 @@ def harvest_live_streams():
 def update_channels_json(verified_channels):
     out_path = os.path.join(REPO_DIR, 'channels.json')
     data = {
-        'version': '1.1.0',
+        'version': '1.2.0',
         'updated_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'channels': verified_channels
     }
@@ -500,8 +558,8 @@ def update_m3u_playlist(verified_channels):
     out_path = os.path.join(REPO_DIR, 'sport.m3u8')
     lines = ['#EXTM3U', '#EXT-X-VERSION:3', '']
     for ch in verified_channels:
-        if ch['streams']:
-            primary = ch['streams'][0]
+        primary = next((s for s in ch.get('streams', []) if not s.get('isIframe')), None)
+        if primary:
             logo_url = f"https://dimc48.github.io/msx/{ch['logo']}"
             lines.append(f'#EXTINF:-1 tvg-id="{ch["id"]}" tvg-name="{ch["name"]}" tvg-logo="{logo_url}" group-title="Спорт HD",{ch["name"]}')
             lines.append(primary['url'])
@@ -511,7 +569,11 @@ def update_m3u_playlist(verified_channels):
 
 
 def update_msx_json_files(verified_channels):
-    stream_map = {ch['name']: ch['streams'][0]['url'] for ch in verified_channels if ch['streams']}
+    stream_map = {}
+    for ch in verified_channels:
+        primary = next((s for s in ch.get('streams', []) if not s.get('isIframe')), None)
+        if primary:
+            stream_map[ch['name']] = primary['url']
 
     start_json_path = os.path.join(REPO_DIR, 'start.json')
     if not os.path.exists(start_json_path):

@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updated_at": "2026-12-11T10:04:15Z",
+  "version": "1.2.0",
+  "updated_at": "2026-12-11T11:12:40Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -19,16 +19,21 @@
           "url": "https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8"
         },
         {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8"
-        },
-        {
           "name": "⚡ Сервер 3 (Direct HD)",
           "url": "http://178.134.1.158:8081/matchtv/index.m3u8"
         },
         {
           "name": "⚡ Сервер 4 (Резерв HD)",
+          "url": "http://31.131.141.195:8000/play/1030/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 5 (Tuva HD)",
           "url": "http://tv.tuva.ru/machtv/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Резерв)",
+          "url": "https://liveone.top/stream3/mtv.php",
+          "isIframe": true
         }
       ]
     },
@@ -47,6 +52,20 @@
         {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 3 (APK Native HD)",
+          "url": "https://t5.ultrastream.vip/matchprem/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Резерв)",
+          "url": "https://liveone.top/stream3/mp.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/mp.php",
+          "isIframe": true
         }
       ]
     },
@@ -61,6 +80,16 @@
         {
           "name": "⚡ Сервер 1 (APK Native HD)",
           "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Основной)",
+          "url": "https://liveone.top/stream3/okkosport.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/okkosport.php",
+          "isIframe": true
         }
       ]
     },
@@ -75,6 +104,20 @@
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 2 (APK Native HD)",
+          "url": "https://t5.ultrastream.vip/m1_laliga/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Основной)",
+          "url": "https://liveone.top/stream3/m1.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/m1.php",
+          "isIframe": true
         }
       ]
     },
@@ -87,8 +130,18 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Full HD 50 FPS)",
-          "url": "http://31.148.5.241/Match_Football_2_HD/index.m3u8"
+          "name": "⚡ Сервер 1 (APK Native HD)",
+          "url": "https://t5.ultrastream.vip/m2_laliga/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Основной)",
+          "url": "https://liveone.top/stream3/m2.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/m2.php",
+          "isIframe": true
         }
       ]
     },
@@ -107,6 +160,20 @@
         {
           "name": "⚡ Сервер 3 (Direct HD)",
           "url": "http://176.100.46.245:90/matchfootball3/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 4 (APK Native HD)",
+          "url": "https://t5.ultrastream.vip/m3_laliga/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Основной)",
+          "url": "https://liveone.top/stream3/m3.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/m3.php",
+          "isIframe": true
         }
       ]
     },
@@ -121,6 +188,16 @@
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://178.134.1.158:8081/setanta1/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Резерв)",
+          "url": "https://liveone.top/stream3/setanta1.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/setanta1.php",
+          "isIframe": true
         }
       ]
     },
@@ -139,6 +216,16 @@
         {
           "name": "⚡ Сервер 2 (Setanta 3 HD)",
           "url": "http://85.117.61.84/setanta3/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Резерв)",
+          "url": "https://liveone.top/stream3/setanta2.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/setanta2.php",
+          "isIframe": true
         }
       ]
     },
@@ -161,6 +248,11 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://edge50.dc.beltelecom.by/ngtrk/_definst_/smil:belarus5/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (P2P Резерв)",
+          "url": "https://liveone.top/stream2/b5.php",
+          "isIframe": true
         }
       ]
     },
@@ -209,6 +301,10 @@
         {
           "name": "⚡ Сервер 4 (Direct 178 HD)",
           "url": "http://178.134.1.158:8081/eurosport/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://178.134.1.158:8081/eurosport/index.m3u8?token=tva.in.ua"
         }
       ]
     },
@@ -253,6 +349,15 @@
         {
           "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 3 (Direct HD)",
+          "url": "http://85.117.61.84/khl/index.m3u8"
+        },
+        {
+          "name": "⚡ Веб-поток (Резерв)",
+          "url": "https://liveone.top/stream3/khl.php",
+          "isIframe": true
         }
       ]
     },
@@ -279,7 +384,7 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (TVDosug 1080p)",
+          "name": "⚡ Сервер 1 (Резерв HD)",
           "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8"
         }
       ]
@@ -293,7 +398,7 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (TVDosug HD)",
+          "name": "⚡ Сервер 1 (Резерв HD)",
           "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8"
         }
       ]
@@ -321,8 +426,9 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (OTCNet HTTPS 1080p)",
-          "url": "https://live-3.otcnet.ru/sportivny/index.m3u8"
+          "name": "⚡ Веб-поток (P2P Резерв)",
+          "url": "https://liveone.top/stream2/starttv.php",
+          "isIframe": true
         }
       ]
     },
@@ -335,8 +441,14 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (APK Native HD)",
-          "url": "https://t7.ultrastream.vip/mboyets/index.m3u8"
+          "name": "⚡ Веб-поток (Основной)",
+          "url": "https://liveone.top/stream3/mboyets.php",
+          "isIframe": true
+        },
+        {
+          "name": "⚡ Веб-поток 2 (P2P)",
+          "url": "https://liveone.top/stream2/mboyets.php",
+          "isIframe": true
         }
       ]
     },
