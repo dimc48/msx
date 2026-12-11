@@ -10,7 +10,7 @@ https://t6.ultrastream.vip/okkosport/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol1" tvg-name="Матч! Футбол 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol1.png" group-title="Спорт HD",Матч! Футбол 1 HD
 http://185.121.1.163:8083/FootballHD/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol2" tvg-name="Матч! Футбол 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol2.png" group-title="Спорт HD",Матч! Футбол 2 HD
-https://t5.ultrastream.vip/m2_laliga/index.m3u8
+https://live.uspeh.my/8237/video.m3u8?token=L63kuWtcoB6mpHg2
 #EXTINF:-1 tvg-id="ch-futbol3" tvg-name="Матч! Футбол 3 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol3.png" group-title="Спорт HD",Матч! Футбол 3 HD
 http://185.57.68.33/110/index.m3u8
 #EXTINF:-1 tvg-id="ch-setanta1" tvg-name="Setanta Sports 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta1.png" group-title="Спорт HD",Setanta Sports 1 HD
@@ -35,9 +35,11 @@ http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8
 http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8
 #EXTINF:-1 tvg-id="ch-mmatv" tvg-name="MMA-TV.com HD" tvg-logo="https://dimc48.github.io/msx/img/channels/mmatv.svg" group-title="Спорт HD",MMA-TV.com HD
 https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8
+#EXTINF:-1 tvg-id="ch-sportivny" tvg-name="Спортивный HD" tvg-logo="https://dimc48.github.io/msx/img/channels/sportivny.svg" group-title="Спорт HD",Спортивный HD
+https://live-3.otcnet.ru/sportivny/index.m3u8
 #EXTINF:-1 tvg-id="ch-strana" tvg-name="Матч! Страна HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-strana.png" group-title="Спорт HD",Матч! Страна HD
 https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8
 #EXTINF:-1 tvg-id="ch-igra" tvg-name="Матч! Игра HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-igra.png" group-title="Спорт HD",Матч! Игра HD
 https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8
 #EXTINF:-1 tvg-id="ch-arena" tvg-name="Матч! Арена HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-arena.png" group-title="Спорт HD",Матч! Арена HD
-https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8
+https://live.uspeh.my/8018/video.m3u8?token=L63kuWtcoB6mpHg2
