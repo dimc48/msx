@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2026-12-11T11:18:47Z",
+  "updated_at": "2026-12-12T05:25:17Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -17,6 +17,14 @@
         {
           "name": "⚡ Сервер 2 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-d3098523a4409835/video.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8016/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8179/video.m3u8?token=L63kuWtcoB6mpHg2"
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
@@ -102,6 +110,14 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8021/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8236/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
         },
@@ -130,6 +146,10 @@
           "url": "https://live.uspeh.my/8237/video.m3u8?token=L63kuWtcoB6mpHg2"
         },
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8022/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
           "name": "⚡ Веб-поток (Основной)",
           "url": "https://liveone.top/stream3/m2.php",
           "isIframe": true
@@ -149,6 +169,14 @@
       "desc": "Немецкая Бундеслига и итальянская Серия А",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8029/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8238/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
         {
           "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://185.57.68.33/110/index.m3u8"
@@ -178,6 +206,10 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8565/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://178.134.1.158:8081/setanta1/index.m3u8"
         },
@@ -201,6 +233,10 @@
       "desc": "Бундеслига, теннис ATP/WTA и евробаскетбол",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8676/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://85.117.61.84/setanta2/index.m3u8"
@@ -276,6 +312,14 @@
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8013/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8178/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1_it/live.livx/playlist.m3u8"
         },
         {
@@ -314,6 +358,14 @@
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8014/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8163/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_it/live.livx/playlist.m3u8"
         },
         {
@@ -339,6 +391,10 @@
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
         },
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8297/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
+        {
           "name": "⚡ Сервер 3 (Direct HD)",
           "url": "http://85.117.61.84/khl/index.m3u8"
         },
@@ -357,6 +413,10 @@
       "desc": "Мировой баскетбол, хоккей и автогонки",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8015/video.m3u8?token=L63kuWtcoB6mpHg2"
+        },
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://178.134.1.158:8081/viasatsport/index.m3u8"
@@ -386,8 +446,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Резерв HD)",
-          "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8"
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8201/video.m3u8?token=L63kuWtcoB6mpHg2"
         }
       ]
     },
@@ -455,6 +515,10 @@
         {
           "name": "⚡ Сервер 1 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8019/video.m3u8?token=L63kuWtcoB6mpHg2"
         }
       ]
     },
@@ -480,10 +544,6 @@
       "desc": "Престижные мировые турниры по неигровым видам спорта",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8018/video.m3u8?token=L63kuWtcoB6mpHg2"
-        },
         {
           "name": "⚡ Сервер 2 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
