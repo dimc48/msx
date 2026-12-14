@@ -137,7 +137,7 @@
                 "color": "#0369a1",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol1.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8236/video.m3u8?token=L63kuWtcoB6mpHg2]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8021/video.m3u8?token=L63kuWtcoB6mpHg2]"
               },
               {
                 "type": "default",
@@ -148,7 +148,7 @@
                 "color": "#1d4ed8",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol2.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8237/video.m3u8?token=L63kuWtcoB6mpHg2]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8022/video.m3u8?token=L63kuWtcoB6mpHg2]"
               },
               {
                 "type": "default",
@@ -185,7 +185,7 @@
                 "color": "#b45309",
                 "image": "https://dimc48.github.io/msx/img/channels/setanta1.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://178.134.1.158:8081/setanta1/index.m3u8]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8565/video.m3u8?token=L63kuWtcoB6mpHg2]"
               },
               {
                 "type": "default",
@@ -255,7 +255,7 @@
                 "color": "#991b1b",
                 "image": "https://dimc48.github.io/msx/img/channels/match-boets.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://t7.ultrastream.vip/mboyets/index.m3u8]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8027/video.m3u8?token=L63kuWtcoB6mpHg2]"
               },
               {
                 "type": "default",
