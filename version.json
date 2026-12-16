@@ -1,12 +1,12 @@
 {
-  "versionCode": 12,
-  "versionName": "1.5.0",
-  "apkUrl": "https://github.com/dimc48/msx/releases/download/v1.5.0/FootDroid.apk",
-  "fallbackUrl": "https://github.com/dimc48/msx/releases/download/v1.5.0/FootDroid.apk",
-  "changelog": "• Релиз FootDroid TV v1.5.0\n• Кнопка настроек и проверка обновлений\n• Улучшенная D-Pad навигация\n• Оптимизация отображения на экранах ТВ",
-  "releaseNotes": "• Релиз FootDroid TV v1.5.0\n• Кнопка настроек и проверка обновлений\n• Улучшенная D-Pad навигация\n• Оптимизация отображения на экранах ТВ",
+  "versionCode": 13,
+  "versionName": "1.6.0",
+  "apkUrl": "https://github.com/dimc48/msx/releases/download/v1.6.0/FootDroid-v1.6.0.apk",
+  "fallbackUrl": "https://github.com/dimc48/msx/releases/download/v1.6.0/FootDroid-v1.6.0.apk",
+  "changelog": "• Релиз FootDroid TV v1.6.0\n• Кнопка настроек и проверка обновлений\n• Улучшенная D-Pad навигация\n• Оптимизация отображения на экранах ТВ",
+  "releaseNotes": "• Релиз FootDroid TV v1.6.0\n• Кнопка настроек и проверка обновлений\n• Улучшенная D-Pad навигация\n• Оптимизация отображения на экранах ТВ",
   "minVersionCode": 1,
-  "sizeBytes": 1673620,
+  "sizeBytes": 1730964,
   "forceUpdate": false,
-  "releasedAt": "2026-12-15"
+  "releasedAt": "2026-12-16"
 }
