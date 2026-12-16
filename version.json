@@ -1,12 +1,12 @@
 {
   "versionCode": 13,
   "versionName": "1.6.0",
-  "apkUrl": "https://raw.githubusercontent.com/dimc48/msx/main/FootDroid.apk",
-  "fallbackUrl": "https://raw.githubusercontent.com/dimc48/msx/main/FootDroid.apk",
+  "apkUrl": "https://github.com/dimc48/msx/releases/download/v1.6.0/FootDroid-v1.6.0.apk",
+  "fallbackUrl": "https://github.com/dimc48/msx/releases/download/v1.6.0/FootDroid-v1.6.0.apk",
   "changelog": "• Каталог расширен с 86 до 858 русскоязычных телеканалов и кинозалов в 9 категориях\n• Добавлена новая категория «🎞️ Сериалы 24/7» (Симпсоны, Гриффины, Футурама, Рик и Морти, Сваты, Воронины, Ментовские войны, Невский, Пёс, Полицейский с Рублёвки и др.)\n• Добавлен быстрый поиск каналов и плавная пагинация (по 60 карточек)\n• Объединённый Телегид (Teleguide + IPTVX) с охватом 480+ каналов и автообновлением потоков с iptv.org.ua и GitHub",
   "releaseNotes": "• 858 русскоязычных ТВ каналов и 24/7 сериалов, быстрый поиск и объединённый телегид",
   "minVersionCode": 1,
-  "sizeBytes": 1850000,
+  "sizeBytes": 1730964,
   "forceUpdate": false,
   "releasedAt": "2026-12-16"
 }
