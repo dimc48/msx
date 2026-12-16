@@ -1182,6 +1182,256 @@
     let failoverTimer = null;
     let failoverAttempts = 0;
 
+    // General Russian TV Channels & Live Tele-Guide (EPG)
+    let generalTvCategories = [
+        { id: 'all', name: 'Все каналы', icon: '📺' },
+        { id: 'federal', name: 'Федеральные', icon: '📡' },
+        { id: 'series', name: 'Сериалы 24/7', icon: '🎞️' },
+        { id: 'movies', name: 'Кино и кинозалы', icon: '🎬' },
+        { id: 'kids', name: 'Мультфильмы', icon: '🧸' },
+        { id: 'news', name: 'Новости', icon: '📰' },
+        { id: 'music', name: 'Музыка', icon: '🎵' },
+        { id: 'docs', name: 'Познавательные', icon: '🌍' },
+        { id: 'entertainment', name: 'Развлекательные', icon: '🎭' },
+        { id: 'regional', name: 'Региональные', icon: '🏛️' }
+    ];
+    let generalTvChannels = [];
+    let epgStore = {};
+    let epgMeta = { updatedAt: 0, source: '', loading: false, error: '' };
+    let isEpgModalOpen = false;
+    let activeEpgChannel = null;
+    let tvDisplayLimit = 60;
+    let tvSearchQuery = '';
+
+    const tvSearchWrap = document.getElementById('tvSearchWrap');
+    const tvSearchInput = document.getElementById('tvSearchInput');
+    const btnTvSearchClear = document.getElementById('btnTvSearchClear');
+
+    const epgModal = document.getElementById('epgModal');
+    const epgModalLogo = document.getElementById('epgModalLogo');
+    const epgModalCat = document.getElementById('epgModalCat');
+    const epgModalTitle = document.getElementById('epgModalTitle');
+    const epgModalList = document.getElementById('epgModalList');
+    const btnEpgWatch = document.getElementById('btnEpgWatch');
+    const btnEpgRefresh = document.getElementById('btnEpgRefresh');
+    const btnCloseEpg = document.getElementById('btnCloseEpg');
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatClockTime(ms) {
+        if (!ms || isNaN(ms)) return '';
+        const d = new Date(ms);
+        return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function getCatBadgeLabel(catId) {
+        const found = generalTvCategories.find(c => c.id === catId);
+        return found ? `${found.icon} ${found.name}` : '📺 ТВ';
+    }
+
+    function getChannelInitials(name) {
+        const clean = String(name || 'TV').replace(/[^\p{L}\p{N}\s]/gu, '').trim();
+        const parts = clean.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return clean.slice(0, 3).toUpperCase() || 'TV';
+    }
+
+    function getChannelEpgSummary(channelId) {
+        const list = epgStore[channelId];
+        if (!Array.isArray(list) || list.length === 0) {
+            return { now: null, next: null, progressPct: 0, upcoming: [] };
+        }
+        const nowMs = Date.now();
+        let nowProg = null;
+        let nextProg = null;
+        const upcoming = [];
+        for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            if (p.s <= nowMs && nowMs < p.e) {
+                nowProg = p;
+                upcoming.push({ ...p, isNow: true });
+            } else if (p.s >= nowMs) {
+                if (!nextProg) nextProg = p;
+                if (upcoming.length < 16) upcoming.push({ ...p, isNow: false });
+            }
+        }
+        if (!nowProg && !nextProg && list.length > 0) {
+            const last = list[list.length - 1];
+            return { now: null, next: null, progressPct: 0, upcoming: [{ ...last, isNow: false }] };
+        }
+        let progressPct = 0;
+        if (nowProg && nowProg.e > nowProg.s) {
+            progressPct = Math.max(2, Math.min(100, Math.round(((nowMs - nowProg.s) * 100) / (nowProg.e - nowProg.s))));
+        }
+        return { now: nowProg, next: nextProg, progressPct, upcoming };
+    }
+
+    function buildEpgOsdSummary(item) {
+        if (!item || !item.isGeneralTv) return '';
+        const sum = getChannelEpgSummary(item.id);
+        const parts = [];
+        if (sum.now) {
+            parts.push(`▶ ${formatClockTime(sum.now.s)}–${formatClockTime(sum.now.e)} ${sum.now.t}`);
+        }
+        if (sum.next) {
+            parts.push(`⏭ ${formatClockTime(sum.next.s)} ${sum.next.t}`);
+        }
+        return parts.join('   •   ');
+    }
+
+    async function requestRussianEpg(forceRefresh = false) {
+        if (epgMeta.loading && !forceRefresh) return;
+        if (!isNativeAndroid || !window.AndroidBridge) {
+            if (generalTvChannels.length === 0) return;
+            epgMeta.loading = true;
+            epgMeta.error = '';
+            try {
+                const bust = Date.now();
+                let epgRes = await fetchWithTimeout('epg.json?t=' + bust, {}, 6500).catch(() => null);
+                if ((!epgRes || !epgRes.ok) && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+                    epgRes = await fetchWithTimeout('/mock_epg.json?t=' + bust, {}, 3500).catch(() => null);
+                }
+                if (epgRes && epgRes.ok) {
+                    const epgData = await epgRes.json();
+                    window.onEpgDataReady(epgData);
+                    return;
+                }
+                window.onEpgDataError('Не удалось загрузить телегид');
+            } catch (err) {
+                window.onEpgDataError('Ошибка загрузки телегида');
+            }
+            return;
+        }
+        const fn = forceRefresh ? window.AndroidBridge.forceRefreshEpg : window.AndroidBridge.fetchEpgAsync;
+        if (typeof fn !== 'function' || generalTvChannels.length === 0) return;
+        epgMeta.loading = true;
+        epgMeta.error = '';
+        try {
+            const specs = generalTvChannels.map(ch => ({
+                id: ch.id,
+                tgId: ch.tgId || '',
+                iptvxId: ch.iptvxId || '',
+                aliases: Array.isArray(ch.epgAliases) && ch.epgAliases.length > 0 ? ch.epgAliases : [ch.name]
+            }));
+            fn.call(window.AndroidBridge, JSON.stringify(specs));
+        } catch (err) {
+            epgMeta.loading = false;
+            console.warn('[EPG] Bridge invocation failed:', err);
+        }
+    }
+
+    window.onEpgDataReady = function (payload) {
+        try {
+            const data = typeof payload === 'string' ? JSON.parse(payload) : payload;
+            if (data && data.channels) {
+                epgStore = data.channels;
+                epgMeta = {
+                    updatedAt: data.updatedAt || Date.now(),
+                    source: data.source || 'XMLTV',
+                    loading: false,
+                    error: ''
+                };
+                console.log('[EPG] Loaded schedules for', Object.keys(epgStore).length, 'channels from', epgMeta.source);
+                if (currentCategory === 'tv') {
+                    renderCurrentCategory();
+                }
+                if (isEpgModalOpen && activeEpgChannel) {
+                    renderEpgModalContent(activeEpgChannel);
+                }
+            }
+        } catch (e) {
+            epgMeta.loading = false;
+            console.warn('[EPG] Failed to apply EPG payload:', e);
+        }
+    };
+
+    window.onEpgDataError = function (errMsg) {
+        epgMeta.loading = false;
+        epgMeta.error = errMsg || 'Не удалось обновить телегид';
+        if (currentCategory === 'tv') {
+            renderCurrentCategory();
+        }
+    };
+
+    function renderEpgModalContent(ch) {
+        if (!ch || !epgModalList) return;
+        if (epgModalLogo) epgModalLogo.src = ch.logo || 'img/logo.png';
+        if (epgModalCat) epgModalCat.textContent = getCatBadgeLabel(ch.category);
+        if (epgModalTitle) epgModalTitle.textContent = ch.name;
+
+        const sum = getChannelEpgSummary(ch.id);
+        if (sum.upcoming.length === 0) {
+            const hint = epgMeta.loading
+                ? '⏳ Загрузка программы передач...'
+                : (epgMeta.error || 'Программа передач для этого канала временно отсутствует. Нажмите «Обновить».');
+            epgModalList.innerHTML = `<div class="epg-row"><div class="epg-row-body"><div class="epg-row-title">${escapeHtml(hint)}</div></div></div>`;
+            return;
+        }
+        epgModalList.innerHTML = sum.upcoming.map(p => {
+            const timeRange = `${formatClockTime(p.s)}–${formatClockTime(p.e)}`;
+            const badge = p.isNow ? `<span class="epg-now-pill" style="margin-right:6px;">СЕЙЧАС</span>` : '';
+            const progBar = p.isNow ? `<div class="epg-progress-track" style="margin-top:6px;"><div class="epg-progress-fill" style="width:${sum.progressPct}%"></div></div>` : '';
+            const descHtml = p.d ? `<div class="epg-row-desc">${escapeHtml(p.d)}</div>` : '';
+            return `
+                <div class="epg-row ${p.isNow ? 'is-now' : ''}">
+                    <div class="epg-row-time">${timeRange}</div>
+                    <div class="epg-row-body">
+                        <div class="epg-row-title">${badge}${escapeHtml(p.t)}</div>
+                        ${descHtml}
+                        ${progBar}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openEpgModal(ch) {
+        if (!epgModal || !ch) return;
+        activeEpgChannel = ch;
+        isEpgModalOpen = true;
+        renderEpgModalContent(ch);
+        epgModal.classList.remove('hidden');
+        if (epgModalList) epgModalList.scrollTop = 0;
+        if (btnEpgWatch) setFocus(btnEpgWatch);
+    }
+
+    function closeEpgModal() {
+        if (!epgModal) return;
+        isEpgModalOpen = false;
+        epgModal.classList.add('hidden');
+        if (activeEpgChannel) {
+            const card = document.querySelector(`.match-card[data-id="${activeEpgChannel.id}"]`);
+            if (card) setFocus(card);
+        }
+        activeEpgChannel = null;
+    }
+
+    if (btnEpgWatch) {
+        btnEpgWatch.addEventListener('click', () => {
+            const ch = activeEpgChannel;
+            closeEpgModal();
+            if (ch) openPlayer(ch);
+        });
+    }
+    if (btnEpgRefresh) {
+        btnEpgRefresh.addEventListener('click', () => {
+            if (epgModalList) {
+                epgModalList.innerHTML = `<div class="epg-row"><div class="epg-row-body"><div class="epg-row-title">⏳ Обновление телегида...</div></div></div>`;
+            }
+            requestRussianEpg(true);
+        });
+    }
+    if (btnCloseEpg) {
+        btnCloseEpg.addEventListener('click', () => closeEpgModal());
+    }
+    if (epgModal) {
+        epgModal.addEventListener('click', (e) => {
+            if (e.target === epgModal) closeEpgModal();
+        });
+    }
+
     function updateClock() {
         const now = new Date();
         const h = pad2(now.getHours());
@@ -1212,11 +1462,71 @@
     // Card Component Factory: Displays Full Championship Name across full card width (NO quality indicators on tiles)
     function createCardElement(item) {
         const card = document.createElement('div');
-        card.className = `match-card focusable ${item.isChannel ? 'channel-card' : ''}`;
+        card.className = `match-card focusable ${item.isChannel ? 'channel-card' : ''} ${item.isGeneralTv ? 'tv-channel-card' : ''}`;
         card.tabIndex = 0;
         card.dataset.id = item.id;
 
-        if (item.isChannel) {
+        if (item.isGeneralTv) {
+            const sum = getChannelEpgSummary(item.id);
+            const initials = getChannelInitials(item.name);
+            const catLabel = getCatBadgeLabel(item.category);
+            const logoHtml = item.logo
+                ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.name)}" class="tv-ch-logo-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="tv-ch-logo-fallback" style="display:none;">${escapeHtml(initials)}</span>`
+                : `<span class="tv-ch-logo-fallback">${escapeHtml(initials)}</span>`;
+
+            let epgBodyHtml = '';
+            if (sum.now || sum.next) {
+                if (sum.now) {
+                    epgBodyHtml += `
+                        <div class="tv-epg-now-row">
+                            <span class="epg-now-pill">СЕЙЧАС</span>
+                            <span class="epg-time-str">${formatClockTime(sum.now.s)}–${formatClockTime(sum.now.e)}</span>
+                            <span class="epg-prog-title" title="${escapeHtml(sum.now.t)}">${escapeHtml(sum.now.t)}</span>
+                        </div>
+                        <div class="epg-progress-track"><div class="epg-progress-fill" style="width:${sum.progressPct}%"></div></div>
+                    `;
+                }
+                if (sum.next) {
+                    epgBodyHtml += `
+                        <div class="tv-epg-next-row">
+                            <span class="epg-next-pill">ДАЛЕЕ</span>
+                            <span class="epg-time-str">${formatClockTime(sum.next.s)}</span>
+                            <span class="epg-prog-title" title="${escapeHtml(sum.next.t)}">${escapeHtml(sum.next.t)}</span>
+                        </div>
+                    `;
+                }
+            } else {
+                const defaultSubtitle = item.category === 'series'
+                    ? '24/7 Сериалы • Прямой эфир'
+                    : (item.category === 'movies' ? '24/7 Кинозал • Прямой эфир' : 'Прямой эфир • Русское ТВ');
+                const msg = epgMeta.loading
+                    ? '⏳ Загрузка программы передач...'
+                    : (isNativeAndroid ? `${defaultSubtitle}` : defaultSubtitle);
+                epgBodyHtml = `<div class="epg-loading-hint">${msg}</div>`;
+            }
+
+            card.innerHTML = `
+                <div class="tv-ch-header">
+                    <div class="tv-ch-logo-wrap">${logoHtml}</div>
+                    <div class="tv-ch-title-col">
+                        <div class="tv-ch-meta-row">
+                            <span class="tv-ch-cat-badge">${escapeHtml(catLabel)}</span>
+                            <button type="button" class="tv-ch-epg-btn" tabindex="-1">📅 Телегид</button>
+                        </div>
+                        <h3 class="tv-ch-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</h3>
+                    </div>
+                </div>
+                <div class="tv-epg-box">${epgBodyHtml}</div>
+            `;
+
+            const epgBtn = card.querySelector('.tv-ch-epg-btn');
+            if (epgBtn) {
+                epgBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEpgModal(item);
+                });
+            }
+        } else if (item.isChannel) {
             // TV Channel Tile: Original logo on clean white container, channel name, short description
             card.innerHTML = `
                 <div class="channel-card-top">
@@ -1311,7 +1621,7 @@
         return header;
     }
 
-    function renderSections(sections) {
+    function renderSections(sections, meta = {}) {
         cardsGrid.innerHTML = '';
         let totalCount = 0;
 
@@ -1330,15 +1640,51 @@
             });
         });
 
-        matchCounter.textContent = currentCategory === 'channels' ? `${totalCount} каналов` : `${totalCount} событий`;
+        const overallCount = typeof meta.totalFiltered === 'number' ? meta.totalFiltered : totalCount;
+        if (meta.hasMore && meta.remaining > 0) {
+            const wrap = document.createElement('div');
+            wrap.className = 'load-more-wrap';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'btnLoadMoreTv';
+            btn.className = 'load-more-btn focusable';
+            btn.tabIndex = 0;
+            btn.textContent = `➕ Показать ещё ${Math.min(60, meta.remaining)} (показано ${totalCount} из ${overallCount})`;
+            btn.addEventListener('click', () => {
+                const prevLen = totalCount;
+                tvDisplayLimit += 60;
+                renderCurrentCategory().then(() => {
+                    const cards = cardsGrid.querySelectorAll('.tv-channel-card');
+                    if (cards[prevLen]) setFocus(cards[prevLen]);
+                });
+            });
+            btn.addEventListener('focus', () => setFocus(btn));
+            wrap.appendChild(btn);
+            cardsGrid.appendChild(wrap);
+        }
+
+        if (currentCategory === 'tv') {
+            const epgInfo = epgMeta.updatedAt
+                ? ` • Телегид ${formatClockTime(epgMeta.updatedAt)}`
+                : (epgMeta.loading ? ' • Загрузка телегида...' : '');
+            matchCounter.textContent = `${overallCount} каналов${epgInfo}`;
+        } else {
+            matchCounter.textContent = currentCategory === 'channels' ? `${overallCount} каналов` : `${overallCount} событий`;
+        }
 
         if (totalCount === 0) {
+            const emptyTitle = currentCategory === 'tv'
+                ? 'Каналы по вашему запросу не найдены'
+                : 'Нет запланированных матчей в этом разделе';
+            const emptyDesc = currentCategory === 'tv'
+                ? 'Попробуйте изменить поисковый запрос или выбрать другую категорию.'
+                : 'Выберите другой раздел меню или переключите фильтр лиги.';
             cardsGrid.innerHTML = `
                 <div class="live-empty-banner">
-                    <div class="live-empty-icon">⚽</div>
+                    <div class="live-empty-icon">${currentCategory === 'tv' ? '📺' : '⚽'}</div>
                     <div class="live-empty-info">
-                        <h2 class="live-empty-title">Нет запланированных матчей в этом разделе</h2>
-                        <p class="live-empty-desc">Выберите другой раздел меню или переключите фильтр лиги.</p>
+                        <h2 class="live-empty-title">${emptyTitle}</h2>
+                        <p class="live-empty-desc">${emptyDesc}</p>
                     </div>
                 </div>
             `;
@@ -1356,6 +1702,7 @@
 
     function switchFilter(filterKey) {
         currentFilter = filterKey;
+        tvDisplayLimit = 60;
         const pillButtons = filterPills.querySelectorAll('.pill-btn');
         pillButtons.forEach(btn => {
             if (btn.dataset.filter === filterKey) {
@@ -1372,6 +1719,16 @@
     async function switchCategory(cat, keepNavFocus = true) {
         currentCategory = cat;
         currentFilter = 'all';
+        tvDisplayLimit = 60;
+
+        if (tvSearchWrap) {
+            tvSearchWrap.style.display = (cat === 'tv') ? 'flex' : 'none';
+            if (cat !== 'tv' && tvSearchInput && tvSearchInput.value) {
+                tvSearchInput.value = '';
+                tvSearchQuery = '';
+                if (btnTvSearchClear) btnTvSearchClear.classList.add('hidden');
+            }
+        }
 
         const viewport = document.getElementById('contentViewport');
         if (viewport) viewport.scrollTop = 0;
@@ -1394,6 +1751,11 @@
         // Setup filter pills dynamically
         if (cat === 'live' || cat === 'channels') {
             filterPills.style.display = 'none';
+        } else if (cat === 'tv') {
+            filterPills.style.display = 'flex';
+            filterPills.innerHTML = generalTvCategories.map((c, idx) =>
+                `<button class="pill-btn ${idx === 0 ? 'active' : ''} focusable" data-filter="${c.id}" tabindex="0">${c.icon} ${escapeHtml(c.name)}</button>`
+            ).join('');
         } else if (cat === 'today') {
             filterPills.style.display = 'flex';
             filterPills.innerHTML = `
@@ -1419,7 +1781,8 @@
         const titles = {
             live: '🔴 Футбольные матчи в прямом эфире',
             today: '⏰ Футбол: Расписание матчей на Сегодня',
-            channels: '📺 Спортивные телеканалы Full HD',
+            channels: '⚽ Спортивные телеканалы Full HD',
+            tv: '📺 ТВ Каналы (Россия) и Телегид',
             future: '📅 Будущие трансляции (сегодня и на неделю)'
         };
         sectionTitle.textContent = titles[cat] || 'Футбольные трансляции';
@@ -1453,7 +1816,7 @@
     async function renderCurrentCategory() {
         const now = new Date();
 
-        // 1. TV CHANNELS TAB
+        // 1. SPORTS TV CHANNELS TAB
         if (currentCategory === 'channels') {
             renderSections([
                 {
@@ -1461,6 +1824,36 @@
                     items: tvChannels
                 }
             ]);
+            return;
+        }
+
+        // 1.5 GENERAL RUSSIAN TV CHANNELS TAB
+        if (currentCategory === 'tv') {
+            if (generalTvChannels.length === 0) {
+                await loadGeneralTvChannels();
+            }
+            let items = (currentFilter && currentFilter !== 'all')
+                ? generalTvChannels.filter(c => c.category === currentFilter)
+                : generalTvChannels;
+            const q = (tvSearchQuery || '').trim().toLowerCase().replace(/ё/g, 'е');
+            if (q) {
+                items = items.filter(c => {
+                    const nameLow = (c.name || '').toLowerCase().replace(/ё/g, 'е');
+                    if (nameLow.includes(q)) return true;
+                    if (Array.isArray(c.epgAliases) && c.epgAliases.some(a => a.toLowerCase().replace(/ё/g, 'е').includes(q))) return true;
+                    if (Array.isArray(c.matchTerms) && c.matchTerms.some(t => t.toLowerCase().replace(/ё/g, 'е').includes(q))) return true;
+                    return false;
+                });
+            }
+            const visibleItems = items.slice(0, tvDisplayLimit);
+            renderSections(
+                [{ title: null, items: visibleItems }],
+                {
+                    totalFiltered: items.length,
+                    hasMore: items.length > visibleItems.length,
+                    remaining: items.length - visibleItems.length
+                }
+            );
             return;
         }
 
@@ -1618,11 +2011,13 @@
     // =========================================================================
     // Dynamic Stream Harvester & Autonomous Self-Healing Resolver
     // =========================================================================
-    const DYNAMIC_CACHE_KEY = 'footdroid_dynamic_streams_v8';
+    const DYNAMIC_CACHE_KEY = 'footdroid_dynamic_streams_v10';
     let dynamicStreamPool = {};
 
     try {
         localStorage.removeItem('footdroid_dynamic_streams_v7');
+        localStorage.removeItem('footdroid_dynamic_streams_v8');
+        localStorage.removeItem('footdroid_dynamic_streams_v9');
         localStorage.removeItem('footdroid_cached_channels_v2');
         const cached = localStorage.getItem(DYNAMIC_CACHE_KEY);
         if (cached) dynamicStreamPool = JSON.parse(cached);
@@ -1755,32 +2150,81 @@
         { id: 'ch-arena', terms: ['матч! арена', 'матч арена', 'match! arena'] }
     ];
 
+    function normGeneralTvTitle(s) {
+        return String(s || '')
+            .toLowerCase()
+            .replace(/ё/g, 'е')
+            .replace(/\b(hd|uhd|4k|fhd|sd|\+0|\+2|\+4|\+7|orig)\b/gi, ' ')
+            .replace(/[^a-zа-я0-9]+/g, '');
+    }
+
+    const DYNAMIC_SERIAL_WATCHERS = [
+        'солдат', 'глухар', 'универ', 'интерн', 'кухн', 'сашатан',
+        'бригад', 'папины дочк', 'физрук', 'южный парк', 'south park',
+        'реальные пацан', 'ералаш', 'маша и медвед', 'ворон', 'сват'
+    ];
+
     async function harvestOnlineStreams() {
         console.log('[StreamHarvester] Automated online discovery started...');
         // 1. Refresh latest verified channels.json from GitHub cloud first
         await loadDynamicChannels();
 
+        // Build fast lookup map for general Russian TV channels (norm name/alias -> channel)
+        const generalLookup = new Map();
+        generalTvChannels.forEach(ch => {
+            const keys = new Set();
+            keys.add(normGeneralTvTitle(ch.name));
+            (ch.matchTerms || []).forEach(t => keys.add(normGeneralTvTitle(t)));
+            (ch.epgAliases || []).forEach(t => keys.add(normGeneralTvTitle(t)));
+            keys.forEach(k => {
+                if (k && k.length >= 2) {
+                    if (!generalLookup.has(k)) generalLookup.set(k, []);
+                    generalLookup.get(k).push(ch);
+                }
+            });
+        });
+
+        const freshThisRun = {};
+        const recordFresh = (chId, url, label) => {
+            if (!chId || !url || url.includes('stream.mcquack.net') || url.includes('stream8.cinerama.uz')) return;
+            if (!freshThisRun[chId]) freshThisRun[chId] = [];
+            if (!freshThisRun[chId].some(s => s.url === url)) {
+                freshThisRun[chId].push({ name: label, url });
+            }
+        };
+
         const endpoints = [
-            'https://raw.githubusercontent.com/ngrch/iptv/main/ru.m3u',
-            'https://raw.githubusercontent.com/mellefresh13-tech/russian-iptv/main/playlist.m3u',
-            'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u',
+            'https://iptv.org.ua/iptv/iptv.m3u',
+            'https://iptv.org.ua/iptv/kids.m3u',
             'https://raw.githubusercontent.com/andrey4100/iptv/main/playlist-working.m3u',
             'https://raw.githubusercontent.com/LsMacox/iptv/main/playlist-working.m3u',
+            'https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u',
+            'https://raw.githubusercontent.com/ngrch/iptv/main/ru.m3u',
             'https://iptv-org.github.io/iptv/countries/ru.m3u',
             'https://iptv-org.github.io/iptv/categories/sports.m3u',
-            'https://iptv-org.github.io/iptv/languages/rus.m3u'
+            'https://iptv-org.github.io/iptv/languages/rus.m3u',
+            'https://raw.githubusercontent.com/substanc1/iptv-russia/main/streams/ru.m3u',
+            'https://raw.githubusercontent.com/substanc1/iptv-russia/main/streams/ru_tvteleport.m3u'
         ];
 
         for (const ep of endpoints) {
             try {
-                const res = await fetchWithTimeout(ep, {}, 6500);
-                if (!res.ok) continue;
-                const text = await res.text();
+                let text = '';
+                try {
+                    const res = await fetchWithTimeout(ep, {}, 7500);
+                    if (res.ok) text = await res.text();
+                } catch (_) {}
+                if (!text && isNativeAndroid && window.AndroidBridge && typeof window.AndroidBridge.fetchNative === 'function') {
+                    try { text = window.AndroidBridge.fetchNative(ep) || ''; } catch (_) {}
+                }
+                if (!text) continue;
+
                 const lines = text.split('\n');
                 for (let i = 0; i < lines.length; i++) {
                     const line = lines[i];
                     if (!line.startsWith('#EXTINF')) continue;
                     const low = line.toLowerCase();
+                    if (low.includes('18+') || low.includes('adult') || low.includes('xxx') || low.includes('радио') || low.includes('radio')) continue;
                     let nextUrl = null;
                     for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
                         const cand = lines[j].trim();
@@ -1792,11 +2236,51 @@
                     }
                     if (!nextUrl || nextUrl.includes('stream.mcquack.net') || nextUrl.includes('stream8.cinerama.uz')) continue;
 
+                    // Match sports channels
                     for (const matcher of M3U_CHANNEL_MATCHERS) {
                         const hasMatch = matcher.terms.some(t => low.includes(t));
                         const hasExclude = matcher.exclude && matcher.exclude.some(e => low.includes(e));
                         if (hasMatch && !hasExclude) {
-                            addStreamToPool(matcher.id, nextUrl, nextUrl.startsWith('https://') ? '⚡ Онлайн HTTPS' : '⚡ Онлайн Резерв');
+                            recordFresh(matcher.id, nextUrl, nextUrl.startsWith('https://') ? '⚡ Онлайн HTTPS' : '⚡ Онлайн Резерв');
+                        }
+                    }
+
+                    // Match general Russian TV channels (skip timeshift duplicates)
+                    if (!/\(\+[1-9]\)|\(\s*-[1-9]\s*\)/.test(low)) {
+                        const commaIdx = line.lastIndexOf(',');
+                        const rawTitle = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : '';
+                        const rawLow = rawTitle.toLowerCase();
+                        const nk = normGeneralTvTitle(rawTitle);
+                        const logoMatch = line.match(/tvg-logo="([^"]+)"/i);
+                        const harvestedLogo = logoMatch ? logoMatch[1].trim() : '';
+
+                        if (nk && generalLookup.has(nk)) {
+                            generalLookup.get(nk).forEach(gCh => {
+                                recordFresh(gCh.id, nextUrl, nextUrl.startsWith('https://') ? '⚡ Автопоток HTTPS' : '⚡ Автопоток HD');
+                                if (!gCh.logo && harvestedLogo) gCh.logo = harvestedLogo;
+                            });
+                        } else if (nk && rawTitle && !rawLow.includes('iptv.org.ua') && !rawLow.includes('веб-камера') && !rawLow.includes('проспект') && DYNAMIC_SERIAL_WATCHERS.some(w => rawLow.includes(w))) {
+                            // Dynamically discover newly appearing 24/7 serial/cartoon channels (e.g., Солдаты, Глухарь, Интерны, Универ)
+                            const dynId = 'tv-dyn-' + nk.slice(0, 24);
+                            let existing = generalTvChannels.find(c => c.id === dynId);
+                            if (!existing) {
+                                existing = {
+                                    id: dynId,
+                                    name: rawTitle,
+                                    category: 'series',
+                                    logo: harvestedLogo,
+                                    tgId: '',
+                                    iptvxId: '',
+                                    epgAliases: [rawTitle],
+                                    matchTerms: [rawLow],
+                                    streams: [{ name: '⚡ Автопоток HD', url: nextUrl }],
+                                    isChannel: true,
+                                    isGeneralTv: true
+                                };
+                                generalTvChannels.unshift(existing);
+                                generalLookup.set(nk, [existing]);
+                            }
+                            recordFresh(dynId, nextUrl, '⚡ Автопоток HD');
                         }
                     }
                 }
@@ -1804,6 +2288,17 @@
                 console.warn('[StreamHarvester] Query to ' + ep + ' skipped:', err.message);
             }
         }
+
+        // Merge fresh streams while preserving verified HTTPS streams from cloud tv_streams_live.json
+        Object.keys(freshThisRun).forEach(chId => {
+            const freshList = freshThisRun[chId];
+            if (freshList && freshList.length > 0) {
+                const freshHttps = freshList.filter(s => s.url && s.url.startsWith('https://'));
+                const curHttps = (dynamicStreamPool[chId] || []).filter(s => s && s.url && s.url.startsWith('https://') && !freshHttps.some(f => f.url === s.url));
+                const freshHttp = freshList.filter(s => s.url && !s.url.startsWith('https://'));
+                dynamicStreamPool[chId] = [...freshHttps, ...curHttps, ...freshHttp].slice(0, 8);
+            }
+        });
 
         try {
             localStorage.setItem(DYNAMIC_CACHE_KEY, JSON.stringify(dynamicStreamPool));
@@ -1815,7 +2310,7 @@
         if (url.includes('stream.mcquack.net')) return;
         if (!dynamicStreamPool[channelId]) dynamicStreamPool[channelId] = [];
         if (!dynamicStreamPool[channelId].some(s => s.url === url)) {
-            dynamicStreamPool[channelId].push({ name: name || '⚡ Онлайн Резерв', url: url });
+            dynamicStreamPool[channelId].unshift({ name: name || '⚡ Онлайн Резерв', url: url });
         }
     }
 
@@ -1851,8 +2346,8 @@
             if (isIframe) {
                 iframePool.push(entry);
             } else if (cleanUrl.startsWith('https://')) {
-                // Origin-strict CDNs (e.g. uspeh.my, fs.uplink.kz) fail 403 on XHR with Origin in Hls.js, but play natively on Safari/iPad/APK
-                if (isHlsJsBrowser && (cleanUrl.includes('live.uspeh.my') || cleanUrl.includes('fs.uplink.kz'))) {
+                // Origin-strict CDNs (e.g. fs.uplink.kz) fail on XHR with Origin in Hls.js, but play natively on Safari/iPad/APK
+                if (isHlsJsBrowser && cleanUrl.includes('fs.uplink.kz')) {
                     nativeHttpsPool.push(entry);
                 } else {
                     directHttpsPool.push(entry);
@@ -1862,27 +2357,25 @@
             }
         };
 
-        // 1. Primary item streams
-        if (Array.isArray(item.streams)) {
-            item.streams.forEach(s => addCandidate(s.url, s.name, s.isIframe, s.rawUrl));
-        }
-
-        // 2. Verified Channel Cluster Streams
-        if (item.isChannel && CLUSTER_FALLBACKS[item.id]) {
-            CLUSTER_FALLBACKS[item.id].forEach(s => addCandidate(s.url, s.name, !!s.isIframe, s.rawUrl));
-        }
-
-        // 3. Dynamically harvested streams
+        // 1. Dynamically harvested fresh streams first (so renewed tokens always win)
         if (item.isChannel && dynamicStreamPool[item.id]) {
             dynamicStreamPool[item.id].forEach(s => addCandidate(s.url, s.name, !!s.isIframe, s.rawUrl));
         }
 
+        // 2. Primary bundled item streams
+        if (Array.isArray(item.streams)) {
+            item.streams.forEach(s => addCandidate(s.url, s.name, s.isIframe, s.rawUrl));
+        }
+
+        // 3. Verified Channel Cluster Streams
+        if (item.isChannel && CLUSTER_FALLBACKS[item.id]) {
+            CLUSTER_FALLBACKS[item.id].forEach(s => addCandidate(s.url, s.name, !!s.isIframe, s.rawUrl));
+        }
+
         // On HTTPS web pages, Mixed Content blocks http:// streams - prioritize Direct HTTPS HLS -> Web Fallback -> Native-only HTTPS
         if (isHttpsWeb) {
-            item._hasSkippedHttpStreams = httpPool.length > 0 && directHttpsPool.length === 0 && iframePool.length === 0;
-            return isHlsJsBrowser
-                ? [...directHttpsPool, ...iframePool]
-                : [...directHttpsPool, ...nativeHttpsPool, ...iframePool];
+            item._hasSkippedHttpStreams = httpPool.length > 0 && directHttpsPool.length === 0 && nativeHttpsPool.length === 0 && iframePool.length === 0;
+            return [...directHttpsPool, ...iframePool, ...nativeHttpsPool];
         }
 
         return [...directHttpsPool, ...httpPool, ...nativeHttpsPool, ...iframePool];
@@ -1903,7 +2396,9 @@
         await harvestOnlineStreams();
 
         if (currentMatch.isChannel) {
-            const updatedChannel = tvChannels.find(c => c.id === currentMatch.id) || currentMatch;
+            const updatedChannel = (currentMatch.isGeneralTv
+                ? generalTvChannels.find(c => c.id === currentMatch.id)
+                : tvChannels.find(c => c.id === currentMatch.id)) || currentMatch;
             const updatedPool = buildUnifiedStreamPool(updatedChannel);
             if (updatedPool && updatedPool.length > 0) {
                 currentMatch.streams = updatedPool;
@@ -1978,7 +2473,7 @@
     setInterval(harvestOnlineStreams, 15 * 60 * 1000);
 
     // Native Hybrid Player Bridge (Hardware MediaPlayer + Embedded WebView on Android APK)
-    function launchNativePlayerIfAndroid(title, streamsList, startIndex) {
+    function launchNativePlayerIfAndroid(title, streamsList, startIndex, epgSummary) {
         if (!isNativeAndroid || !window.AndroidBridge || typeof window.AndroidBridge.playNativeList !== 'function') {
             return false;
         }
@@ -2016,7 +2511,11 @@
         if (expanded.length === 0) return false;
         try {
             const idx = Math.max(0, Math.min(startIndex || 0, expanded.length - 1));
-            window.AndroidBridge.playNativeList(JSON.stringify(expanded), idx, title || 'FootDroid TV');
+            if (typeof window.AndroidBridge.playNativeListWithEpg === 'function') {
+                window.AndroidBridge.playNativeListWithEpg(JSON.stringify(expanded), idx, title || 'FootDroid TV', epgSummary || '');
+            } else {
+                window.AndroidBridge.playNativeList(JSON.stringify(expanded), idx, title || 'FootDroid TV');
+            }
             return true;
         } catch (err) {
             console.warn('[NativePlayer] Launch failed:', err);
@@ -2034,7 +2533,8 @@
         currentStreamIndex = 0;
 
         const matchTitle = item.isChannel ? item.name : `${item.team1.name} — ${item.team2.name}`;
-        if (currentMatch.streams.length > 0 && launchNativePlayerIfAndroid(matchTitle, currentMatch.streams, 0)) {
+        const epgOsd = buildEpgOsdSummary(item);
+        if (currentMatch.streams.length > 0 && launchNativePlayerIfAndroid(matchTitle, currentMatch.streams, 0, epgOsd)) {
             return;
         }
 
@@ -2042,13 +2542,17 @@
         playerLoader.classList.remove('hidden');
         loaderText.textContent = 'Подключение к трансляции Full HD...';
 
-        playerLeague.textContent = item.league || (item.isChannel ? 'ТЕЛЕКАНАЛ' : 'ПРЯМОЙ ЭФИР');
+        playerLeague.textContent = item.isGeneralTv
+            ? getCatBadgeLabel(item.category)
+            : (item.league || (item.isChannel ? 'ТЕЛЕКАНАЛ' : 'ПРЯМОЙ ЭФИР'));
         playerTitle.textContent = item.isChannel ? item.name : `${item.team1.name} — ${item.team2.name}`;
         playerQualityBadge.textContent = '⚡ Full HD 1080p';
 
         const metaEl = document.getElementById('playerMatchMeta');
         if (metaEl) {
-            if (item.isChannel) {
+            if (item.isGeneralTv) {
+                metaEl.innerHTML = `<span class="player-meta-info">${escapeHtml(epgOsd || 'Прямой эфир • Русскоязычное ТВ')}</span>`;
+            } else if (item.isChannel) {
                 metaEl.innerHTML = `<span class="player-meta-info">${item.desc}</span>`;
             } else if (item.isLive) {
                 metaEl.innerHTML = `<span class="player-live-badge"><span class="live-dot"></span> ПРЯМОЙ ЭФИР: ${item.statusText || 'Идет игра'}</span> <span class="player-score-highlight">СЧЕТ: ${item.team1.score} : ${item.team2.score}</span>`;
@@ -2609,8 +3113,8 @@
     }
 
 
-    let currentAppVersion = '1.1.1';
-    let currentAppBuild = 7;
+    let currentAppVersion = '1.6.0';
+    let currentAppBuild = 13;
 
     function updateVersionLabels(ver, build) {
         currentAppVersion = ver || currentAppVersion;
@@ -2771,7 +3275,7 @@
         const statusEl = document.getElementById('settingsUpdateStatus');
         if (statusEl) {
             if (!hasUpdate) {
-                statusEl.innerHTML = '<span style="color:#4ade80;">✅ У вас установлена актуальная версия (v1.0.0)! Обновлений не требуется.</span>';
+                statusEl.innerHTML = `<span style="color:#4ade80;">✅ У вас установлена актуальная версия (v${currentAppVersion})! Обновлений не требуется.</span>`;
             }
         }
     };
@@ -2792,6 +3296,10 @@
     };
 
     window.handleBack = function () {
+        if (isEpgModalOpen) {
+            closeEpgModal();
+            return true;
+        }
         if (isSettingsModalOpen) {
             closeSettingsModal();
             return true;
@@ -3222,6 +3730,38 @@
             return;
         }
 
+        // 2.2 In EPG Tele-Guide Modal
+        if (isEpgModalOpen) {
+            const epgBtns = [btnEpgWatch, btnEpgRefresh, btnCloseEpg].filter(Boolean);
+            if (isBack) {
+                e.preventDefault();
+                closeEpgModal();
+                return;
+            }
+            if (isUp || isDown) {
+                e.preventDefault();
+                if (epgModalList) {
+                    epgModalList.scrollBy({ top: isDown ? 140 : -140, behavior: 'smooth' });
+                }
+                return;
+            }
+            if (isLeft || isRight) {
+                e.preventDefault();
+                const curIdx = epgBtns.indexOf(focusedElement);
+                const nextIdx = curIdx === -1
+                    ? 0
+                    : (isRight ? (curIdx + 1) % epgBtns.length : (curIdx - 1 + epgBtns.length) % epgBtns.length);
+                if (epgBtns[nextIdx]) setFocus(epgBtns[nextIdx]);
+                return;
+            }
+            if (isEnter) {
+                e.preventDefault();
+                if (focusedElement) focusedElement.click();
+                return;
+            }
+            return;
+        }
+
         // 2.5 In Settings Modal Dialog
         if (isSettingsModalOpen) {
             if (isBack) {
@@ -3280,7 +3820,30 @@
             return;
         }
 
-        // 3. Main Screen Navigation
+        // 3. Main Screen Navigation (let user type freely when tvSearchInput is active)
+        if (document.activeElement === tvSearchInput) {
+            if (isDown) {
+                e.preventDefault();
+                const activePill = filterPills.querySelector('.pill-btn.active') || filterPills.querySelector('.pill-btn');
+                if (activePill) setFocus(activePill);
+                return;
+            }
+            if (isUp) {
+                e.preventDefault();
+                const activeNav = categoriesNav.querySelector('.nav-btn.active') || categoriesNav.querySelector('.nav-btn');
+                if (activeNav) setFocus(activeNav);
+                return;
+            }
+            if (isBack) {
+                e.preventDefault();
+                tvSearchInput.blur();
+                const activeNav = categoriesNav.querySelector('.nav-btn.active') || categoriesNav.querySelector('.nav-btn');
+                if (activeNav) setFocus(activeNav);
+                return;
+            }
+            return;
+        }
+
         if (isBack) {
             if (currentCategory !== 'live') {
                 e.preventDefault();
@@ -3300,6 +3863,14 @@
                 }
                 focusedElement.click();
             }
+            return;
+        }
+
+        if (currentCategory === 'tv' && focusedElement && focusedElement.classList.contains('tv-channel-card')
+            && (keyCode === 457 || keyCode === 82 || key === 'i' || key === 'I' || key === 'e' || key === 'E')) {
+            e.preventDefault();
+            const ch = generalTvChannels.find(c => c.id === focusedElement.dataset.id);
+            if (ch) openEpgModal(ch);
             return;
         }
 
@@ -3346,6 +3917,10 @@
                     openSettingsModal();
                     return;
                 }
+                if (tvSearchWrap && tvSearchWrap.style.display !== 'none' && tvSearchInput) {
+                    setFocus(tvSearchInput);
+                    return;
+                }
                 if (filterPills.style.display !== 'none') {
                     const activePill = filterPills.querySelector('.pill-btn.active') || filterPills.querySelector('.pill-btn');
                     if (activePill) {
@@ -3371,6 +3946,10 @@
                 setFocus(pills[currentIdx + 1]);
                 switchFilter(pills[currentIdx + 1].dataset.filter);
             } else if (isUp) {
+                if (tvSearchWrap && tvSearchWrap.style.display !== 'none' && tvSearchInput) {
+                    setFocus(tvSearchInput);
+                    return;
+                }
                 const activeNav = categoriesNav.querySelector('.nav-btn.active') || categoriesNav.querySelector('.nav-btn');
                 if (activeNav) setFocus(activeNav);
             } else if (isDown) {
@@ -3380,9 +3959,16 @@
             return;
         }
 
-        // C. In Cards Grid (Both match-card and channel-card)
-        if (inGrid || cardsGrid.querySelector('.match-card, .channel-card')) {
+        // C. In Cards Grid (Both match-card, channel-card, and load-more-btn)
+        if (inGrid || (focusedElement && focusedElement.id === 'btnLoadMoreTv') || cardsGrid.querySelector('.match-card, .channel-card')) {
+            const btnLoadMore = document.getElementById('btnLoadMoreTv');
             const cards = Array.from(cardsGrid.querySelectorAll('.match-card, .channel-card'));
+            if (focusedElement && focusedElement === btnLoadMore) {
+                if (isUp && cards.length > 0) {
+                    setFocus(cards[cards.length - 1]);
+                }
+                return;
+            }
             let currentIdx = cards.indexOf(focusedElement);
             if (currentIdx === -1 && document.activeElement) {
                 currentIdx = cards.indexOf(document.activeElement.closest('.match-card, .channel-card'));
@@ -3426,11 +4012,37 @@
             } else if (isDown) {
                 if (currentIdx + cols < cards.length) {
                     setFocus(cards[currentIdx + cols]);
+                } else if (btnLoadMore) {
+                    setFocus(btnLoadMore);
                 } else if (currentIdx < cards.length - 1) {
                     setFocus(cards[cards.length - 1]);
                 }
             }
         }
+    }
+
+    if (tvSearchInput) {
+        tvSearchInput.addEventListener('input', () => {
+            tvSearchQuery = tvSearchInput.value || '';
+            tvDisplayLimit = 60;
+            if (btnTvSearchClear) {
+                if (tvSearchQuery.trim()) btnTvSearchClear.classList.remove('hidden');
+                else btnTvSearchClear.classList.add('hidden');
+            }
+            if (currentCategory === 'tv') {
+                renderCurrentCategory();
+            }
+        });
+        tvSearchInput.addEventListener('focus', () => setFocus(tvSearchInput));
+    }
+    if (btnTvSearchClear) {
+        btnTvSearchClear.addEventListener('click', () => {
+            if (tvSearchInput) tvSearchInput.value = '';
+            tvSearchQuery = '';
+            tvDisplayLimit = 60;
+            btnTvSearchClear.classList.add('hidden');
+            if (currentCategory === 'tv') renderCurrentCategory();
+        });
     }
 
     // Top Navigation Click Listeners
@@ -3578,12 +4190,103 @@
         } catch (_) {}
     }
 
+    async function loadGeneralTvChannels() {
+        function fetchLocalTvXhr(url) {
+            return new Promise(function(resolve, reject) {
+                try {
+                    var xhr = new XMLHttpRequest();
+                    xhr.open('GET', url, true);
+                    xhr.onreadystatechange = function() {
+                        if (xhr.readyState === 4) {
+                            if (xhr.status === 200 || xhr.status === 0) {
+                                try { resolve(JSON.parse(xhr.responseText)); } catch(e) { reject(e); }
+                            } else {
+                                reject(new Error('XHR status ' + xhr.status));
+                            }
+                        }
+                    };
+                    xhr.onerror = reject;
+                    xhr.send();
+                } catch(err) { reject(err); }
+            });
+        }
+
+        const applyPayload = (data) => {
+            if (data && Array.isArray(data.categories) && data.categories.length > 0) {
+                generalTvCategories = data.categories;
+            }
+            if (data && Array.isArray(data.channels) && data.channels.length > 0) {
+                generalTvChannels = data.channels.map(ch => ({
+                    ...ch,
+                    isChannel: true,
+                    isGeneralTv: true
+                }));
+                try {
+                    localStorage.setItem('footdroid_cached_general_tv_v1', JSON.stringify(generalTvChannels));
+                } catch (_) {}
+                return true;
+            }
+            return false;
+        };
+
+        try {
+            const localData = await fetchLocalTvXhr('tv_channels.json');
+            if (applyPayload(localData)) {
+                console.log(`[GeneralTV] Loaded ${generalTvChannels.length} channels from local tv_channels.json`);
+            }
+        } catch (_) {}
+
+        if (generalTvChannels.length === 0) {
+            try {
+                const cached = localStorage.getItem('footdroid_cached_general_tv_v1');
+                if (cached) applyPayload({ channels: JSON.parse(cached) });
+            } catch (_) {}
+        }
+
+        // Apply fresh cloud token overlay updated every 2h by GitHub Actions (critical for Web/MSX where CORS blocks external M3U playlists)
+        try {
+            const liveRes = await fetchWithTimeout('tv_streams_live.json?t=' + Date.now(), {}, 4500);
+            if (liveRes.ok) {
+                const liveData = await liveRes.json();
+                if (liveData && liveData.streams && typeof liveData.streams === 'object') {
+                    Object.keys(liveData.streams).forEach(chId => {
+                        const arr = liveData.streams[chId];
+                        if (Array.isArray(arr) && arr.length > 0) {
+                            dynamicStreamPool[chId] = arr;
+                        }
+                    });
+                }
+                if (liveData && Array.isArray(liveData.extraChannels) && liveData.extraChannels.length > 0) {
+                    const existingIds = new Set(generalTvChannels.map(c => c.id));
+                    liveData.extraChannels.forEach(ec => {
+                        if (ec && ec.id && !existingIds.has(ec.id)) {
+                            generalTvChannels.unshift({ ...ec, isChannel: true, isGeneralTv: true });
+                            existingIds.add(ec.id);
+                        }
+                    });
+                }
+            }
+        } catch (_) {}
+
+        requestRussianEpg(false);
+    }
+
+    // Refresh TV card EPG progress bars every 30s without re-downloading XMLTV
+    setInterval(() => {
+        try {
+            if (currentCategory === 'tv' && (!playerModal || playerModal.classList.contains('hidden')) && !isEpgModalOpen) {
+                renderCurrentCategory();
+            }
+        } catch (_) {}
+    }, 30000);
+
     // Startup
     async function init() {
         try {
             adaptScreenLayout();
             syncAppVersion();
             await loadDynamicChannels();
+            await loadGeneralTvChannels();
             const liveBtn = categoriesNav ? categoriesNav.querySelector('[data-cat="live"]') : null;
             if (liveBtn) setFocus(liveBtn);
 

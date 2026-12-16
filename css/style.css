@@ -191,6 +191,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
     margin-bottom: 16px;
 }
 
@@ -198,12 +200,14 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .section-title-bar h2 {
     font-size: 20px;
     font-weight: 700;
     color: #f8fafc;
+    white-space: nowrap;
 }
 
 .match-count-badge {
@@ -591,6 +595,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-right: 112px;
 }
 
 .player-quality-pill {
@@ -935,10 +940,12 @@ kbd {
 .filter-pills {
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
     background: rgba(255, 255, 255, 0.04);
-    padding: 3px 6px;
-    border-radius: 20px;
+    padding: 4px 8px;
+    border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -2754,4 +2761,446 @@ html.is-android-tv .ota-modal-card {
     max-width: 92vw !important;
     padding: 36px 44px !important;
     border-radius: 20px !important;
+}
+
+/* ==========================================================================
+   7. General Russian TV Channels & Live Tele-Guide (EPG)
+   ========================================================================== */
+html.is-android-tv .nav-btn {
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+}
+
+.tv-channel-card {
+    min-height: 220px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tv-ch-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tv-ch-logo-wrap {
+    width: 68px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.tv-ch-logo-img {
+    max-width: 100%;
+    max-height: 40px;
+    object-fit: contain;
+    display: block;
+}
+
+.tv-ch-logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #38bdf8;
+    font-weight: 900;
+    font-size: 16px;
+    border-radius: 7px;
+    letter-spacing: 0.5px;
+}
+
+.tv-ch-title-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.tv-ch-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.tv-ch-cat-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    padding: 2px 7px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tv-ch-epg-btn {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.tv-ch-epg-btn:hover {
+    background: rgba(56, 189, 248, 0.32);
+    color: #ffffff;
+}
+
+.tv-ch-name {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tv-epg-box {
+    background: rgba(8, 13, 24, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tv-epg-now-row,
+.tv-epg-next-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+
+.epg-now-pill {
+    background: rgba(16, 185, 129, 0.22);
+    color: #34d399;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.epg-next-pill {
+    background: rgba(148, 163, 184, 0.16);
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.epg-time-str {
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.epg-prog-title {
+    color: #f1f5f9;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.tv-epg-next-row .epg-prog-title {
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.epg-progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.epg-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.epg-loading-hint {
+    font-size: 12px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Tele-Guide Modal */
+.epg-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 16, 0.86);
+    backdrop-filter: blur(8px);
+    z-index: 9500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.epg-modal-overlay.hidden {
+    display: none;
+}
+
+.epg-modal-card {
+    width: 820px;
+    max-width: 95vw;
+    max-height: 86vh;
+    background: linear-gradient(155deg, #0f172a, #090e1a);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.epg-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 14px;
+}
+
+.epg-modal-ch-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.epg-modal-logo-wrap {
+    width: 76px;
+    height: 52px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.epg-modal-logo {
+    max-width: 100%;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+.epg-modal-cat {
+    font-size: 11px;
+    font-weight: 800;
+    color: #34d399;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.epg-modal-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.epg-modal-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.epg-btn {
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f8fafc;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+}
+
+.epg-btn-watch {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: rgba(52, 211, 153, 0.65);
+}
+
+.epg-btn:focus, .epg-btn.focused {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 6px 18px rgba(16, 185, 129, 0.45);
+    transform: translateY(-1px);
+}
+
+.epg-modal-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.epg-row {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.epg-row.is-now {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+}
+
+.epg-row-time {
+    color: #38bdf8;
+    font-weight: 800;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    min-width: 96px;
+}
+
+.epg-row-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.epg-row-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.epg-row-desc {
+    font-size: 12.5px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .epg-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* TV Search Bar & Load More Pagination */
+.tv-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 4px 12px;
+    min-width: 260px;
+    max-width: 380px;
+}
+
+.tv-search-input {
+    background: transparent;
+    border: 0;
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    width: 100%;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.tv-search-input::placeholder {
+    color: #64748b;
+}
+
+.tv-search-input:focus, .tv-search-input.focused {
+    color: #ffffff;
+}
+
+.tv-search-wrap:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+}
+
+.tv-search-clear {
+    background: rgba(255, 255, 255, 0.12);
+    border: 0;
+    color: #cbd5e1;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.tv-search-clear.hidden {
+    display: none;
+}
+
+.load-more-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 8px 0;
+}
+
+.load-more-btn {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.22));
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    color: #f8fafc;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 12px 28px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+
+.load-more-btn:hover,
+.load-more-btn:focus,
+.load-more-btn.focused {
+    background: #10b981 !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    transform: scale(1.03);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(16, 185, 129, 0.5);
 }

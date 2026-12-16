@@ -36,8 +36,9 @@
                     <span class="live-indicator"></span>В ЭФИРЕ
                 </button>
                 <button class="nav-btn focusable" data-cat="today" tabindex="0">СЕГОДНЯ</button>
-                <button class="nav-btn focusable" data-cat="channels" tabindex="0">ТВ КАНАЛЫ</button>
-                <button class="nav-btn focusable" data-cat="future" tabindex="0">БУДУЩИЕ ТРАНСЛЯЦИИ</button>
+                <button class="nav-btn focusable" data-cat="channels" tabindex="0">⚽ СПОРТ КАНАЛЫ</button>
+                <button class="nav-btn focusable" data-cat="tv" tabindex="0">📺 ТВ КАНАЛЫ</button>
+                <button class="nav-btn focusable" data-cat="future" tabindex="0">БУДУЩИЕ</button>
                 <button class="nav-btn focusable settings-nav-btn" data-cat="settings" id="btnSettingsNav" tabindex="0" style="display: none;">⚙️ НАСТРОЙКИ</button>
             </nav>
 
@@ -52,6 +53,10 @@
                 <div class="title-left">
                     <h2 id="sectionTitle">🔴 Прямые трансляции в эфире</h2>
                     <span id="matchCounter" class="match-count-badge">Загрузка...</span>
+                </div>
+                <div class="tv-search-wrap" id="tvSearchWrap" style="display: none;">
+                    <input type="search" id="tvSearchInput" class="tv-search-input focusable" placeholder="🔍 Поиск: Симпсоны, Сваты, СТС..." tabindex="0">
+                    <button type="button" id="btnTvSearchClear" class="tv-search-clear hidden" title="Очистить">✕</button>
                 </div>
                 <div class="filter-pills" id="filterPills">
                     <button class="pill-btn active focusable" data-filter="all" tabindex="0">Все события</button>
@@ -160,7 +165,7 @@
         <div id="otaModal" class="ota-modal-overlay hidden">
             <div class="ota-modal-card">
                 <div class="ota-badge">🚀 ДОСТУПНО ОБНОВЛЕНИЕ</div>
-                <h2 id="otaVersionTitle" class="ota-title">Новая версия FootDroid TV 1.4.0</h2>
+                <h2 id="otaVersionTitle" class="ota-title">Новая версия FootDroid TV 1.6.0</h2>
                 <div id="otaChangelog" class="ota-changelog">
                     Автоматическое обновление по воздуху, обновлённые трансляции и улучшенная стабильность.
                 </div>
@@ -184,6 +189,31 @@
         </div>
 
     
+        <!-- EPG Tele-Guide Modal -->
+        <div id="epgModal" class="epg-modal-overlay hidden">
+            <div class="epg-modal-card">
+                <div class="epg-modal-header">
+                    <div class="epg-modal-ch-info">
+                        <div class="epg-modal-logo-wrap">
+                            <img id="epgModalLogo" class="epg-modal-logo" src="" alt="">
+                        </div>
+                        <div>
+                            <span id="epgModalCat" class="epg-modal-cat">КАТЕГОРИЯ</span>
+                            <h2 id="epgModalTitle" class="epg-modal-title">Телеканал</h2>
+                        </div>
+                    </div>
+                    <div class="epg-modal-actions">
+                        <button type="button" id="btnEpgWatch" class="epg-btn epg-btn-watch focusable" tabindex="0">▶ Смотреть</button>
+                        <button type="button" id="btnEpgRefresh" class="epg-btn epg-btn-refresh focusable" tabindex="0">🔄 Обновить</button>
+                        <button type="button" id="btnCloseEpg" class="epg-btn epg-btn-close focusable" tabindex="0">✕ Закрыть</button>
+                    </div>
+                </div>
+                <div id="epgModalList" class="epg-modal-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
         <!-- Settings Modal Dialog -->
         <div id="settingsModal" class="settings-modal-overlay hidden">
             <div class="settings-modal-card">
@@ -205,7 +235,7 @@
                             <div class="settings-update-row">
                                 <div class="settings-version-info">
                                     <span class="settings-label">Текущая версия:</span>
-                                    <span class="settings-val-badge" id="settingsCurrentVersion">v1.4.0</span>
+                                    <span class="settings-val-badge" id="settingsCurrentVersion">v1.6.0</span>
                                 </div>
                                 <button id="btnCheckUpdateManual" class="settings-btn settings-btn-primary focusable" tabindex="0">
                                     🔄 Проверить обновления
@@ -224,13 +254,13 @@
                             <div class="settings-about-box">
                                 <div class="settings-app-title">FootDroid TV</div>
                                 <p id="settingsAboutText" class="settings-about-desc">
-                                    Удобный плеер спортивных трансляций для больших экранов Smart TV и приставок. Свежие прямые эфиры футбольных матчей европейских и мировых лиг в высоком качестве Full HD.
+                                    Удобный плеер спортивных трансляций и русскоязычных телеканалов для больших экранов Smart TV и приставок. Прямые эфиры матчей, категории ТВ каналов и актуальный телегид передач.
                                 </p>
                             </div>
                             <div class="settings-meta-grid">
                                 <div class="settings-meta-item">
                                     <span class="settings-meta-key">Версия:</span>
-                                    <span class="settings-meta-val" id="settingsAboutVersion">1.4.0 (Build 11)</span>
+                                    <span class="settings-meta-val" id="settingsAboutVersion">1.6.0 (Build 13)</span>
                                 </div>
                                 <div class="settings-meta-item">
                                     <span class="settings-meta-key">Платформа:</span>

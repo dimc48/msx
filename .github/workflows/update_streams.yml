@@ -35,11 +35,11 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add channels.json sport.m3u8 start.json default.json menu.json msx.json start_local.json
+          git add channels.json sport.m3u8 start.json default.json menu.json msx.json start_local.json epg.json tv_streams_live.json msx_tv_*.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(streams): automated background stream verification and update [skip ci]"
+            git commit -m "chore(streams): automated background stream, TV & EPG update [skip ci]"
             git push
-            echo "Updated channels and pushed to GitHub Pages successfully."
+            echo "Updated channels, TV streams, EPG and MSX menus on GitHub Pages successfully."
           else
             echo "All streams are optimal. No changes required."
           fi
