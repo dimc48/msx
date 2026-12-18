@@ -26,7 +26,7 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.
 #EXTINF:-1 tvg-id="ch-khl" tvg-name="KHL Prime HD" tvg-logo="https://dimc48.github.io/msx/img/channels/khl-prime.png" group-title="Спорт HD",KHL Prime HD
 https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8
 #EXTINF:-1 tvg-id="ch-viju" tvg-name="viju+ Sport HD" tvg-logo="https://dimc48.github.io/msx/img/channels/viju-sport.png" group-title="Спорт HD",viju+ Sport HD
-https://live.uspeh.my/8015/video.m3u8?token=JNbLLwxquHVfzGHP
+http://178.134.1.158:8081/viasatsport/index.m3u8
 #EXTINF:-1 tvg-id="ch-udar" tvg-name="Телеканал UDAR HD" tvg-logo="https://dimc48.github.io/msx/img/channels/udar.svg" group-title="Спорт HD",Телеканал UDAR HD
 http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8
 #EXTINF:-1 tvg-id="ch-boxtv" tvg-name="Бокс ТВ HD" tvg-logo="https://dimc48.github.io/msx/img/channels/boxtv.svg" group-title="Спорт HD",Бокс ТВ HD
