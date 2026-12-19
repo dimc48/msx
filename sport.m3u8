@@ -5,16 +5,18 @@
 https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8
 #EXTINF:-1 tvg-id="ch-premier" tvg-name="Матч Премьер HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-premier.png" group-title="Спорт HD",Матч Премьер HD
 https://live.uspeh.my/8023/video.m3u8?token=JNbLLwxquHVfzGHP
+#EXTINF:-1 tvg-id="ch-okko" tvg-name="Okko Спорт HD" tvg-logo="https://dimc48.github.io/msx/img/channels/okko-sport.png" group-title="Спорт HD",Okko Спорт HD
+https://t6.ultrastream.vip/okkosport/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol1" tvg-name="Матч! Футбол 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol1.png" group-title="Спорт HD",Матч! Футбол 1 HD
 https://live.uspeh.my/8021/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-futbol2" tvg-name="Матч! Футбол 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol2.png" group-title="Спорт HD",Матч! Футбол 2 HD
-https://live.uspeh.my/8022/video.m3u8?token=JNbLLwxquHVfzGHP
+https://fr-01.smotret-televizor.sbs/live/mzcUAcZtHzC4x7lf.m3u8
 #EXTINF:-1 tvg-id="ch-futbol3" tvg-name="Матч! Футбол 3 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol3.png" group-title="Спорт HD",Матч! Футбол 3 HD
 https://live.uspeh.my/8029/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-setanta1" tvg-name="Setanta Sports 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta1.png" group-title="Спорт HD",Setanta Sports 1 HD
 https://live.uspeh.my/8565/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-setanta2" tvg-name="Setanta Sports 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta2.png" group-title="Спорт HD",Setanta Sports 2 HD
-https://live.uspeh.my/8676/video.m3u8?token=JNbLLwxquHVfzGHP
+https://fr-01.smotret-televizor.sbs/live/V8q__taw0z-Txd1p.m3u8
 #EXTINF:-1 tvg-id="ch-wwe" tvg-name="WWE TV HD" tvg-logo="https://dimc48.github.io/msx/img/channels/wwe.svg" group-title="Спорт HD",WWE TV HD
 https://aka-live1050.delivery.roku.com/34b065a4-682e-4e46-97f1-5c9a26aab12a/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="ch-euro1" tvg-name="Eurosport 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/eurosport1.png" group-title="Спорт HD",Eurosport 1 HD
@@ -24,13 +26,15 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.
 #EXTINF:-1 tvg-id="ch-khl" tvg-name="KHL Prime HD" tvg-logo="https://dimc48.github.io/msx/img/channels/khl-prime.png" group-title="Спорт HD",KHL Prime HD
 https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8
 #EXTINF:-1 tvg-id="ch-viju" tvg-name="viju+ Sport HD" tvg-logo="https://dimc48.github.io/msx/img/channels/viju-sport.png" group-title="Спорт HD",viju+ Sport HD
-https://live.uspeh.my/8015/video.m3u8?token=JNbLLwxquHVfzGHP
+http://178.134.1.158:8081/viasatsport/index.m3u8
 #EXTINF:-1 tvg-id="ch-udar" tvg-name="Телеканал UDAR HD" tvg-logo="https://dimc48.github.io/msx/img/channels/udar.svg" group-title="Спорт HD",Телеканал UDAR HD
 http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8
 #EXTINF:-1 tvg-id="ch-boxtv" tvg-name="Бокс ТВ HD" tvg-logo="https://dimc48.github.io/msx/img/channels/boxtv.svg" group-title="Спорт HD",Бокс ТВ HD
 https://live.uspeh.my/8201/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-mmatv" tvg-name="MMA-TV.com HD" tvg-logo="https://dimc48.github.io/msx/img/channels/mmatv.svg" group-title="Спорт HD",MMA-TV.com HD
 https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8
+#EXTINF:-1 tvg-id="ch-sportivny" tvg-name="Спортивный HD" tvg-logo="https://dimc48.github.io/msx/img/channels/sportivny.svg" group-title="Спорт HD",Спортивный HD
+https://live-3.otcnet.ru/sportivny/index.m3u8
 #EXTINF:-1 tvg-id="ch-boets" tvg-name="Матч! Боец HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-boets.png" group-title="Спорт HD",Матч! Боец HD
 https://live.uspeh.my/8027/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-strana" tvg-name="Матч! Страна HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-strana.png" group-title="Спорт HD",Матч! Страна HD
