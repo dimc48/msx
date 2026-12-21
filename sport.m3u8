@@ -4,7 +4,7 @@
 #EXTINF:-1 tvg-id="ch-matchtv" tvg-name="Матч ТВ HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-tv.png" group-title="Спорт HD",Матч ТВ HD
 https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8
 #EXTINF:-1 tvg-id="ch-premier" tvg-name="Матч Премьер HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-premier.png" group-title="Спорт HD",Матч Премьер HD
-http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8
+https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8
 #EXTINF:-1 tvg-id="ch-okko" tvg-name="Okko Спорт HD" tvg-logo="https://dimc48.github.io/msx/img/channels/okko-sport.png" group-title="Спорт HD",Okko Спорт HD
 https://t6.ultrastream.vip/okkosport/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol1" tvg-name="Матч! Футбол 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol1.png" group-title="Спорт HD",Матч! Футбол 1 HD
@@ -40,6 +40,6 @@ https://live.uspeh.my/8027/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-strana" tvg-name="Матч! Страна HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-strana.png" group-title="Спорт HD",Матч! Страна HD
 https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8
 #EXTINF:-1 tvg-id="ch-igra" tvg-name="Матч! Игра HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-igra.png" group-title="Спорт HD",Матч! Игра HD
-https://live.uspeh.my/8024/video.m3u8?token=JNbLLwxquHVfzGHP
+https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8
 #EXTINF:-1 tvg-id="ch-arena" tvg-name="Матч! Арена HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-arena.png" group-title="Спорт HD",Матч! Арена HD
 https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8
