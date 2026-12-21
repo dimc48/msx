@@ -159,7 +159,7 @@
                 "color": "#0284c7",
                 "image": "https://dimc48.github.io/msx/img/channels/match-futbol3.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8029/video.m3u8?token=JNbLLwxquHVfzGHP]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8238/video.m3u8?token=JNbLLwxquHVfzGHP]"
               }
             ]
           },
@@ -196,7 +196,7 @@
                 "color": "#15803d",
                 "image": "https://dimc48.github.io/msx/img/channels/belarus5.png",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:https://edge55.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8]"
+                "action": "[settings:validate_links:0|video:http://c.velestore.su:8880/bal_c0l8u2d4f9l1a3r7e0/BELARUS5/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA==]"
               },
               {
                 "type": "default",
@@ -244,7 +244,7 @@
                 "color": "#ea580c",
                 "image": "https://dimc48.github.io/msx/img/channels/udar.svg",
                 "imageFiller": "fit",
-                "action": "[settings:validate_links:0|video:http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8]"
+                "action": "[settings:validate_links:0|video:http://c.velestore.su:8880/bal_c2l8u2d4f9l1a3r7e2/UFC/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA==]"
               },
               {
                 "type": "default",
@@ -304,7 +304,7 @@
               {
                 "type": "default",
                 "layout": "4,0,4,2",
-                "title": "Сериалы 24/7 (58)",
+                "title": "Сериалы 24/7 (61)",
                 "headline": "Открыть категорию ТВ",
                 "text": "Симпсоны, Гриффины, Сваты, Воронины, Невский и др.",
                 "icon": "movie",
@@ -418,6 +418,39 @@
               {
                 "type": "default",
                 "layout": "8,0,4,2",
+                "title": "Karlson TV Интерны",
+                "headline": "Сериалы 24/7",
+                "text": "Прямой эфир • Автообновление",
+                "image": "http://img.velestore.su/img/logos/kinoInt/karloson_tv.jpg",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:http://c.velestore.su:8880/bal_c0l8u2d4f9l1a3r7e0/08936911/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA==]"
+              },
+              {
+                "type": "default",
+                "layout": "0,2,4,2",
+                "title": "Karlson TV Симпсоны",
+                "headline": "Сериалы 24/7",
+                "text": "Прямой эфир • Автообновление",
+                "image": "http://img.velestore.su/img/logos/kinoInt/karloson_tv.jpg",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:http://c.velestore.su:8880/bal_c0l8u2d4f9l1a3r7e0/08936916/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA==]"
+              },
+              {
+                "type": "default",
+                "layout": "4,2,4,2",
+                "title": "Karlson TV Сваты",
+                "headline": "Сериалы 24/7",
+                "text": "Прямой эфир • Автообновление",
+                "image": "http://img.velestore.su/img/logos/kinoInt/karloson_tv.jpg",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:http://c.velestore.su:8880/bal_c0l8u2d4f9l1a3r7e0/08936920/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA==]"
+              },
+              {
+                "type": "default",
+                "layout": "8,2,4,2",
                 "title": "НТВ Следствие вели",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -428,7 +461,7 @@
               },
               {
                 "type": "default",
-                "layout": "0,2,4,2",
+                "layout": "0,4,4,2",
                 "title": "Следствие вели...",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -439,7 +472,7 @@
               },
               {
                 "type": "default",
-                "layout": "4,2,4,2",
+                "layout": "4,4,4,2",
                 "title": "Univer Универ",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -450,7 +483,7 @@
               },
               {
                 "type": "default",
-                "layout": "8,2,4,2",
+                "layout": "8,4,4,2",
                 "title": "Рик и Морти",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -458,39 +491,6 @@
                 "imageFiller": "fit",
                 "color": "#ea580c",
                 "action": "[settings:validate_links:0|video:https://bl.rutube.ru/livestream/478a825bfd784e1e9de08ceceb3d2121/index.m3u8?s=kmXLJjh3VgpaL_M8man53A&e=2097192871]"
-              },
-              {
-                "type": "default",
-                "layout": "0,4,4,2",
-                "title": "BCU Сваты HD",
-                "headline": "Сейчас: т/с Сваты 4 ┊ 2",
-                "text": "Далее: т/с Сваты 4 ┊ 3",
-                "image": "https://icon.uspeh.my/icon/BCU%20%D0%A1%D0%B2%D0%B0%D1%82%D1%8B%20HD.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8889/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "4,4,4,2",
-                "title": "CineMan Лесник HD",
-                "headline": "Сейчас: т/с Лесник 4 ┊ 15",
-                "text": "Далее: т/с Лесник 4 ┊ 16",
-                "image": "https://icon.uspeh.my/icon/cineman-lesnik.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8767/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "8,4,4,2",
-                "title": "CineMan Ментовские войны HD",
-                "headline": "Сейчас: т/с Ментовские войны 7 ┊ 8",
-                "text": "Далее: т/с Ментовские войны 7 ┊ 9",
-                "image": "https://icon.uspeh.my/icon/cineman-musw.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8802/video.m3u8?token=WhobqY9BarAQSVrK]"
               }
             ]
           },
@@ -499,31 +499,64 @@
               {
                 "type": "default",
                 "layout": "0,0,4,2",
-                "title": "CineMan ПёС + ЛИХАЧ HD",
-                "headline": "Сейчас: т/с Пёс 2 ┊ 10",
-                "text": "Далее: т/с Пёс 2 ┊ 11",
-                "image": "https://icon.uspeh.my/icon/cineman-pes.png",
+                "title": "BCU Сваты HD",
+                "headline": "Сейчас: т/с Сваты 4 ┊ 15",
+                "text": "Далее: т/с Сваты 4 ┊ 16",
+                "image": "https://icon.uspeh.my/icon/BCU%20%D0%A1%D0%B2%D0%B0%D1%82%D1%8B%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8824/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8889/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,0,4,2",
-                "title": "CineMan Сваты HD",
-                "headline": "Сейчас: т/с Сваты 3 ┊ 1",
-                "text": "Далее: т/с Сваты 3 ┊ 2",
-                "image": "https://icon.uspeh.my/icon/cineman-svaty.png",
+                "title": "CineMan Лесник HD",
+                "headline": "Сейчас: т/с Лесник 4 ┊ 28",
+                "text": "Далее: т/с Лесник 4 ┊ 29",
+                "image": "https://icon.uspeh.my/icon/cineman-lesnik.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8825/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8767/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "8,0,4,2",
+                "title": "CineMan Ментовские войны HD",
+                "headline": "Сейчас: т/с Ментовские войны 7 ┊ 23",
+                "text": "Далее: т/с Ментовские войны 7 ┊ 24",
+                "image": "https://icon.uspeh.my/icon/cineman-musw.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8802/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "0,2,4,2",
+                "title": "CineMan ПёС + ЛИХАЧ HD",
+                "headline": "Сейчас: т/с Пёс 2 ┊ 24",
+                "text": "Далее: т/с Пёс 2 ┊ 25",
+                "image": "https://icon.uspeh.my/icon/cineman-pes.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8824/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "4,2,4,2",
+                "title": "CineMan Сваты HD",
+                "headline": "Сейчас: т/с Сваты 4 ┊ 2",
+                "text": "Далее: т/с Сваты 4 ┊ 3",
+                "image": "https://icon.uspeh.my/icon/cineman-svaty.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8825/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "8,2,4,2",
                 "title": "CineMan Симпсоны HD",
-                "headline": "Сейчас: м/с Симпсоны 11 ┊ 20",
-                "text": "Далее: м/с Симпсоны 11 ┊ 21",
+                "headline": "Сейчас: м/с Симпсоны 13 ┊ 6",
+                "text": "Далее: м/с Симпсоны 13 ┊ 7",
                 "image": "https://icon.uspeh-bil.ru/icon/CineMan%20%D0%A1%D0%B8%D0%BC%D0%BF%D1%81%D0%BE%D0%BD%D1%8B.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
@@ -531,69 +564,36 @@
               },
               {
                 "type": "default",
-                "layout": "0,2,4,2",
+                "layout": "0,4,4,2",
                 "title": "GoldLine Невский HD",
-                "headline": "Сейчас: т/с Невский-5-22",
-                "text": "Далее: т/с Невский-5-23",
+                "headline": "Сейчас: т/с Варяги-1-05",
+                "text": "Далее: т/с Варяги-1-06",
                 "image": "https://icon.uspeh.my/icon/GL_Nevskiy.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8501/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "4,2,4,2",
-                "title": "Kernel TV Сваты HD",
-                "headline": "Сейчас: т/с Сваты 6 ┊ 3",
-                "text": "Далее: т/с Сваты 6 ┊ 4",
-                "image": "https://icon.uspeh.my/icon/kernel_svaty.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9080/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "8,2,4,2",
-                "title": "Kernel TV Футурама HD",
-                "headline": "Сейчас: м/ф Футурама 6 ┊ 23 Все президентские головы",
-                "text": "Далее: м/ф Футурама 6 ┊ 24 Простуженные воины",
-                "image": "https://icon.uspeh-bil.ru/icon/kernel_futurama.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9090/video.m3u8?token=JNbLLwxquHVfzGHP]"
-              },
-              {
-                "type": "default",
-                "layout": "0,4,4,2",
-                "title": "MM Воронины HD",
-                "headline": "Сейчас: т/с Воронины-21-08",
-                "text": "Далее: т/с Воронины-21-09",
-                "image": "https://icon.uspeh.my/icon/MM%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B8%D0%BD%D1%8B%20HD.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8620/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8501/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,4,4,2",
-                "title": "MM Гриффины HD",
-                "headline": "Сейчас: м/ф Американский папаша-19-11",
-                "text": "Далее: м/ф Американский папаша-19-12",
-                "image": "https://icon.uspeh-bil.ru/icon/MM%20Family%20Guy%20HD.png",
+                "title": "Kernel TV Сваты HD",
+                "headline": "Сейчас: т/с Сваты 6 ┊ 16",
+                "text": "Далее: т/с Сваты 7 ┊ 1",
+                "image": "https://icon.uspeh.my/icon/kernel_svaty.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8645/video.m3u8?token=JNbLLwxquHVfzGHP]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9080/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "8,4,4,2",
-                "title": "MM Полицейский с Рублёвки HD",
-                "headline": "Сейчас: т/с Полицейский с Рублевки. Новогодний беспр",
-                "text": "Далее: т/с Полицейский с Рублёвки-5-1",
-                "image": "https://icon.uspeh.my/icon/MM%20%D0%9F%D0%BE%D0%BB%D0%B8%D1%86%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%20%D0%A0%D1%83%D0%B1%D0%BB%D1%91%D0%B2%D0%BA%D0%B8%20HD.png",
+                "title": "Kernel TV Футурама HD",
+                "headline": "Сейчас: м/ф Футурама 8 ┊ 2 Дети Малого болота",
+                "text": "Далее: м/ф Футурама 8 ┊ 3 Каким был Запад 1010001",
+                "image": "https://icon.uspeh-bil.ru/icon/kernel_futurama.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8626/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9090/video.m3u8?token=JNbLLwxquHVfzGHP]"
               }
             ]
           },
@@ -602,39 +602,72 @@
               {
                 "type": "default",
                 "layout": "0,0,4,2",
-                "title": "MM Сваты HD",
-                "headline": "Сейчас: т/с Сваты-3-11",
-                "text": "Далее: т/с Сваты-3-12",
-                "image": "https://icon.uspeh.my/icon/MM%20%D0%A1%D0%B2%D0%B0%D1%82%D1%8B%20HD.png",
+                "title": "MM Воронины HD",
+                "headline": "Сейчас: т/с Воронины-22-15",
+                "text": "Далее: т/с Воронины-22-16",
+                "image": "https://icon.uspeh.my/icon/MM%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B8%D0%BD%D1%8B%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8893/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8620/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,0,4,2",
-                "title": "MM Ситком 2.0 HD",
-                "headline": "Сейчас: т/с Инспектор Гаврилов-1-16",
-                "text": "Далее: т/с Инспектор Гаврилов-1-17",
-                "image": "https://icon.uspeh.my/icon/MM%20%D0%A1%D0%B8%D1%82%D0%BA%D0%BE%D0%BC%202.0%20HD.png",
+                "title": "MM Гриффины HD",
+                "headline": "Сейчас: м/ф Американский папаша-20-2",
+                "text": "Далее: м/ф Американский папаша-20-3",
+                "image": "https://icon.uspeh-bil.ru/icon/MM%20Family%20Guy%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8623/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8645/video.m3u8?token=JNbLLwxquHVfzGHP]"
               },
               {
                 "type": "default",
                 "layout": "8,0,4,2",
-                "title": "MM Ситком HD",
-                "headline": "Сейчас: 6 кадров-5-6",
-                "text": "Далее: 6 кадров-5-7",
-                "image": "https://icon.uspeh.my/icon/MM%20%D0%A1%D0%B8%D1%82%D0%BA%D0%BE%D0%BC%20HD.png",
+                "title": "MM Полицейский с Рублёвки HD",
+                "headline": "Сейчас: т/с Милиционер с Рублёвки-1-13",
+                "text": "Далее: т/с Милиционер с Рублёвки-1-14",
+                "image": "https://icon.uspeh.my/icon/MM%20%D0%9F%D0%BE%D0%BB%D0%B8%D1%86%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%20%D0%A0%D1%83%D0%B1%D0%BB%D1%91%D0%B2%D0%BA%D0%B8%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8628/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8626/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "0,2,4,2",
+                "title": "MM Сваты HD",
+                "headline": "Сейчас: т/с Сваты-4-12",
+                "text": "Далее: т/с Сваты-4-13",
+                "image": "https://icon.uspeh.my/icon/MM%20%D0%A1%D0%B2%D0%B0%D1%82%D1%8B%20HD.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8893/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "4,2,4,2",
+                "title": "MM Ситком 2.0 HD",
+                "headline": "Сейчас: т/с Купцы и дети-1-8",
+                "text": "Далее: т/с Купцы и дети-1-9",
+                "image": "https://icon.uspeh.my/icon/MM%20%D0%A1%D0%B8%D1%82%D0%BA%D0%BE%D0%BC%202.0%20HD.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8623/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "8,2,4,2",
+                "title": "MM Ситком HD",
+                "headline": "Сейчас: Наша Russia-5-4",
+                "text": "Далее: Наша Russia-5-5",
+                "image": "https://icon.uspeh.my/icon/MM%20%D0%A1%D0%B8%D1%82%D0%BA%D0%BE%D0%BC%20HD.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8628/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "0,4,4,2",
                 "title": "Латиноамериканские фильмы",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -645,7 +678,7 @@
               },
               {
                 "type": "default",
-                "layout": "4,2,4,2",
+                "layout": "4,4,4,2",
                 "title": "НТВ-Сериал. Невский",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -656,7 +689,7 @@
               },
               {
                 "type": "default",
-                "layout": "8,2,4,2",
+                "layout": "8,4,4,2",
                 "title": "ещё Сваты",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -664,10 +697,14 @@
                 "imageFiller": "fit",
                 "color": "#ea580c",
                 "action": "[settings:validate_links:0|video:https://live.antenna-tv.com/eshe-svaty/index.m3u8]"
-              },
+              }
+            ]
+          },
+          {
+            "items": [
               {
                 "type": "default",
-                "layout": "0,4,4,2",
+                "layout": "0,0,4,2",
                 "title": "Сериал Пёс",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -678,10 +715,10 @@
               },
               {
                 "type": "default",
-                "layout": "4,4,4,2",
+                "layout": "4,0,4,2",
                 "title": "НТВ Сериал",
-                "headline": "Сейчас: т/с Учитель в законе. Возвращение ┊ 17",
-                "text": "Далее: т/с Учитель в законе. Возвращение ┊ 18",
+                "headline": "Сейчас: т/с Реализация (Скамья запасных: ч. 3)",
+                "text": "Далее: т/с Реализация (Скамья запасных: ч. 4)",
                 "image": "https://i.imgur.com/QdVa8tl.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
@@ -689,25 +726,21 @@
               },
               {
                 "type": "default",
-                "layout": "8,4,4,2",
+                "layout": "8,0,4,2",
                 "title": "AMEDIA Premium HD",
-                "headline": "Сейчас: т/с Королевы тайн ┊ 1",
-                "text": "Далее: т/с Королевы тайн ┊ 2",
+                "headline": "Сейчас: т/с Убийство в маленьком городке (Грехопаден",
+                "text": "Далее: х/ф Варвар",
                 "image": "https://icon.uspeh.my/icon/Amedia%20Premium%20HD%20orig.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8215/video.m3u8?token=WhobqY9BarAQSVrK]"
-              }
-            ]
-          },
-          {
-            "items": [
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8215/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
               {
                 "type": "default",
-                "layout": "0,0,4,2",
+                "layout": "0,2,4,2",
                 "title": "Amedia 2",
-                "headline": "Сейчас: т/с Следствие ведет миссис Сидху ┊ 4",
-                "text": "Далее: т/с Фиолетовый как море ┊ 9",
+                "headline": "Сейчас: т/с Фиолетовый как море ┊ 9",
+                "text": "Далее: т/с Фиолетовый как море ┊ 10",
                 "image": "https://icon.uspeh.my/icon/Amedia%202%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
@@ -715,10 +748,10 @@
               },
               {
                 "type": "default",
-                "layout": "4,0,4,2",
+                "layout": "4,2,4,2",
                 "title": "Amedia Hit",
-                "headline": "Сейчас: т/с Расследования Мердока (Мы заботимся о св",
-                "text": "Далее: т/с Террор ┊ 9",
+                "headline": "Сейчас: т/с Те, кто убивают: Пропавшие ┊ 1",
+                "text": "Далее: т/с Те, кто убивают: Пропавшие ┊ 2",
                 "image": "https://icon.uspeh.my/icon/Amedia%20Hit%20HD%20orig.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
@@ -726,80 +759,47 @@
               },
               {
                 "type": "default",
-                "layout": "8,0,4,2",
+                "layout": "8,2,4,2",
                 "title": "CineMan MiniSeries HD",
-                "headline": "Сейчас: т/с Война и Мир ┊ 1",
-                "text": "Далее: т/с Война и Мир ┊ 2",
+                "headline": "Сейчас: т/с Поколение убийц ┊ 1",
+                "text": "Далее: т/с Поколение убийц ┊ 2",
                 "image": "https://icon.uspeh.my/icon/cineman-miniseries.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8961/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "0,2,4,2",
-                "title": "CineMan Комедийные сериалы HD",
-                "headline": "Сейчас: т/с Запасный выход 2 ┊ 4",
-                "text": "Далее: т/с Запасный выход 2 ┊ 5",
-                "image": "https://icon.uspeh.my/icon/cineman-komseri.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8958/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "4,2,4,2",
-                "title": "CineMan Криминальные Сериалы HD",
-                "headline": "Сейчас: т/с Глухарь 3 ┊ 26",
-                "text": "Далее: т/с Глухарь 3 ┊ 27",
-                "image": "https://icon.uspeh.my/icon/cineman-gluhar.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8772/video.m3u8?token=WhobqY9BarAQSVrK]"
-              },
-              {
-                "type": "default",
-                "layout": "8,2,4,2",
-                "title": "FX Life",
-                "headline": "Сейчас: т/с Анатомия страсти 22 ┊ 2 Этот город постр",
-                "text": "Далее: т/с Анатомия страсти 22 ┊ 3 Меж двух лёгких",
-                "image": "https://icon.uspeh.my/icon/Fox%20Life%20HD.png",
-                "imageFiller": "fit",
-                "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8052/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8961/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "0,4,4,2",
-                "title": "Kernel TV Бумажный дом HD",
-                "headline": "Сейчас: т/с Бумажный дом ┊ 7 Холодная нестабильность",
-                "text": "Далее: т/с Бумажный дом ┊ 8 Вы искали его",
-                "image": "https://icon.uspeh.my/icon/kernel_bum_dom.png",
+                "title": "CineMan Комедийные сериалы HD",
+                "headline": "Сейчас: т/с Погнали! ┊ 2",
+                "text": "Далее: т/с Погнали! ┊ 3",
+                "image": "https://icon.uspeh.my/icon/cineman-komseri.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9052/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8958/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,4,4,2",
-                "title": "MM 007 HD",
-                "headline": "Сейчас: х/ф 007: СПЕКТР",
-                "text": "Далее: х/ф Досье Чёрная канарейка",
-                "image": "https://icon.uspeh.my/icon/MM%20007%20HD.png",
+                "title": "CineMan Криминальные Сериалы HD",
+                "headline": "Сейчас: т/с Глухарь 3 ┊ 40",
+                "text": "Далее: т/с Глухарь 3 ┊ 41",
+                "image": "https://icon.uspeh.my/icon/cineman-gluhar.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8327/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8772/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "8,4,4,2",
-                "title": "MM Агата Кристи HD",
-                "headline": "Сейчас: т/с Брат Кадфаэль-4-1",
-                "text": "Далее: т/с Брат Кадфаэль-4-2",
-                "image": "https://icon.uspeh.my/icon/MM%20%D0%90%D0%B3%D0%B0%D1%82%D0%B0%20%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%B8%20HD.png",
+                "title": "FX Life",
+                "headline": "Сейчас: т/с Говорящая с призраками 2 ┊ 16 Колыбель б",
+                "text": "Далее: т/с Пожарная: ч. 19 4 ┊ 8 Не ошибись, он мой",
+                "image": "https://icon.uspeh.my/icon/Fox%20Life%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8618/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8052/video.m3u8?token=CnzFfhGywnYLtwQr]"
               }
             ]
           },
@@ -808,83 +808,120 @@
               {
                 "type": "default",
                 "layout": "0,0,4,2",
-                "title": "START Air HD",
-                "headline": "Сейчас: х/ф Отель Белград",
-                "text": "Далее: х/ф Холоп из Парижа",
-                "image": "https://icon.uspeh.my/icon/START%20Air%20HD.png",
+                "title": "Kernel TV Бумажный дом HD",
+                "headline": "Сейчас: т/с Бумажный дом 2 ┊ 8",
+                "text": "Далее: т/с Бумажный дом 2 ┊ 9",
+                "image": "https://icon.uspeh.my/icon/kernel_bum_dom.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8398/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9052/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,0,4,2",
-                "title": "START World HD",
-                "headline": "Сейчас: т/с Родители ┊ 6",
-                "text": "Далее: т/с Родители ┊ 7",
-                "image": "https://icon.uspeh.my/icon/START%20World%20HD.png",
+                "title": "MM 007 HD",
+                "headline": "Сейчас: х/ф Три дня Кондора",
+                "text": "Далее: х/ф King’s Man: Начало",
+                "image": "https://icon.uspeh.my/icon/MM%20007%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8402/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8327/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "8,0,4,2",
-                "title": "amedia1",
-                "headline": "Сейчас: т/с Ваша честь ┊ 1",
-                "text": "Далее: т/с Ваша честь ┊ 2",
-                "image": "https://icon.uspeh.my/icon/Amedia%201%20HD%20orig.png",
+                "title": "MM Агата Кристи HD",
+                "headline": "Сейчас: т/с Чисто английские убийства-19-3",
+                "text": "Далее: т/с Чисто английские убийства-19-4",
+                "image": "https://icon.uspeh.my/icon/MM%20%D0%90%D0%B3%D0%B0%D1%82%D0%B0%20%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%B8%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8035/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8618/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "0,2,4,2",
-                "title": "viju+ Serial HD",
-                "headline": "Сейчас: т/с Убийства в… (Убийство в Коррез)",
-                "text": "Далее: т/с Хроники Шаннары ┊ 9",
-                "image": "https://icon.uspeh.my/icon/Viju+%20Serial%20HD%20orig.png",
+                "title": "START Air HD",
+                "headline": "Сейчас: х/ф Руки Вверх!",
+                "text": "Далее: т/с Воскресенский ┊ 1",
+                "image": "https://icon.uspeh.my/icon/START%20Air%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9222/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8398/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,2,4,2",
-                "title": "Дорама HD",
-                "headline": "Сейчас: т/с Мой милый боксер ┊ 1",
-                "text": "Далее: т/с Мой милый боксер ┊ 2",
-                "image": "https://icon.uspeh.my/icon/%D0%94%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%20HD%20orig.png",
+                "title": "START World HD",
+                "headline": "Сейчас: т/с Большая секунда ┊ 3",
+                "text": "Далее: т/с Большая секунда ┊ 4",
+                "image": "https://icon.uspeh.my/icon/START%20World%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8937/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8402/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "8,2,4,2",
-                "title": "ИНДИЙСКОЕ КИНО",
-                "headline": "Сейчас: х/ф Три друга",
-                "text": "Далее: х/ф Испытание любовью",
-                "image": "https://icon.uspeh.my/icon/%D0%98%D0%BD%D0%B4%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D0%9A%D0%B8%D0%BD%D0%BE%20orig.png",
+                "title": "amedia1",
+                "headline": "Сейчас: т/с Алекс Лютый. Дело Шульца ┊ 8",
+                "text": "Далее: т/с Ваша честь ┊ 1",
+                "image": "https://icon.uspeh.my/icon/Amedia%201%20HD%20orig.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8038/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8035/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "0,4,4,2",
-                "title": "Мир сериала HD",
-                "headline": "Сейчас: т/с Операция Мухаббат ┊ 10",
-                "text": "Далее: т/с Тайны города Эн ┊ 5",
-                "image": "https://icon.uspeh.my/icon/%D0%9C%D0%B8%D1%80%20%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B0.png",
+                "title": "viju+ Serial HD",
+                "headline": "Сейчас: т/с Цыпленок жареный ┊ 2",
+                "text": "Далее: т/с Убийства в… (Тайны Буа-Галан)",
+                "image": "https://icon.uspeh.my/icon/Viju+%20Serial%20HD%20orig.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8662/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9222/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
                 "layout": "4,4,4,2",
+                "title": "Дорама HD",
+                "headline": "Сейчас: т/с Апельсиновый мармелад ┊ 1",
+                "text": "Далее: т/с Мой милый боксер ┊ 3",
+                "image": "https://icon.uspeh.my/icon/%D0%94%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%20HD%20orig.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8937/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "8,4,4,2",
+                "title": "ИНДИЙСКОЕ КИНО",
+                "headline": "Сейчас: х/ф Во имя любви",
+                "text": "Далее: х/ф Доктор Г",
+                "image": "https://icon.uspeh.my/icon/%D0%98%D0%BD%D0%B4%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D0%9A%D0%B8%D0%BD%D0%BE%20orig.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8038/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "type": "default",
+                "layout": "0,0,4,2",
+                "title": "Мир сериала HD",
+                "headline": "Сейчас: т/с СССР ┊ 1",
+                "text": "Далее: т/с СССР ┊ 2",
+                "image": "https://icon.uspeh.my/icon/%D0%9C%D0%B8%D1%80%20%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B0.png",
+                "imageFiller": "fit",
+                "color": "#ea580c",
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8662/video.m3u8?token=CnzFfhGywnYLtwQr]"
+              },
+              {
+                "type": "default",
+                "layout": "4,0,4,2",
                 "title": "ANTENNA Индийское кино",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -895,7 +932,7 @@
               },
               {
                 "type": "default",
-                "layout": "8,4,4,2",
+                "layout": "8,0,4,2",
                 "title": "ANTENNA Турецкое кино",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -903,14 +940,10 @@
                 "imageFiller": "fit",
                 "color": "#ea580c",
                 "action": "[settings:validate_links:0|video:https://live.antenna-tv.com/tureckoe/index.m3u8]"
-              }
-            ]
-          },
-          {
-            "items": [
+              },
               {
                 "type": "default",
-                "layout": "0,0,4,2",
+                "layout": "0,2,4,2",
                 "title": "BCU Мультсериал HD",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -921,40 +954,40 @@
               },
               {
                 "type": "default",
-                "layout": "4,0,4,2",
+                "layout": "4,2,4,2",
                 "title": "CineMan Emergency Room HD",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
                 "image": "https://icon.uspeh.my/icon/CineMan%20%D0%A1%D0%BA%D0%BE%D1%80%D0%B0%D1%8F%20%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8821/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8821/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
-                "layout": "8,0,4,2",
+                "layout": "8,2,4,2",
                 "title": "GoldLine Сериалы HD",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
                 "image": "https://icon.uspeh.my/icon/GL_Series.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8533/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/8533/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
-                "layout": "0,2,4,2",
+                "layout": "0,4,4,2",
                 "title": "Kernel TV Марвел сериалы HD",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
                 "image": "https://icon.uspeh.my/icon/kernel_marvser.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
-                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9073/video.m3u8?token=WhobqY9BarAQSVrK]"
+                "action": "[settings:validate_links:0|video:https://live.uspeh.my/9073/video.m3u8?token=CnzFfhGywnYLtwQr]"
               },
               {
                 "type": "default",
-                "layout": "4,2,4,2",
+                "layout": "4,4,4,2",
                 "title": "Дорамач",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -965,7 +998,7 @@
               },
               {
                 "type": "default",
-                "layout": "8,2,4,2",
+                "layout": "8,4,4,2",
                 "title": "Индийские фильмы",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -973,10 +1006,14 @@
                 "imageFiller": "fit",
                 "color": "#ea580c",
                 "action": "[settings:validate_links:0|video:https://bl.rutube.ru/livestream/8b077d20877c0cd70b5bc4a090b9f37e/index.m3u8?s=imCAlkIgmsjSlqtb4K2HAg&e=2097366152&scheme=https]"
-              },
+              }
+            ]
+          },
+          {
+            "items": [
               {
                 "type": "default",
-                "layout": "0,4,4,2",
+                "layout": "0,0,4,2",
                 "title": "ОсторожноМодерн2",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -987,7 +1024,7 @@
               },
               {
                 "type": "default",
-                "layout": "4,4,4,2",
+                "layout": "4,0,4,2",
                 "title": "Турецкие фильмы",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -998,7 +1035,7 @@
               },
               {
                 "type": "default",
-                "layout": "8,4,4,2",
+                "layout": "8,0,4,2",
                 "title": "Фильмы сериалы трансляции",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -1006,14 +1043,10 @@
                 "imageFiller": "fit",
                 "color": "#ea580c",
                 "action": "[settings:validate_links:0|video:http://kinowalk.hopto.org/id582512126_live]"
-              }
-            ]
-          },
-          {
-            "items": [
+              },
               {
                 "type": "default",
-                "layout": "0,0,4,2",
+                "layout": "0,2,4,2",
                 "title": "Fox Life",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -1024,7 +1057,7 @@
               },
               {
                 "type": "default",
-                "layout": "4,0,4,2",
+                "layout": "4,2,4,2",
                 "title": "Турецкое",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -1035,7 +1068,7 @@
               },
               {
                 "type": "default",
-                "layout": "8,0,4,2",
+                "layout": "8,2,4,2",
                 "title": "Фильмы и сериалы",
                 "headline": "Сериалы 24/7",
                 "text": "Прямой эфир • Автообновление",
@@ -1046,10 +1079,10 @@
               },
               {
                 "type": "default",
-                "layout": "0,2,4,2",
+                "layout": "0,4,4,2",
                 "title": "BOX M.Serial HD",
-                "headline": "Сейчас: м/с Харли Квинн – 3 ┊ 7 Очередное приключени",
-                "text": "Далее: м/с Харли Квинн – 3 ┊ 8 Бэтмен – Начало навсегда",
+                "headline": "Сейчас: м/с Конь БоДжек – 4 ┊ 2 Старое поместье Шуга",
+                "text": "Далее: м/с Конь БоДжек – 4 ┊ 3 Ура! Эпизод Тодда!",
                 "image": "https://icon.uspeh-bil.ru/icon/BOX%20M.Serial%20HD.png",
                 "imageFiller": "fit",
                 "color": "#ea580c",
