@@ -26,7 +26,7 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.
 #EXTINF:-1 tvg-id="ch-euro2" tvg-name="Eurosport 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/eurosport2.png" group-title="Спорт HD",Eurosport 2 HD
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="ch-khl" tvg-name="KHL Prime HD" tvg-logo="https://dimc48.github.io/msx/img/channels/khl-prime.png" group-title="Спорт HD",KHL Prime HD
-https://live-3.otcnet.ru/hockey/index.m3u8
+https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8
 #EXTINF:-1 tvg-id="ch-viju" tvg-name="viju+ Sport HD" tvg-logo="https://dimc48.github.io/msx/img/channels/viju-sport.png" group-title="Спорт HD",viju+ Sport HD
 https://live.uspeh.my/8015/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-udar" tvg-name="Телеканал UDAR HD" tvg-logo="https://dimc48.github.io/msx/img/channels/udar.svg" group-title="Спорт HD",Телеканал UDAR HD
@@ -38,7 +38,7 @@ https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8
 #EXTINF:-1 tvg-id="ch-sportivny" tvg-name="Спортивный HD" tvg-logo="https://dimc48.github.io/msx/img/channels/sportivny.svg" group-title="Спорт HD",Спортивный HD
 https://live-3.otcnet.ru/sportivny/index.m3u8
 #EXTINF:-1 tvg-id="ch-boets" tvg-name="Матч! Боец HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-boets.png" group-title="Спорт HD",Матч! Боец HD
-http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_BOEC/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA==
+https://live.uspeh.my/8027/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-strana" tvg-name="Матч! Страна HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-strana.png" group-title="Спорт HD",Матч! Страна HD
 https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8
 #EXTINF:-1 tvg-id="ch-igra" tvg-name="Матч! Игра HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-igra.png" group-title="Спорт HD",Матч! Игра HD

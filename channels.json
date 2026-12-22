@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2026-12-22T17:28:16Z",
+  "updated_at": "2026-12-22T22:51:20Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -48,6 +48,10 @@
         },
         {
           "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c6l8u2d4f9l1a3r7e6/mAtch_tv/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
           "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_HD/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
@@ -82,20 +86,24 @@
           "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
         },
         {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8023/video.m3u8?token=JNbLLwxquHVfzGHP"
-        },
-        {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c20l8u2d4f9l1a3r7e20/09946926/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c1l8u2d4f9l1a3r7e1/M_PREMIER/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
           "name": "⚡ Авто-зеркало HD",
           "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_PREMIER_HD/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
-          "name": "⚡ Сервер 3 (APK Native HD)",
-          "url": "https://t5.ultrastream.vip/matchprem/index.m3u8"
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8023/video.m3u8?token=JNbLLwxquHVfzGHP"
         },
         {
           "name": "⚡ Веб-поток (Резерв)",
@@ -162,8 +170,8 @@
           "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_FOOTBALL_1/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
-          "name": "⚡ Сервер 2 (APK Native HD)",
-          "url": "https://t5.ultrastream.vip/m1_laliga/index.m3u8"
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c3l8u2d4f9l1a3r7e3/m_foot1/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -190,6 +198,10 @@
           "url": "https://live.uspeh.my/8022/video.m3u8?token=JNbLLwxquHVfzGHP"
         },
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8237/video.m3u8?token=JNbLLwxquHVfzGHP"
+        },
+        {
           "name": "⚡ Авто-зеркало HD",
           "url": "http://c.velestore.su:8880/bal_c9l8u2d4f9l1a3r7e9/18946915/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
@@ -198,12 +210,8 @@
           "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_FOOTBALL_2/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8237/video.m3u8?token=JNbLLwxquHVfzGHP"
-        },
-        {
-          "name": "⚡ Сервер 1 (APK Native HD)",
-          "url": "https://t5.ultrastream.vip/m2_laliga/index.m3u8"
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c3l8u2d4f9l1a3r7e3/m_foot2/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -250,8 +258,8 @@
           "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_FOOTBALL_3/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
-          "name": "⚡ Сервер 4 (APK Native HD)",
-          "url": "https://t5.ultrastream.vip/m3_laliga/index.m3u8"
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c3l8u2d4f9l1a3r7e3/m_foot3/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -400,10 +408,6 @@
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8013/video.m3u8?token=JNbLLwxquHVfzGHP"
-        },
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8178/video.m3u8?token=JNbLLwxquHVfzGHP"
         },
         {
@@ -421,6 +425,10 @@
         {
           "name": "⚡ Авто-зеркало HD",
           "url": "http://178.134.1.158:8081/eurosport/index.m3u8?token=tva.in.ua"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8013/video.m3u8?token=JNbLLwxquHVfzGHP"
         }
       ]
     },
@@ -459,6 +467,10 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
+          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8"
+        },
+        {
           "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
         },
@@ -485,10 +497,6 @@
         {
           "name": "⚡ Авто-зеркало HD",
           "url": "http://c.velestore.su:8880/bal_c20l8u2d4f9l1a3r7e20/08946901/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
-        },
-        {
-          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
-          "url": "https://flussonic.mkpnet.ru/tv-e3d23fc7511b5fcd/video.m3u8"
         },
         {
           "name": "⚡ Веб-поток (Резерв)",
@@ -544,6 +552,10 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8201/video.m3u8?token=JNbLLwxquHVfzGHP"
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c1l8u2d4f9l1a3r7e1/BOKSTV/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         }
       ]
     },
@@ -558,6 +570,10 @@
         {
           "name": "⚡ Сервер 1 (Sofast HTTPS)",
           "url": "https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c13l8u2d4f9l1a3r7e13/m1global/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         }
       ]
     },
@@ -589,12 +605,12 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Авто-зеркало HD",
-          "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_BOEC/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8027/video.m3u8?token=JNbLLwxquHVfzGHP"
         },
         {
-          "name": "⚡ Сервер 1 (APK Native HD)",
-          "url": "https://t7.ultrastream.vip/mboyets/index.m3u8"
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_BOEC/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -669,12 +685,16 @@
           "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
         },
         {
-          "name": "⚡ Авто-зеркало HD",
-          "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_ARENA/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8018/video.m3u8?token=JNbLLwxquHVfzGHP"
         },
         {
-          "name": "⚡ Сервер 3 (APK Native HD)",
-          "url": "https://t7.ultrastream.vip/marena/index.m3u8"
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c6l8u2d4f9l1a3r7e6/match_arena_SD/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
+        },
+        {
+          "name": "⚡ Авто-зеркало HD",
+          "url": "http://c.velestore.su:8880/bal_c8l8u2d4f9l1a3r7e8/M_ARENA/video.m3u8?token=bWFnYXM5ODd8fE9UazVOVFUxTVRFeA=="
         }
       ]
     }
