@@ -8,9 +8,9 @@ https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8
 #EXTINF:-1 tvg-id="ch-okko" tvg-name="Okko Спорт HD" tvg-logo="https://dimc48.github.io/msx/img/channels/okko-sport.png" group-title="Спорт HD",Okko Спорт HD
 https://t6.ultrastream.vip/okkosport/index.m3u8
 #EXTINF:-1 tvg-id="ch-futbol1" tvg-name="Матч! Футбол 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol1.png" group-title="Спорт HD",Матч! Футбол 1 HD
-http://185.121.1.163:8083/FootballHD/index.m3u8
+https://live.uspeh.my/8021/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-futbol2" tvg-name="Матч! Футбол 2 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol2.png" group-title="Спорт HD",Матч! Футбол 2 HD
-https://live.uspeh.my/8237/video.m3u8?token=JNbLLwxquHVfzGHP
+https://live.uspeh.my/8022/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-futbol3" tvg-name="Матч! Футбол 3 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-futbol3.png" group-title="Спорт HD",Матч! Футбол 3 HD
 https://live.uspeh.my/8029/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-setanta1" tvg-name="Setanta Sports 1 HD" tvg-logo="https://dimc48.github.io/msx/img/channels/setanta1.png" group-title="Спорт HD",Setanta Sports 1 HD
@@ -30,7 +30,7 @@ https://live.uspeh.my/8015/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-udar" tvg-name="Телеканал UDAR HD" tvg-logo="https://dimc48.github.io/msx/img/channels/udar.svg" group-title="Спорт HD",Телеканал UDAR HD
 http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/84449/hlsx/pl.m3u8
 #EXTINF:-1 tvg-id="ch-boxtv" tvg-name="Бокс ТВ HD" tvg-logo="https://dimc48.github.io/msx/img/channels/boxtv.svg" group-title="Спорт HD",Бокс ТВ HD
-http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8
+https://live.uspeh.my/8201/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-mmatv" tvg-name="MMA-TV.com HD" tvg-logo="https://dimc48.github.io/msx/img/channels/mmatv.svg" group-title="Спорт HD",MMA-TV.com HD
 https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8
 #EXTINF:-1 tvg-id="ch-sportivny" tvg-name="Спортивный HD" tvg-logo="https://dimc48.github.io/msx/img/channels/sportivny.svg" group-title="Спорт HD",Спортивный HD
