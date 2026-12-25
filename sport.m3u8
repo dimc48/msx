@@ -38,7 +38,7 @@ https://live-3.otcnet.ru/sportivny/index.m3u8
 #EXTINF:-1 tvg-id="ch-boets" tvg-name="Матч! Боец HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-boets.png" group-title="Спорт HD",Матч! Боец HD
 https://live.uspeh.my/8027/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-id="ch-strana" tvg-name="Матч! Страна HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-strana.png" group-title="Спорт HD",Матч! Страна HD
-https://live.uspeh.my/8019/video.m3u8?token=JNbLLwxquHVfzGHP
+https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8
 #EXTINF:-1 tvg-id="ch-igra" tvg-name="Матч! Игра HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-igra.png" group-title="Спорт HD",Матч! Игра HD
 https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/video.m3u8
 #EXTINF:-1 tvg-id="ch-arena" tvg-name="Матч! Арена HD" tvg-logo="https://dimc48.github.io/msx/img/channels/match-arena.png" group-title="Спорт HD",Матч! Арена HD
