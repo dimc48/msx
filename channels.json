@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2026-12-30T20:37:13Z",
+  "updated_at": "2026-12-31T02:17:36Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -66,6 +66,10 @@
           "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
         },
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8023/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
         },
@@ -114,8 +118,20 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8021/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8236/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://185.121.1.163:8083/FootballHD/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/aeqvd35RU3T_Yy-M.m3u8"
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -139,7 +155,15 @@
       "streams": [
         {
           "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8022/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8237/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/mzcUAcZtHzC4x7lf.m3u8"
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -163,7 +187,15 @@
       "streams": [
         {
           "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8029/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8238/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/p9XTgSkmOpF84dJv.m3u8"
         },
         {
           "name": "⚡ Сервер 2 (Резерв HD)",
@@ -172,10 +204,6 @@
         {
           "name": "⚡ Сервер 3 (Direct HD)",
           "url": "http://176.100.46.245:90/matchfootball3/index.m3u8"
-        },
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8029/video.m3u8?token=CnzFfhGywnYLtwQr"
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -197,6 +225,10 @@
       "desc": "АПЛ, Серия А, Формула 1 и мировые лиги",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/6NHvu4jEjKEUwVsZ.m3u8"
+        },
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://178.134.1.158:8081/setanta1/index.m3u8"
@@ -232,6 +264,14 @@
         {
           "name": "⚡ Сервер 2 (Setanta 3 HD)",
           "url": "http://85.117.61.84/setanta3/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/V8q__taw0z-Txd1p.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/oWKLcA9Jh1E2pWT6.m3u8"
         },
         {
           "name": "⚡ Веб-поток (Резерв)",
@@ -292,6 +332,18 @@
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8013/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8178/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/C_1ovRmZoDQ5yaYV.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1_it/live.livx/playlist.m3u8"
         },
         {
@@ -326,15 +378,19 @@
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_it/live.livx/playlist.m3u8"
-        },
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8014/video.m3u8?token=CnzFfhGywnYLtwQr"
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8163/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/IQVufkg0D5tdOpEJ.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2_it/live.livx/playlist.m3u8"
         }
       ]
     },
@@ -381,10 +437,6 @@
       "desc": "Мировой баскетбол, хоккей и автогонки",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8015/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
         {
           "name": "⚡ Сервер 1 (Direct HD)",
           "url": "http://178.134.1.158:8081/viasatsport/index.m3u8"
@@ -487,6 +539,10 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8019/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/Q4_YkTfCeHt6JZ3s.m3u8"
         }
       ]
     },
@@ -523,6 +579,10 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://live.uspeh.my/8018/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/LzSzxwSmUe-j0SN2.m3u8"
         }
       ]
     }
