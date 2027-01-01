@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2027-01-01T17:59:38Z",
+  "updated_at": "2027-01-01T23:29:11Z",
   "channels": [
     {
       "id": "ch-matchtv",
@@ -58,12 +58,12 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
-          "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
-        },
-        {
           "name": "⚡ Сервер 2 (Direct HD)",
           "url": "http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 1 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/video.m3u8"
         },
         {
           "name": "⚡ Веб-поток (Резерв)",
@@ -86,10 +86,6 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (APK Native HD)",
-          "url": "https://t6.ultrastream.vip/okkosport/index.m3u8"
-        },
-        {
           "name": "⚡ Веб-поток (Основной)",
           "url": "https://liveone.top/stream3/okkosport.php",
           "isIframe": true
@@ -109,10 +105,6 @@
       "desc": "Флагманский европейский футбол и топ-чемпионаты",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8236/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://fr-01.smotret-televizor.sbs/live/aeqvd35RU3T_Yy-M.m3u8"
@@ -143,6 +135,10 @@
       "streams": [
         {
           "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8237/video.m3u8?token=CnzFfhGywnYLtwQr"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://fr-01.smotret-televizor.sbs/live/mzcUAcZtHzC4x7lf.m3u8"
         },
         {
@@ -166,24 +162,16 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8029/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8238/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://fr-01.smotret-televizor.sbs/live/p9XTgSkmOpF84dJv.m3u8"
-        },
-        {
           "name": "⚡ Сервер 2 (Резерв HD)",
           "url": "http://185.57.68.33/110/index.m3u8"
         },
         {
           "name": "⚡ Сервер 3 (Direct HD)",
           "url": "http://176.100.46.245:90/matchfootball3/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://fr-01.smotret-televizor.sbs/live/p9XTgSkmOpF84dJv.m3u8"
         },
         {
           "name": "⚡ Веб-поток (Основной)",
@@ -240,10 +228,6 @@
         {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://fr-01.smotret-televizor.sbs/live/V8q__taw0z-Txd1p.m3u8"
-        },
-        {
-          "name": "⚡ Сервер 1 (Direct HD)",
-          "url": "http://85.117.61.84/setanta2/index.m3u8"
         },
         {
           "name": "⚡ Сервер 2 (Setanta 3 HD)",
@@ -354,10 +338,6 @@
         },
         {
           "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8014/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://fr-01.smotret-televizor.sbs/live/IQVufkg0D5tdOpEJ.m3u8"
         },
         {
@@ -381,6 +361,10 @@
         {
           "name": "⚡ Сервер 2 (OTCNet Hockey HTTPS)",
           "url": "https://live-3.otcnet.ru/hockey/index.m3u8"
+        },
+        {
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8297/video.m3u8?token=CnzFfhGywnYLtwQr"
         },
         {
           "name": "⚡ Сервер 3 (Direct HD)",
@@ -430,8 +414,8 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 1 (Резерв HD)",
-          "url": "http://rr2.tvdosug.net/~201af66d572197816b137775813348e2276/11092/hlsx/pl.m3u8"
+          "name": "⚡ Авто-зеркало HTTPS",
+          "url": "https://live.uspeh.my/8201/video.m3u8?token=CnzFfhGywnYLtwQr"
         }
       ]
     },
@@ -458,6 +442,10 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
+          "name": "⚡ Сервер 1 (OTCNet HTTPS 1080p)",
+          "url": "https://live-3.otcnet.ru/sportivny/index.m3u8"
+        },
+        {
           "name": "⚡ Веб-поток (P2P Резерв)",
           "url": "https://liveone.top/stream2/starttv.php",
           "isIframe": true
@@ -472,10 +460,6 @@
       "desc": "Единоборства, UFC, Bellator и бои в прямом эфире",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8027/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
         {
           "name": "⚡ Веб-поток (Основной)",
           "url": "https://liveone.top/stream3/mboyets.php",
@@ -496,10 +480,6 @@
       "desc": "Российский спорт и региональные турниры",
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
-        {
-          "name": "⚡ Авто-зеркало HTTPS",
-          "url": "https://live.uspeh.my/8019/video.m3u8?token=CnzFfhGywnYLtwQr"
-        },
         {
           "name": "⚡ Сервер 1 (Flussonic HTTPS)",
           "url": "https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/video.m3u8"
@@ -533,12 +513,12 @@
       "quality": "Full HD 1080p / 50 FPS",
       "streams": [
         {
-          "name": "⚡ Сервер 2 (Flussonic HTTPS)",
-          "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
-        },
-        {
           "name": "⚡ Авто-зеркало HTTPS",
           "url": "https://fr-01.smotret-televizor.sbs/live/LzSzxwSmUe-j0SN2.m3u8"
+        },
+        {
+          "name": "⚡ Сервер 2 (Flussonic HTTPS)",
+          "url": "https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/video.m3u8"
         }
       ]
     }
